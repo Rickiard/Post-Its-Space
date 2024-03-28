@@ -21,4 +21,37 @@ namespace Trabalho_LAB
             InitializeComponent();
         }
     }
+    
+    public class Perfil
+    {
+        public string Nome { get; set; }
+        public string Email { get; set; }
+        public string Fotografiapath { get; set; }    //usar apenas caso nao se consiga usar o metodo a baixo
+        public Image Fotografia { get; set; }     //usar este metodo se possivel
+
+        public Perfil() {}
+    }
+
+    public class Tarefa
+    {
+        public int id {  get; set; }
+        public string titulo { get; set; }
+        public string descricao { get; set; }
+        //Falta data Inicia 
+        //Falta data Termino 
+        //Falta Nivel de importancia
+        public string estado { get; set; }
+        public string periodicidade { get; set; }
+        public string alertaAtencipacao { get; set; }
+        public string alertaExecucao { get; set; }
+
+        
+        public Tarefa() { }
+    }
+    public class Periodicidade
+    {
+        public int id { get; set; }
+        public +
+    }
+
 }
