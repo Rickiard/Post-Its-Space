@@ -19,6 +19,11 @@ namespace Trabalho_LAB
         public MainWindow()
         {
             InitializeComponent();
+
+            //YAU 
+            //TAREMI 
+            //#VSKI 
+
         }
     }
 }
