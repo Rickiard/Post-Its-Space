@@ -12,8 +12,8 @@ namespace Trabalho_LAB.Models
         public string Email { get; set; }
         public string Fotografiapath { get; set; }    //usar apenas caso nao se consiga usar o metodo a baixo
         public Image Fotografia { get; set; }     //usar este metodo se possivel
-        public string Nacionalidade { get; set; } //Adicionamos pode ser para apagar 
-        public DateTime nascimento { get; set; }  //Adicionamos pode ser para apagar 
+        public string Nacionalidade { get; set; }  
+        public DateTime nascimento { get; set; }  
 
         public Perfil() { }
     }

@@ -5,9 +5,9 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Trabalho_LAB.Models
-{ 
+{
     public class Periodicidade
-	{
+    {
         public int Id { get; set; }
         public Choice Tipo { get; set; }
         //public DateTime DiasSemana { get; set; }
@@ -16,7 +16,12 @@ namespace Trabalho_LAB.Models
         public enum Choice
         {
             Diaria,
-            Semanal
+            UmaVez,
+            _2semanas,
+            _3semanas,
+            Semanal,
+            Mensal,
+            Anual
         }
 
         public Periodicidade() 

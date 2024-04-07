@@ -19,8 +19,6 @@ namespace Trabalho_LAB.Models
         public Alerta alertaAtencipacao { get; set; }
         public Alerta alertaExecucao { get; set; }
 
-
-
         public Tarefa() { }
     }
 }
