@@ -19,6 +19,7 @@ namespace Trabalho_LAB
         public MainWindow()
         {
             InitializeComponent();
+            WindowState = WindowState.Maximized;
         }
     }
 }
