@@ -5,8 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Trabalho_LAB"
         mc:Ignorable="d"
-        Title="Post-its " Height="1080" Width="1920">
-    <Grid>
+        Title="Post-its Space" Height="1080" Width="1920" ResizeMode="NoResize" WindowStyle="SingleBorderWindow" Icon="C:\Users\srric\source\repos\PL2_G03\Trabalho LAB\Assets\645771.png">
+    <Grid x:Name="MainGrid">
         <Rectangle HorizontalAlignment="Left" Height="120" Stroke="Black" VerticalAlignment="Top" Width="1920" Fill="Black"/>
         <Image HorizontalAlignment="Left" Height="80" Margin="30,20,0,0" VerticalAlignment="Top" Width="80">
             <Image.Clip>
