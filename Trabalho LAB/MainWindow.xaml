@@ -7,6 +7,149 @@
         mc:Ignorable="d"
         Title="Post-its " Height="1080" Width="1920">
     <Grid>
-
+        <Rectangle HorizontalAlignment="Left" Height="120" Stroke="Black" VerticalAlignment="Top" Width="1920" Fill="Black"/>
+        <Image HorizontalAlignment="Left" Height="80" Margin="30,20,0,0" VerticalAlignment="Top" Width="80">
+            <Image.Clip>
+                <EllipseGeometry Center="40,40" RadiusX="40" RadiusY="40"/>
+            </Image.Clip>
+        </Image>
+        <TextBlock HorizontalAlignment="Left" Margin="140,40,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="White" RenderTransformOrigin="0.809,0.436"><Run Text="João Pacheco"/><LineBreak/><Run Text="joaopacheco@outlook.pt"/></TextBlock>
+        <Button Content="Ver Post-its"
+        HorizontalAlignment="Left"
+        Margin="360,25,0,0"
+        VerticalAlignment="Top"
+        Foreground="White"
+        FontSize="48"
+        FontFamily="Bradley Hand ITC"
+        Background="#FF505050"
+        BorderBrush="#FFACACAC"
+        BorderThickness="5"
+        Padding="20,10">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="30">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Style>
+        </Button>
+        <Button Content="Novo Post-it"
+            HorizontalAlignment="Left"
+            Margin="660,25,0,0"
+            VerticalAlignment="Top"
+            Foreground="White"
+            FontSize="48"
+            FontFamily="Bradley Hand ITC"
+            Background="#FF505050"
+            Padding="20,10">
+            <Button.Style>
+                <Style TargetType="{x:Type Button}">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="30">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Style>
+        </Button>
+        <Button Content="Remover Post-it"
+            HorizontalAlignment="Left"
+            Margin="960,25,0,0"
+            VerticalAlignment="Top"
+            Foreground="White"
+            FontSize="48"
+            FontFamily="Bradley Hand ITC"
+            Background="#FF0000"
+            Padding="20,10">
+            <Button.Style>
+                <Style TargetType="{x:Type Button}">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="30">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Style>
+        </Button>
+        <Button Content="Favoritos"
+            HorizontalAlignment="Left"
+            Margin="1340,25,0,0"
+            VerticalAlignment="Top"
+            Foreground="White"
+            FontSize="48"
+            FontFamily="Bradley Hand ITC"
+            Background="#FF505050"
+            Padding="20,10">
+            <Button.Style>
+                <Style TargetType="{x:Type Button}">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="30">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Style>
+        </Button>
+        <Button Content="Arquivados"
+            HorizontalAlignment="Left"
+            Margin="1580,25,0,0"
+            VerticalAlignment="Top"
+            Foreground="White"
+            FontSize="48"
+            FontFamily="Bradley Hand ITC"
+            Background="#FF505050"
+            Padding="20,10">
+            <Button.Style>
+                <Style TargetType="{x:Type Button}">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="30">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Style>
+        </Button>
     </Grid>
 </Window>
