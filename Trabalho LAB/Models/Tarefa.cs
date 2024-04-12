@@ -13,7 +13,7 @@ namespace Trabalho_LAB.Models
         public string descricao { get; set; }
         public DateTime DataInicio { get; set; }
         public DateTime DataTermino { get; set; }
-        public string NivelImportancia { get; set; } // fazer com class enum 
+        public string NivelImportancia { get; set; }
         public string estado { get; set; }
         public Periodicidade periodicidade { get; set; }
         public Alerta alertaAtencipacao { get; set; }

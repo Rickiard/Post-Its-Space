@@ -10,7 +10,6 @@ namespace Trabalho_LAB.Models
     {
         public int Id { get; set; }
         public Choice Tipo { get; set; }
-        //public DateTime DiasSemana { get; set; }
         public DayOfWeek[] DiasSemana { get; set; }
 
         public enum Choice
@@ -26,7 +25,7 @@ namespace Trabalho_LAB.Models
 
         public Periodicidade() 
         {
-            DiasSemana = new DayOfWeek[7]; //inicializar a variavel no construtor 
+            DiasSemana = new DayOfWeek[7];
         }
     }
 }

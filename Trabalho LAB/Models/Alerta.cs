@@ -12,7 +12,7 @@ namespace Trabalho_LAB.Models
         public int Id { get; set; }
         public string Mensagem { get; set; }
         public DateTime DataHora { get; set; }
-        public TipoAlerta Tipo { get; set; } // nao faço ideia do que é o tipo ou a que se refere
+        public TipoAlerta Tipo { get; set; }
         public bool desligado { get; set; }
 
         public Alerta() { }
