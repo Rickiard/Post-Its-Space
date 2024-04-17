@@ -82,5 +82,6 @@ namespace Trabalho_LAB
             // Define o texto do TextBlock com a string formatada
             tbData.Text = resultado;
         }
+
     }
 } 
