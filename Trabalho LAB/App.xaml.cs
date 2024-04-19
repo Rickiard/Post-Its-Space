@@ -10,5 +10,4 @@ namespace Trabalho_LAB
     public partial class App : Application
     {
     }
-
 }
