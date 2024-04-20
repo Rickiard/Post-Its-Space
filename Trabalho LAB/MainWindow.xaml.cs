@@ -39,11 +39,9 @@ namespace Trabalho_LAB
 
             //definicao do icon
             //string userProfilePath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-            string currentDirectory = Directory.GetCurrentDirectory(); //obtem a path atual
+            string icon = Directory.GetCurrentDirectory() + "\\645771.png";
 
-            string file = currentDirectory + "\\645771.png";
-
-            Uri iconUri = new Uri(file, UriKind.RelativeOrAbsolute); //obter icon
+            Uri iconUri = new Uri(icon, UriKind.RelativeOrAbsolute); //obter icon
             this.Icon = BitmapFrame.Create(iconUri); //define o icon
 
             // Inicializa o temporizador para atualizar a data e hora a cada segundo
