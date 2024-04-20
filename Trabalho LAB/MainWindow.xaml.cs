@@ -24,17 +24,26 @@ namespace Trabalho_LAB
         private DispatcherTimer timer;            
         string iconPath = Directory.GetCurrentDirectory();
         string tempPath = String.Empty;
+        private App app;
 
         public MainWindow()
         {
+            app = App.Current as App;
+
             defResolution(); // Define a resolução e inicializa os componentes gráficos
 
             //Atualização dos dados do utilizador na primeira utilização
-            tbDados.Text = Environment.UserName + "\n" + stringEmail();
+            tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
 
             defIcon(); // Define o icone da aplicação
 
-            startTimer(); // Inicia o Timer para o relógio ao vivo
+            // Inicializa o temporizador para atualizar a data e hora a cada segundo
+            timer = new DispatcherTimer();
+            timer.Interval = TimeSpan.FromSeconds(1);
+            timer.Tick += Timer_Tick;
+
+            // Inicia o temporizador
+            timer.Start();
         }
 
         private void Timer_Tick(object sender, EventArgs e)
@@ -64,32 +73,6 @@ namespace Trabalho_LAB
             tbData.Text = resultado;
         }
 
-        private string stringEmail()
-        {
-            string email = string.Empty;
-
-            using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\IdentityCRL\UserExtendedProperties"))
-            {
-                if (key != null)
-                {
-                    // Obtendo os nomes das subchaves (pastas) dentro de UserExtendedProperties
-                    string[] subKeyNames = key.GetSubKeyNames();
-
-                    // Iterando sobre as subchaves para encontrar o nome da pasta que representa o endereço de e-mail
-                    foreach (string subKeyName in subKeyNames)
-                    {
-                        if (subKeyName.Contains("@")) // Verificando se o nome da subchave contém um "@" (supondo que seja um endereço de e-mail)
-                        {
-                            email = subKeyName;
-                            break; // Saindo do loop assim que encontramos o endereço de e-mail
-                        }
-                    }
-                }
-            }
-
-            return email;
-        }
-
         private void defResolution()
         {
             // Obter a resolução da tela primária
@@ -103,7 +86,6 @@ namespace Trabalho_LAB
             this.MinHeight = screenHeight; //define o minimo de largura para se adaptar à resolucao do pc
             this.MinWidth = screenWidth; //define o minimo de comprimento para se adaptar à resolucao do pc
             vbCabecalho.Width = screenWidth; //ajuste do cabecalho
-            plFiltros.MaxHeight = screenHeight - 100;
         }
 
         private void defIcon()
@@ -117,17 +99,6 @@ namespace Trabalho_LAB
 
             Uri iconUri = new Uri(tempPath, UriKind.RelativeOrAbsolute); //obter icon
             this.Icon = BitmapFrame.Create(iconUri); //define o icon
-        }
-
-        private void startTimer() 
-        {
-            // Inicializa o temporizador para atualizar a data e hora a cada segundo
-            timer = new DispatcherTimer();
-            timer.Interval = TimeSpan.FromSeconds(1);
-            timer.Tick += Timer_Tick;
-
-            // Inicia o temporizador
-            timer.Start();
         }
     }
 } 

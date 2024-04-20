@@ -9,5 +9,11 @@ namespace Trabalho_LAB
     /// </summary>
     public partial class App : Application
     {
+        public Model model;
+
+        public App()
+        {
+            model = new Model();
+        }
     }
 }

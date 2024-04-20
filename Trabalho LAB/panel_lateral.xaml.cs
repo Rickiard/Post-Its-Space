@@ -23,6 +23,7 @@ namespace Trabalho_LAB
         public panel_lateral()
         {
             InitializeComponent();
+            sidePanel.Visibility = Visibility.Collapsed;
         }
 
         private void ToggleButton_Checked(object sender, RoutedEventArgs e)
