@@ -21,7 +21,9 @@ namespace Trabalho_LAB
     /// </summary>
     public partial class MainWindow : Window
     {
-        private DispatcherTimer timer;
+        private DispatcherTimer timer;            
+        string iconPath = Directory.GetCurrentDirectory();
+        string tempPath = String.Empty;
 
         public MainWindow()
         {
@@ -38,11 +40,6 @@ namespace Trabalho_LAB
             vbCabecalho.Width = screenWidth; //ajuste do cabecalho
 
             //definicao do icon
-            //string userProfilePath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-
-            string iconPath = Directory.GetCurrentDirectory();
-            string tempPath = String.Empty;
-            
             while (!File.Exists(tempPath))
             {
                 iconPath = (Directory.GetParent(iconPath.ToString())).ToString();
