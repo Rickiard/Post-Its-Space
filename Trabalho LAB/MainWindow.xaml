@@ -29,7 +29,7 @@
         </Viewbox>
         <Viewbox x:Name="vbCorpo" Stretch="Uniform">
             <Grid Height="auto" Width="auto">
-                <TextBlock x:Name="tbData" HorizontalAlignment="Left" TextWrapping="Wrap" Text="" VerticalAlignment="Top" FontSize="20" FontFamily="Bradley Hand ITC" FontWeight="Bold" Margin="20,120,0,0" Width="auto"/>
+                <TextBlock x:Name="tbData" HorizontalAlignment="Left" TextWrapping="Wrap" Text="" VerticalAlignment="Top" FontSize="25" FontFamily="Bradley Hand ITC" FontWeight="Bold" Margin="20,120,0,0" Width="auto"/>
                 <Calendar Width="300" HorizontalAlignment="Left" Margin="1500,130,0,670" FontFamily="Bradley Hand ITC"/>
                 <local:panel_lateral x:Name="plFiltros" Margin="1400,120,-100,447"/>
             </Grid>
