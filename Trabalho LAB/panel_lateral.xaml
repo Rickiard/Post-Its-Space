@@ -35,7 +35,8 @@
                     <TextBlock Text="Título:" Margin="10,190,10,170" HorizontalAlignment="Center" FontSize="20" FontFamily="Bradley Hand ITC" FontWeight="Bold"/>
                     <TextBox x:Name="tbTitulo" Margin="10,220,10,140" FontFamily="Bradley Hand ITC"/>
                     <TextBlock Text="Data:" Margin="10,250,10,110" HorizontalAlignment="Center" FontSize="20" FontFamily="Bradley Hand ITC" FontWeight="Bold"/>
-                    <DatePicker x:Name="dpFiltro" Margin="10,280,10,75" FontFamily="Bradley Hand ITC"/>
+                    <DatePicker x:Name="dpFiltroDe" Margin="10,280,120,75" FontFamily="Bradley Hand ITC"/>
+                    <DatePicker x:Name="dpFiltroAte" Margin="120,280,10,75" FontFamily="Bradley Hand ITC"/>
                     <Button Content="FILTRAR" Margin="0,330,0,0" FontSize="20" Background="Green" Style="{StaticResource button}" HorizontalAlignment="Center" Height="50" Width="200"/>
                 </Grid>
             </Border>
