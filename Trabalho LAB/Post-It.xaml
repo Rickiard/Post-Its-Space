@@ -29,6 +29,6 @@
         <TextBlock x:Name="tbDataHora" Text="Data - Hora" FontSize="16" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,236,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold" Opacity="0.5"/>
 
         <!-- Additional Details -->
-        <TextBlock x:Name="tbDados" Text="Periodiciodade - Importância - Estado" FontSize="16" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,257,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold" Opacity="0.5"/>
+        <TextBlock x:Name="tbDados" FontSize="16" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,257,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold" Opacity="0.5"><Run Text="Periodiciodade - Importância"/><LineBreak/><Run/></TextBlock>
     </Grid>
 </UserControl>
