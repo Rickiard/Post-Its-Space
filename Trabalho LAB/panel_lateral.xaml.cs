@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Shell;
 
 namespace Trabalho_LAB
 {
@@ -20,10 +22,23 @@ namespace Trabalho_LAB
     /// </summary>
     public partial class panel_lateral : UserControl
     {
+        string iconFiltro = Directory.GetCurrentDirectory();
+        string tempPath = String.Empty;
+
         public panel_lateral()
         {
             InitializeComponent();
             sidePanel.Visibility = Visibility.Collapsed;
+
+            //definicao do icon
+            while (!File.Exists(tempPath))
+            {
+                iconFiltro = (Directory.GetParent(iconFiltro.ToString())).ToString();
+                tempPath = iconFiltro + "\\Assets\\Rectangle 24.png";
+            }
+
+            Uri icon = new Uri(tempPath, UriKind.RelativeOrAbsolute); //obter icon
+            iFiltroIcon.Source = BitmapFrame.Create(icon); //define o icon
         }
 
         private void ToggleButton_Checked(object sender, RoutedEventArgs e)
