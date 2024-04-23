@@ -99,5 +99,10 @@ namespace Trabalho_LAB
             Uri iconUri = new Uri(tempPath, UriKind.RelativeOrAbsolute); //obter icon
             this.Icon = BitmapFrame.Create(iconUri); //define o icon
         }
+
+        private void btnRemover_Click(object sender, RoutedEventArgs e)
+        {
+            return;
+        }
     }
 } 
