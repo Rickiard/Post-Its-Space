@@ -24,5 +24,13 @@ namespace Trabalho_LAB
         {
             InitializeComponent();
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            if (btnFavorito.Content == "★")
+                btnFavorito.Content = "☆";
+            else
+                btnFavorito.Content = "★";
+        }
     }
 }

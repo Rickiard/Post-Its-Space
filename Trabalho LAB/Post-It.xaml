@@ -10,7 +10,7 @@
         <!-- Icon (Square) -->
         <Rectangle HorizontalAlignment="Left" Height="50" Stroke="Black" VerticalAlignment="Top" Width="300" Fill="Black" Opacity="0.2"/>
 
-        <ComboBox Width="100" Height="20" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,15,0,0">
+        <ComboBox Width="100" Height="20" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,15,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold">
             <ComboBoxItem Content="Por Iniciar"/>
             <ComboBoxItem Content="Em Execução"/>
             <ComboBoxItem Content="Terminado"/>
@@ -18,9 +18,9 @@
 
         <TextBlock x:Name="tbTitulo" Text="Título" FontSize="16" FontWeight="Bold" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,17,0,0" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
 
-        <TextBlock Text="☆" FontSize="30" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,10,0"/>
+        <Button x:Name="btnFavorito" Content="☆" FontSize="30" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,10,0" Background="{x:Null}" BorderBrush="{x:Null}" Click="Button_Click"/>
 
-        <TextBlock Text="✎" FontSize="30" Foreground="Black" HorizontalAlignment="Right" Margin="0,1,41,0" VerticalAlignment="Top"/>
+        <Button x:Name="btnEditar" Content="✎" FontSize="30" Foreground="Black" HorizontalAlignment="Right" Margin="0,1,41,0" VerticalAlignment="Top" BorderBrush="{x:Null}" Background="{x:Null}"/>
 
         <!-- "Pagar Propinas" Text -->
         <TextBlock x:Name="Nota" Text="Nota" FontSize="20" FontWeight="Bold" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
