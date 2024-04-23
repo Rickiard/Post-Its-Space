@@ -83,5 +83,14 @@ namespace Trabalho_LAB
             tbData.Text = resultado;
         }
 
+        private void Nota_TextChanged(object sender, TextChangedEventArgs e)
+        {
+
+        }
+
+        private void RadioButton_Checked(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 } 
