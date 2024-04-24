@@ -37,22 +37,36 @@
             <TextBox x:Name="hora_inicio" HorizontalAlignment="Left" Margin="323,532,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="146" Height="78" Text="Hora" TextAlignment="Center" FontSize="60" FontFamily="Gabriola" Opacity="0.5"/>
             <TextBox x:Name="data_fim" HorizontalAlignment="Left" Margin="537,532,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="145" Height="78" Text="Data" TextAlignment="Center" FontSize="60" FontFamily="Gabriola" Opacity="0.5"/>
             <TextBox x:Name="hora_fim" HorizontalAlignment="Left" Margin="719,532,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="145" Height="78" Text="Hora" TextAlignment="Center" FontSize="60" FontFamily="Gabriola" Opacity="0.5"/>
-            <Button x:Name="segunda" Content="S" Margin="137,719,0,0" Background="White" Style="{StaticResource periodicidade}" Height="60" Width="59"/>
-            <Button x:Name="terça" Content="T" Margin="211,719,0,0" Background="White" Style="{StaticResource periodicidade}" Height="60" Width="59"/>
-            <Button x:Name="quarta" Content="Q" Margin="287,719,0,0" Background="White" Style="{StaticResource periodicidade}" Height="60" Width="59"/>
-            <Button x:Name="quinta" Content="Q" Margin="366,719,0,0" Background="White" Style="{StaticResource periodicidade}" Height="60" Width="58"/>
-            <Button x:Name="sexta" Content="S" Margin="440,719,0,0" Background="White" Style="{StaticResource periodicidade}" Height="60" Width="58"/>
-            <Button x:Name="sabado" Content="S" Margin="514,719,0,0" Background="White" Style="{StaticResource periodicidade}" Height="60" Width="58"/>
-            <Button x:Name="domingo" Content="D" Margin="592,719,0,0" Background="White" Style="{StaticResource periodicidade}" Height="60" Width="58"/>
-            <RadioButton x:Name="Diaria" Content="Diaria" HorizontalAlignment="Left" Margin="137,799,0,0" VerticalAlignment="Top" Height="46" Width="133" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
-            <RadioButton x:Name="Semanal" Content="Semanal" HorizontalAlignment="Left" Margin="352,799,0,0" VerticalAlignment="Top" Height="46" Width="179" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
-            <TextBlock HorizontalAlignment="Left" Margin="147,652,0,0" TextWrapping="Wrap" Text="Periodicidade:" FontSize="40" VerticalAlignment="Top" Height="47" Width="229" FontFamily="Script MT Bold"/>
-            <TextBlock HorizontalAlignment="Left" Margin="147,479,0,0" TextWrapping="Wrap" Text="De:" FontSize="40" VerticalAlignment="Top" Height="47" Width="57" FontFamily="Script MT Bold"/>
-            <TextBlock HorizontalAlignment="Left" Margin="537,479,0,0" TextWrapping="Wrap" FontSize="40" VerticalAlignment="Top" Height="47" Width="62" FontFamily="Script MT Bold"><Run Language="pt-pt" Text="até"/><Run Text=":"/></TextBlock>
-            <TextBlock HorizontalAlignment="Left" Margin="147,177,0,0" TextWrapping="Wrap" FontSize="40" VerticalAlignment="Top" Height="47" Width="123" FontFamily="Script MT Bold"><Run Language="pt-pt" Text="Titulo"/><Run Text=":"/></TextBlock>
-            <TextBlock HorizontalAlignment="Left" Margin="147,331,0,0" TextWrapping="Wrap" FontSize="40" VerticalAlignment="Top" Height="47" Width="123" FontFamily="Script MT Bold"><Run Language="pt-pt" Text="Nota"/><Run Text=":"/></TextBlock>
-            <TextBlock HorizontalAlignment="Left" Margin="147,882,0,0" TextWrapping="Wrap" Text="Periodicidade:" FontSize="40" VerticalAlignment="Top" Height="47" Width="229" FontFamily="Script MT Bold"/>
-            <ComboBox HorizontalAlignment="Left" Margin="166,935,0,0" VerticalAlignment="Top" Width="303" Height="35"/>
+            <Button x:Name="segunda" Content="S" Margin="137,719,0,0" Style="{StaticResource periodicidade}"/>
+            <Button x:Name="terça" Content="T" Margin="211,719,0,0" Style="{StaticResource periodicidade}"/>
+            <Button x:Name="quarta" Content="Q" Margin="287,719,0,0" Style="{StaticResource periodicidade}"/>
+            <Button x:Name="quinta" Content="Q" Margin="366,719,0,0" Style="{StaticResource periodicidade}"/>
+            <Button x:Name="sexta" Content="S" Margin="440,719,0,0" Style="{StaticResource periodicidade}"/>
+            <Button x:Name="sabado" Content="S" Margin="514,719,0,0" Style="{StaticResource periodicidade}"/>
+            <Button x:Name="domingo" Content="D" Margin="592,719,0,0" Style="{StaticResource periodicidade}"/>
+            <RadioButton GroupName="periodicidade" x:Name="Diaria" Content="Diaria" HorizontalAlignment="Left" Margin="137,799,0,0" VerticalAlignment="Top" Height="46" Width="133" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
+            <RadioButton GroupName="periodicidade" x:Name="Semanal" Content="Semanal" HorizontalAlignment="Left" Margin="352,799,0,0" VerticalAlignment="Top" Height="46" Width="179" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
+            <TextBlock Margin="147,652,0,0" Style="{StaticResource Titulo}" Text="Periodicidade:" Width="229"/>
+            <TextBlock Margin="147,479,0,0" Text="De:" Width="57" Style="{StaticResource Titulo}"/>
+            <TextBlock Margin="537,479,0,0" Width="62" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="até"/><Run Text=":"/></TextBlock>
+            <TextBlock Margin="147,177,0,0" Width="123" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Titulo"/><Run Text=":"/></TextBlock>
+            <TextBlock Margin="147,331,0,0" Width="123" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Nota"/><Run Text=":"/></TextBlock>
+            <TextBlock Margin="147,882,0,0" Width="351" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Nivel de importancia"/><Run Text=":"/></TextBlock>
+            <TextBlock Margin="147,1006,0,0"  Width="351" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Estado"/><Run Text=":"/></TextBlock>
+            <TextBlock Margin="147,1130,0,0"  Width="351" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Lembrete"/><Run Text=":"/></TextBlock>
+            <ComboBox HorizontalAlignment="Left" Margin="147,935,0,0" VerticalAlignment="Top" Width="444" Height="41" FontSize="30">
+                <ComboBoxItem Content="Pouco Importante"/>
+                <ComboBoxItem Content="Normal"/>
+                <ComboBoxItem Content="Importante"/>
+                <ComboBoxItem Content="Prioritaria"/>
+            </ComboBox>
+            <ComboBox HorizontalAlignment="Left" Margin="147,1059,0,0" VerticalAlignment="Top" Width="444" Height="41" FontSize="30">
+                <ComboBoxItem Content="Por Iniciar"/>
+                <ComboBoxItem Content="Em Execução"/>
+                <ComboBoxItem Content="Concluida"/>
+            </ComboBox>
+            <RadioButton GroupName="email" x:Name="email" Content="Email" HorizontalAlignment="Left" Margin="137,1183,0,0" VerticalAlignment="Top" Height="46" Width="133" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
+            <RadioButton GroupName="notificacao" x:Name="notificaçao" Content="Notificação" HorizontalAlignment="Left" Margin="352,1183,0,0" VerticalAlignment="Top" Height="46" Width="210" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
         </Grid>
     </ScrollViewer>
 </Window>
