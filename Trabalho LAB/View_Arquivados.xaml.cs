@@ -19,8 +19,12 @@ namespace Trabalho_LAB
     /// </summary>
     public partial class View_Arquivados : Window
     {
+        private App app;
+
         public View_Arquivados()
         {
+            app = App.Current as App;
+
             InitializeComponent();
         }
     }

@@ -4,7 +4,6 @@
              xmlns:local="clr-namespace:Trabalho_LAB"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-
         <Style x:Key="button" TargetType="{x:Type Button}">
             <Setter Property="HorizontalAlignment" Value="Left"/>
             <Setter Property="VerticalAlignment" Value="Top"/>

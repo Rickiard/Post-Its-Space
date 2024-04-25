@@ -19,8 +19,12 @@ namespace Trabalho_LAB
     /// </summary>
     public partial class View_Favoritos : Window
     {
+        private App app;
+
         public View_Favoritos()
         {
+            app = App.Current as App;
+
             InitializeComponent();
         }
     }
