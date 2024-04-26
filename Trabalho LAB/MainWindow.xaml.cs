@@ -82,5 +82,15 @@ namespace Trabalho_LAB
             // Define o texto do TextBlock com a string formatada
             tbData.Text = resultado;
         }
+
+        private void Nota_TextChanged(object sender, TextChangedEventArgs e)
+        {
+
+        }
+
+        private void RadioButton_Checked(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 } 
