@@ -69,4 +69,95 @@
             <RadioButton GroupName="notificacao" x:Name="notificaçao" Content="Notificação" HorizontalAlignment="Left" Margin="352,1183,0,0" VerticalAlignment="Top" Height="46" Width="210" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
         </Grid>
     </ScrollViewer>
+</Window>                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button x:Name="btnRemover" Content="Remover Post-it"
+                            HorizontalAlignment="Left"
+                            Margin="600,0,0,0"
+                            VerticalAlignment="Top"
+                            Foreground="White"
+                            FontSize="48"
+                            FontFamily="Bradley Hand ITC"
+                            Background="#FF0000"
+                            Padding="20,10">
+                            <Button.Style>
+                                <Style TargetType="{x:Type Button}">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="{x:Type Button}">
+                                                <Border Background="{TemplateBinding Background}"
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    CornerRadius="30">
+                                                    <ContentPresenter HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button x:Name="btnFavoritos" Content="Favoritos"
+                            HorizontalAlignment="Left"
+                            Margin="980,0,0,0"
+                            VerticalAlignment="Top"
+                            Foreground="White"
+                            FontSize="48"
+                            FontFamily="Bradley Hand ITC"
+                            Background="#FF505050"
+                            Padding="20,10">
+                            <Button.Style>
+                                <Style TargetType="{x:Type Button}">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="{x:Type Button}">
+                                                <Border Background="{TemplateBinding Background}"
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    CornerRadius="30">
+                                                    <ContentPresenter HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button x:Name="btnArquivados" Content="Arquivados"
+                            HorizontalAlignment="Left"
+                            Margin="1220,0,0,0"
+                            VerticalAlignment="Top"
+                            Foreground="White"
+                            FontSize="48"
+                            FontFamily="Bradley Hand ITC"
+                            Background="#FF505050"
+                            Padding="20,10">
+                            <Button.Style>
+                                <Style TargetType="{x:Type Button}">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="{x:Type Button}">
+                                                <Border Background="{TemplateBinding Background}"
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    CornerRadius="30">
+                                                    <ContentPresenter HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </Grid>
+                </Viewbox>
+                <!--local:Post_It Width="300" Height="300" Margin="50,250,1550,-360"-->  
+            </Grid>
+        </Viewbox>
+        <TextBlock x:Name="tbData" HorizontalAlignment="Left" Margin="20,100,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" FontSize="25" FontFamily="Bradley Hand ITC" FontWeight="Bold"/>
+    </Grid>
 </Window>
