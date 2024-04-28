@@ -100,9 +100,9 @@ namespace Trabalho_LAB
             this.Icon = BitmapFrame.Create(iconUri); //define o icon
         }
 
-        private void btnRemover_Click(object sender, RoutedEventArgs e)
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
-            return;
+            app.Shutdown();
         }
     }
 } 
