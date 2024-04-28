@@ -25,7 +25,7 @@ namespace Trabalho_LAB
         {
             app = App.Current as App;
 
-            InitializeComponent();
+            //InitializeComponent();
         }
     }
 }
