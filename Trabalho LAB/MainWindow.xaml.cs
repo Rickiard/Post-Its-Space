@@ -85,6 +85,8 @@ namespace Trabalho_LAB
 
             this.MinHeight = screenHeight; //define o minimo de largura para se adaptar à resolucao do pc
             this.MinWidth = screenWidth; //define o minimo de comprimento para se adaptar à resolucao do pc
+            ccWindow.MinHeight = screenHeight;
+            ccWindow.MinWidth = screenWidth;
         }
 
         private void defIcon()
