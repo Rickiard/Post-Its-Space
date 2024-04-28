@@ -104,5 +104,10 @@ namespace Trabalho_LAB
         {
             app.Shutdown();
         }
+
+        private void btnRemover_Click(object sender, RoutedEventArgs e)
+        {
+            ccWindow.Content = app.remover.gRemover;
+        }
     }
 } 

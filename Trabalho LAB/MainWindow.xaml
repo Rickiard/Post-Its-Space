@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:Trabalho_LAB"
         mc:Ignorable="d"
         Title="Post-its Space" SizeToContent="WidthAndHeight" Height="1080" Width="1920" ResizeMode="NoResize" WindowStyle="SingleBorderWindow" MinHeight="600" MinWidth="800" Closed="Window_Closing">
-    <Grid x:Name="MainGrid">
+    <ContentControl x:Name="ccWindow">
+        <Grid x:Name="MainGrid">
         <Viewbox x:Name="vbCabecalho" HorizontalAlignment="Center" VerticalAlignment="Top">
             <Grid Height="120" Width="1920">
                 <Rectangle x:Name="rCabecalho" HorizontalAlignment="Center" Height="120" Stroke="Black" VerticalAlignment="Center" Width="1920" Fill="Black"/>
@@ -20,7 +21,7 @@
                     <Grid Height="69.860000000000014" Width="1456.8866666666668">
                         <Button x:Name="btnVer" Content="Ver Post-its" Margin="0,0,0,0" Background="#FF505050" BorderBrush="#FFACACAC" BorderThickness="5" Style="{StaticResource button}"/>
                         <Button x:Name="btnNovo" Content="Novo Post-it" Margin="300,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
-                        <Button x:Name="btnRemover" Content="Remover Post-it" Margin="600,0,0,0" Background="#FF0000" Style="{StaticResource button}"/>
+                        <Button x:Name="btnRemover" Content="Remover Post-it" Margin="600,0,0,0" Background="#FF0000" Style="{StaticResource button}" Click="btnRemover_Click"/>
                         <Button x:Name="btnFavoritos" Content="Favoritos" Margin="980,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
                         <Button x:Name="btnArquivados" Content="Arquivados" Margin="1220,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
                     </Grid>
@@ -34,5 +35,6 @@
                 <local:panel_lateral x:Name="plFiltros" Margin="1400,120,-100,447"/>
             </Grid>
         </Viewbox>
-    </Grid>
+        </Grid>
+    </ContentControl>
 </Window>
