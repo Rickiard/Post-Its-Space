@@ -27,21 +27,7 @@ namespace Trabalho_LAB
         {
             app = App.Current as App;
 
-            defResolution();
-        }
-
-        private void defResolution()
-        {
-            // Obter a resolução da tela primária
-            double screenWidth = SystemParameters.PrimaryScreenWidth;
-            double screenHeight = SystemParameters.PrimaryScreenHeight;
-
-            WindowState = WindowState.Maximized; //coloca a janela maximizada
-
             //InitializeComponent();
-
-            this.MinHeight = screenHeight; //define o minimo de largura para se adaptar à resolucao do pc
-            this.MinWidth = screenWidth; //define o minimo de comprimento para se adaptar à resolucao do pc
         }
     }
 }

@@ -111,5 +111,20 @@ namespace Trabalho_LAB
         {
             ccWindow.Content = app.remover.gRemover;
         }
+
+        private void btnNovo_Click(object sender, RoutedEventArgs e)
+        {
+            return;
+        }
+
+        private void btnFavoritos_Click(object sender, RoutedEventArgs e)
+        {
+            ccWindow.Content = app.favoritos.MainGrid;
+        }
+
+        private void btnArquivados_Click(object sender, RoutedEventArgs e)
+        {
+            ccWindow.Content = app.arquivo.MainGrid;
+        }
     }
 } 
