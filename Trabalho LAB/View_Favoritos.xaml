@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Trabalho_LAB"
         mc:Ignorable="d"
-        Title="Post-its Space" Height="1080" Width="1920">
+        Title="Post-its Space" Height="1080" Width="1920" WindowStyle="None">
     <Grid x:Name="MainGrid">
         <Viewbox x:Name="vbCabecalho" HorizontalAlignment="Center" VerticalAlignment="Top">
             <Grid Height="120" Width="1920">
@@ -23,6 +23,7 @@
                         <Button x:Name="btnRemover" Content="Remover Post-it" Margin="600,0,0,0" Background="#FF0000" Style="{StaticResource button}"/>
                         <Button x:Name="btnFavoritos" Content="Favoritos" Margin="980,0,0,0" Background="#FF505050" BorderBrush="#FFACACAC" BorderThickness="5" Style="{StaticResource button}"/>
                         <Button x:Name="btnArquivados" Content="Arquivados" Margin="1220,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
+                        <Button Content="X" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-20,-90,0" Click="Button_Click" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="Red"  FontSize="20" FontFamily="Bradley Hand ITC"/>
                     </Grid>
                 </Viewbox>
             </Grid>

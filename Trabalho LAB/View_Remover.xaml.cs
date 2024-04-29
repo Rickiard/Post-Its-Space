@@ -29,5 +29,10 @@ namespace Trabalho_LAB
 
             //InitializeComponent();
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            app.Shutdown();
+        }
     }
 }
