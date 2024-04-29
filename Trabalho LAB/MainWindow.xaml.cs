@@ -79,8 +79,6 @@ namespace Trabalho_LAB
             double screenWidth = SystemParameters.PrimaryScreenWidth;
             double screenHeight = SystemParameters.PrimaryScreenHeight;
 
-            WindowState = WindowState.Maximized; //coloca a janela maximizada
-
             InitializeComponent();
 
             this.MinHeight = screenHeight; //define o minimo de largura para se adaptar à resolucao do pc
