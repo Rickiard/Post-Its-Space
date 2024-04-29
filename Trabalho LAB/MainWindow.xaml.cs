@@ -124,5 +124,10 @@ namespace Trabalho_LAB
         {
             ccWindow.Content = app.arquivo.MainGrid;
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            app.Shutdown();
+        }
     }
 } 
