@@ -34,6 +34,10 @@ namespace Trabalho_LAB
 
             //Atualização dos dados do utilizador na primeira utilização
             tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+            app.novo.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+            app.remover.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+            app.favoritos.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+            app.arquivo.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
 
             defIcon(); // Define o icone da aplicação
 
