@@ -107,12 +107,12 @@ namespace Trabalho_LAB
 
         private void btnRemover_Click(object sender, RoutedEventArgs e)
         {
-            ccWindow.Content = app.remover.gRemover;
+            ccWindow.Content = app.remover.MainGrid;
         }
 
         private void btnNovo_Click(object sender, RoutedEventArgs e)
         {
-            return;
+            ccWindow.Content = app.novo.MainGrid;
         }
 
         private void btnFavoritos_Click(object sender, RoutedEventArgs e)

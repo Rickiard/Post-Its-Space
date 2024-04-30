@@ -19,9 +19,28 @@ namespace Trabalho_LAB
     /// </summary>
     public partial class View_Novo : Window
     {
+        private App app;
+
         public View_Novo()
         {
-            InitializeComponent();
+            app = App.Current as App;
+
+            //InitializeComponent();
+        }
+
+        private void Nota_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            return;
+        }
+
+        private void RadioButton_Checked(object sender, RoutedEventArgs e)
+        {
+            return;
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            app.Shutdown();
         }
     }
 }
