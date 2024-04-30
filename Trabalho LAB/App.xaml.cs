@@ -13,6 +13,7 @@ namespace Trabalho_LAB
         public View_Remover remover;
         public View_Arquivados arquivo;
         public View_Favoritos favoritos;
+        public View_Novo novo;
 
         public App()
         {
@@ -20,6 +21,7 @@ namespace Trabalho_LAB
             remover = new View_Remover();
             arquivo = new View_Arquivados();
             favoritos = new View_Favoritos();
+            novo = new View_Novo();
         }
     }
 }
