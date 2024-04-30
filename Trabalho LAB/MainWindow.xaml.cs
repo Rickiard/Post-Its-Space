@@ -34,10 +34,10 @@ namespace Trabalho_LAB
 
             //Atualização dos dados do utilizador na primeira utilização
             tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
-            app.novo.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
-            app.remover.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
-            app.favoritos.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
-            app.arquivo.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+            //app.novo.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+            //app.remover.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+            //app.favoritos.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+            //app.arquivo.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
 
             defIcon(); // Define o icone da aplicação
 
@@ -75,8 +75,8 @@ namespace Trabalho_LAB
 
             // Define o texto do TextBlock com a string formatada
             tbData.Text = resultado;
-            app.favoritos.tbData.Text = resultado;
-            app.arquivo.tbData.Text = resultado;
+            //app.favoritos.tbData.Text = resultado;
+            //app.arquivo.tbData.Text = resultado;
         }
 
         private void defResolution()
