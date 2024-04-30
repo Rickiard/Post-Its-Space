@@ -15,7 +15,7 @@
                         <EllipseGeometry Center="40,40" RadiusX="40" RadiusY="40"/>
                     </Image.Clip>
                 </Image>
-                <TextBlock HorizontalAlignment="Left" Margin="140,40,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="White" RenderTransformOrigin="0.809,0.436"><Run Text="João Pacheco"/><LineBreak/><Run Text="joaopacheco@outlook.pt"/></TextBlock>
+                <TextBlock x:Name="tbData" HorizontalAlignment="Left" Margin="140,40,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="White" RenderTransformOrigin="0.809,0.436"><Run Text="João Pacheco"/><LineBreak/><Run Text="joaopacheco@outlook.pt"/></TextBlock>
                 <Viewbox x:Name="vbButtons" HorizontalAlignment="Left" Height="70" Stretch="Fill" VerticalAlignment="Center" Width="1457" Margin="350,0,0,0">
                     <Grid Height="69.860000000000014" Width="1456.8866666666668">
                         <Button x:Name="btnVer" Content="Ver Post-its" Margin="0,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
@@ -38,10 +38,10 @@
                     </local:Post_It>
                     <TextBox x:Name="Titulo" HorizontalAlignment="Left" Margin="147,110,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="514" Height="78" FontSize="60" FontFamily="Bradley Hand ITC"/>
                     <TextBox x:Name="Nota" HorizontalAlignment="Left" Margin="147,260,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="513" Height="81" FontSize="60" FontFamily="Bradley Hand ITC" TextChanged="Nota_TextChanged"/>
-                    <TextBox x:Name="data_inicio" HorizontalAlignment="Left" Margin="147,410,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="145" Height="78" Text="Data" TextAlignment="Center" FontSize="60" FontFamily="Gabriola" Opacity="0.5"/>
-                    <TextBox x:Name="hora_inicio" HorizontalAlignment="Left" Margin="323,410,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="146" Height="78" Text="Hora" TextAlignment="Center" FontSize="60" FontFamily="Gabriola" Opacity="0.5"/>
-                    <TextBox x:Name="data_fim" HorizontalAlignment="Left" Margin="537,410,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="145" Height="78" Text="Data" TextAlignment="Center" FontSize="60" FontFamily="Gabriola" Opacity="0.5"/>
-                    <TextBox x:Name="hora_fim" HorizontalAlignment="Left" Margin="719,410,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="145" Height="78" Text="Hora" TextAlignment="Center" FontSize="60" FontFamily="Gabriola" Opacity="0.5"/>
+                    <TextBox x:Name="hora_inicio" HorizontalAlignment="Left" Margin="323,410,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="146" Height="78" Text="Hora" TextAlignment="Center" FontSize="60" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
+                    <TextBox x:Name="hora_fim" HorizontalAlignment="Left" Margin="719,410,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="145" Height="78" Text="Hora" TextAlignment="Center" FontSize="60" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
+                    <DatePicker x:Name="data_inicio" HorizontalAlignment="Left" Margin="147,410,0,0" VerticalAlignment="Top" Text="Data" Width="145" Height="78" FontSize="60" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
+                    <DatePicker x:Name="data_fim" HorizontalAlignment="Left" Margin="537,410,0,0" VerticalAlignment="Top" Text="Data" Width="145" Height="78" FontSize="60" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
                     <Button x:Name="segunda" Content="S" Margin="137,600,0,0" Style="{StaticResource periodicidade}"/>
                     <Button x:Name="terça" Content="T" Margin="211,600,0,0" Style="{StaticResource periodicidade}"/>
                     <Button x:Name="quarta" Content="Q" Margin="287,600,0,0" Style="{StaticResource periodicidade}"/>
