@@ -75,6 +75,8 @@ namespace Trabalho_LAB
 
             // Define o texto do TextBlock com a string formatada
             tbData.Text = resultado;
+            app.favoritos.tbData.Text = resultado;
+            app.arquivo.tbData.Text = resultado;
         }
 
         private void defResolution()
