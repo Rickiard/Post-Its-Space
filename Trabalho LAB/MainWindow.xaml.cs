@@ -22,8 +22,6 @@ namespace Trabalho_LAB
     public partial class MainWindow : Window
     {
         private DispatcherTimer timer;            
-        string iconPath = Directory.GetCurrentDirectory();
-        string tempPath = String.Empty;
         private App app;
 
         public MainWindow()
@@ -38,8 +36,6 @@ namespace Trabalho_LAB
             //app.remover.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
             //app.favoritos.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
             //app.arquivo.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
-
-            defIcon(); // Define o icone da aplicação
 
             // Inicializa o temporizador para atualizar a data e hora a cada segundo
             timer = new DispatcherTimer();
@@ -91,19 +87,6 @@ namespace Trabalho_LAB
             this.MinWidth = screenWidth; //define o minimo de comprimento para se adaptar à resolucao do pc
             ccWindow.MinHeight = screenHeight;
             ccWindow.MinWidth = screenWidth;
-        }
-
-        private void defIcon()
-        {
-            //definicao do icon
-            while (!File.Exists(tempPath))
-            {
-                iconPath = (Directory.GetParent(iconPath.ToString())).ToString();
-                tempPath = iconPath + "\\Assets\\645771.png";
-            }
-
-            Uri iconUri = new Uri(tempPath, UriKind.RelativeOrAbsolute); //obter icon
-            this.Icon = BitmapFrame.Create(iconUri); //define o icon
         }
 
         private void Window_Closing(object sender, EventArgs e)
