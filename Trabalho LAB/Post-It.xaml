@@ -10,7 +10,7 @@
         <!-- Icon (Square) -->
         <Rectangle HorizontalAlignment="Left" Height="50" Stroke="Black" VerticalAlignment="Top" Width="300" Fill="Black" Opacity="0.2"/>
 
-        <ComboBox Width="100" Height="20" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,15,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold">
+        <ComboBox x:Name="cbPostIt" Width="100" Height="20" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,15,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold">
             <ComboBoxItem Content="Por Iniciar"/>
             <ComboBoxItem Content="Em Execução"/>
             <ComboBoxItem Content="Terminado"/>
