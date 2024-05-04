@@ -21,6 +21,14 @@
                         <local:Post_It.RenderTransform>
                             <ScaleTransform ScaleX="2" ScaleY="2"/>
                         </local:Post_It.RenderTransform>
+
+                        <!-- Vinculando a visibilidade dos componentes -->
+                        <local:Post_It.CbPostItVisibility>
+                            <Visibility>Collapsed</Visibility>
+                        </local:Post_It.CbPostItVisibility>
+                        <local:Post_It.BtnEditarVisibility>
+                            <Visibility>Collapsed</Visibility>
+                        </local:Post_It.BtnEditarVisibility>
                     </local:Post_It>
                     <TextBox x:Name="Titulo" HorizontalAlignment="Left" Margin="147,110,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="514" Height="78" FontSize="60" FontFamily="Bradley Hand ITC"/>
                     <TextBox x:Name="Nota" HorizontalAlignment="Left" Margin="147,260,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="513" Height="81" FontSize="60" FontFamily="Bradley Hand ITC" TextChanged="Nota_TextChanged"/>

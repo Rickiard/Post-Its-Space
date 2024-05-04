@@ -32,5 +32,24 @@ namespace Trabalho_LAB
             else
                 btnFavorito.Content = "★";
         }
+
+        // Propriedades de Dependência para os componentes que você deseja ocultar
+        public static readonly DependencyProperty CbPostItVisibilityProperty =
+            DependencyProperty.Register("CbPostItVisibility", typeof(Visibility), typeof(Post_It), new PropertyMetadata(Visibility.Visible));
+
+        public static readonly DependencyProperty BtnEditarVisibilityProperty =
+            DependencyProperty.Register("BtnEditarVisibility", typeof(Visibility), typeof(Post_It), new PropertyMetadata(Visibility.Visible));
+
+        public Visibility CbPostItVisibility
+        {
+            get { return (Visibility)GetValue(CbPostItVisibilityProperty); }
+            set { SetValue(CbPostItVisibilityProperty, value); }
+        }
+
+        public Visibility BtnEditarVisibility
+        {
+            get { return (Visibility)GetValue(BtnEditarVisibilityProperty); }
+            set { SetValue(BtnEditarVisibilityProperty, value); }
+        }
     }
 }

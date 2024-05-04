@@ -24,10 +24,6 @@ namespace Trabalho_LAB
         public View_Novo()
         {
             app = App.Current as App;
-        
-            PostItPreview = new Post_It();
-            PostItPreview.cbPostIt.Visibility = Visibility.Collapsed;
-            PostItPreview.btnEditar.Visibility = Visibility.Collapsed;
             
             InitializeComponent();
         }
