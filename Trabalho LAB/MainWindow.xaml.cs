@@ -46,6 +46,9 @@ namespace Trabalho_LAB
             app.model.cancelar += Model_cancelar;
             app.model.AtualizarImagemPerfil += Model_AtualizarImagemPerfil;
             app.model.AtualizarDados += Model_AtualizarDados;
+
+            //Post_It post_It = new Post_It(); // Instanciando o UserControl
+            //gCorpo.Children.Add(post_It); // Adicionando ao Grid
         }
 
         private void carregaDados()

@@ -10,7 +10,7 @@
     <Grid x:Name="MainGrid">
         <ContentControl x:Name="ccWindow" Height="auto" Width="auto" MinHeight="600" MinWidth="800">
             <Viewbox x:Name="vbCorpo" Stretch="Uniform">
-                <Grid Height="960" Width="1920" VerticalAlignment="Bottom">
+                <Grid x:Name="gCorpo" Height="960" Width="1920" VerticalAlignment="Top">
                     <TextBlock x:Name="tbData" HorizontalAlignment="Left" TextWrapping="Wrap" Text="" VerticalAlignment="Top" FontSize="25" FontFamily="Bradley Hand ITC" FontWeight="Bold" Margin="20,120,0,0" Width="auto"/>
                     <Calendar Width="300" HorizontalAlignment="Left" Margin="1500,200,-100,500" FontFamily="Bradley Hand ITC">
                         <Calendar.RenderTransform>
