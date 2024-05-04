@@ -29,7 +29,7 @@ namespace Trabalho_LAB
             PostItPreview.cbPostIt.Visibility = Visibility.Collapsed;
             PostItPreview.btnEditar.Visibility = Visibility.Collapsed;
             
-            //InitializeComponent();
+            InitializeComponent();
         }
 
         private void Nota_TextChanged(object sender, TextChangedEventArgs e)
@@ -40,11 +40,6 @@ namespace Trabalho_LAB
         private void RadioButton_Checked(object sender, RoutedEventArgs e)
         {
             return;
-        }
-
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            app.Shutdown();
         }
     }
 }

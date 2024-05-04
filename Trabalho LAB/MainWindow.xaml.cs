@@ -32,10 +32,6 @@ namespace Trabalho_LAB
 
             //Atualização dos dados do utilizador na primeira utilização
             tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
-            //app.novo.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
-            //app.remover.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
-            //app.favoritos.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
-            //app.arquivo.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
 
             // Inicializa o temporizador para atualizar a data e hora a cada segundo
             timer = new DispatcherTimer();
@@ -71,8 +67,9 @@ namespace Trabalho_LAB
 
             // Define o texto do TextBlock com a string formatada
             tbData.Text = resultado;
-            //app.favoritos.tbData.Text = resultado;
-            //app.arquivo.tbData.Text = resultado;
+            app.ver.tbData.Text = resultado;
+            app.favoritos.tbData.Text = resultado;
+            app.arquivo.tbData.Text = resultado;
         }
 
         private void defResolution()
@@ -96,21 +93,41 @@ namespace Trabalho_LAB
 
         private void btnRemover_Click(object sender, RoutedEventArgs e)
         {
+            btnVer.BorderThickness = new Thickness(0);
+            btnNovo.BorderThickness = new Thickness(0);
+            btnRemover.BorderThickness = new Thickness(5);
+            btnFavoritos.BorderThickness = new Thickness(0);
+            btnArquivados.BorderThickness = new Thickness(0);
             ccWindow.Content = app.remover.MainGrid;
         }
 
         private void btnNovo_Click(object sender, RoutedEventArgs e)
         {
+            btnVer.BorderThickness = new Thickness(0);
+            btnNovo.BorderThickness = new Thickness(5);
+            btnRemover.BorderThickness = new Thickness(0);
+            btnFavoritos.BorderThickness = new Thickness(0);
+            btnArquivados.BorderThickness = new Thickness(0);
             ccWindow.Content = app.novo.MainGrid;
         }
 
         private void btnFavoritos_Click(object sender, RoutedEventArgs e)
         {
+            btnVer.BorderThickness = new Thickness(0);
+            btnNovo.BorderThickness = new Thickness(0);
+            btnRemover.BorderThickness = new Thickness(0);
+            btnFavoritos.BorderThickness = new Thickness(5);
+            btnArquivados.BorderThickness = new Thickness(0);
             ccWindow.Content = app.favoritos.MainGrid;
         }
 
         private void btnArquivados_Click(object sender, RoutedEventArgs e)
         {
+            btnVer.BorderThickness = new Thickness(0);
+            btnNovo.BorderThickness = new Thickness(0);
+            btnRemover.BorderThickness = new Thickness(0);
+            btnFavoritos.BorderThickness = new Thickness(0);
+            btnArquivados.BorderThickness = new Thickness(5);
             ccWindow.Content = app.arquivo.MainGrid;
         }
 
@@ -121,7 +138,22 @@ namespace Trabalho_LAB
 
         private void iFoto_Click(object sender, RoutedEventArgs e)
         {
+            btnVer.BorderThickness = new Thickness(0);
+            btnNovo.BorderThickness = new Thickness(0);
+            btnRemover.BorderThickness = new Thickness(0);
+            btnFavoritos.BorderThickness = new Thickness(0);
+            btnArquivados.BorderThickness = new Thickness(0);
             ccWindow.Content = app.perfil.MainGrid;
+        }
+
+        private void btnVer_Click(object sender, RoutedEventArgs e)
+        {
+            btnVer.BorderThickness = new Thickness(5);
+            btnNovo.BorderThickness = new Thickness(0);
+            btnRemover.BorderThickness = new Thickness(0);
+            btnFavoritos.BorderThickness = new Thickness(0);
+            btnArquivados.BorderThickness = new Thickness(0);
+            ccWindow.Content = app.ver.MainGrid;
         }
     }
 } 

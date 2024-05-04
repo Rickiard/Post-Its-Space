@@ -30,7 +30,7 @@ namespace Trabalho_LAB
             
             defImage();
 
-            //InitializeComponent();
+            InitializeComponent();
         }
 
         private void defImage()

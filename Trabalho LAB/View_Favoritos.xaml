@@ -5,29 +5,15 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Trabalho_LAB"
         mc:Ignorable="d"
-        Title="Post-its Space" Height="1080" Width="1920" WindowStyle="None">
+        Title="Post-its Space" Height="960" Width="1920" WindowStyle="None">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="CustomStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
     <Grid x:Name="MainGrid">
-        <Viewbox x:Name="vbCabecalho" HorizontalAlignment="Center" VerticalAlignment="Top">
-            <Grid Height="120" Width="1920">
-                <Rectangle x:Name="rCabecalho" HorizontalAlignment="Center" Height="120" Stroke="Black" VerticalAlignment="Center" Width="1920" Fill="Black"/>
-                <Image x:Name="iFoto" HorizontalAlignment="Left" Height="80" Margin="28,16,0,0" VerticalAlignment="Top" Width="80">
-                    <Image.Clip>
-                        <EllipseGeometry Center="40,40" RadiusX="40" RadiusY="40"/>
-                    </Image.Clip>
-                </Image>
-                <TextBlock x:Name="tbDados" HorizontalAlignment="Left" Margin="140,40,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="White" RenderTransformOrigin="0.809,0.436"><Run Text="João Pacheco"/><LineBreak/><Run Text="joaopacheco@outlook.pt"/></TextBlock>
-                <Viewbox x:Name="vbButtons" HorizontalAlignment="Left" Height="70" Stretch="Fill" VerticalAlignment="Center" Width="1457" Margin="350,0,0,0">
-                    <Grid Height="69.860000000000014" Width="1456.8866666666668">
-                        <Button x:Name="btnVer" Content="Ver Post-its" Margin="0,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
-                        <Button x:Name="btnNovo" Content="Novo Post-it" Margin="300,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
-                        <Button x:Name="btnRemover" Content="Remover Post-it" Margin="600,0,0,0" Background="#FF0000" Style="{StaticResource button}"/>
-                        <Button x:Name="btnFavoritos" Content="Favoritos" Margin="980,0,0,0" Background="#FF505050" BorderBrush="#FFACACAC" BorderThickness="5" Style="{StaticResource button}"/>
-                        <Button x:Name="btnArquivados" Content="Arquivados" Margin="1220,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
-                        <Button Content="X" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-20,-90,0" Click="Button_Click" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="Red"  FontSize="20" FontFamily="Bradley Hand ITC"/>
-                    </Grid>
-                </Viewbox>
-            </Grid>
-        </Viewbox>
         <Viewbox x:Name="vbCorpo" Stretch="Uniform">
             <Grid Height="960" Width="1920" VerticalAlignment="Bottom">
                 <TextBlock x:Name="tbData" HorizontalAlignment="Left" TextWrapping="Wrap" Text="" VerticalAlignment="Top" FontSize="25" FontFamily="Bradley Hand ITC" FontWeight="Bold" Margin="20,120,0,0" Width="auto"/>

@@ -27,12 +27,7 @@ namespace Trabalho_LAB
         {
             app = App.Current as App;
 
-            //InitializeComponent();
-        }
-
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            app.Shutdown();
+            InitializeComponent();
         }
     }
 }
