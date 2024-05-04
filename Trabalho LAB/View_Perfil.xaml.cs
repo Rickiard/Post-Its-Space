@@ -26,8 +26,6 @@ namespace Trabalho_LAB
 
         public View_Perfil()
         {
-            btnUpload = new Button();
-            
             defImage();
 
             InitializeComponent();

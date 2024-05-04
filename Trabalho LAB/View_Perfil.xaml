@@ -19,7 +19,11 @@
         <Viewbox Stretch="Uniform">
             <Grid Width="1080">
                 <TextBlock FontFamily="Bradley Hand ITC" Margin="-800,-400,0,0" Width="100" Height="40" FontSize="30" ><Run Language="pt-pt" Text="Foto:"/></TextBlock>
-                <Button x:Name="btnUpload" Width="100" Height="100" Margin="-800,-250,0,0" BorderBrush="{x:Null}" Foreground="{x:Null}" Background="{x:Null}"/>
+                <Button x:Name="btnUpload" Width="100" Height="100" Margin="-800,-250,0,0" BorderBrush="Black">
+                    <Button.Background>
+                        <ImageBrush ImageSource="/Assets/Rectangle18.png"/>
+                    </Button.Background>
+                </Button>
                 <TextBlock TextWrapping="Wrap" FontFamily="Bradley Hand ITC" Margin="-800,-100,0,0" Width="100" Height="40" FontSize="30"><Run Language="pt-pt" Text="Nome:"/></TextBlock>
                 <TextBox Width="500" Height="20" Margin="-400,0,0,0"/>
                 <TextBlock TextWrapping="Wrap" FontFamily="Bradley Hand ITC" Margin="-800,100,0,0" Width="100" Height="40" FontSize="30"><Run Language="pt-pt" Text="Email:"/></TextBlock>
