@@ -30,12 +30,37 @@ namespace Trabalho_LAB
 
         private void Nota_TextChanged(object sender, TextChangedEventArgs e)
         {
-            return;
+            PostItPreview.Nota.Text = Nota.Text;
         }
 
-        private void RadioButton_Checked(object sender, RoutedEventArgs e)
+        private void Titulo_TextChanged(object sender, TextChangedEventArgs e)
         {
-            return;
+            PostItPreview.tbTitulo.Text = Titulo.Text;
+        }
+
+        private void data_fim_LostFocus(object sender, RoutedEventArgs e)
+        {
+            PostItPreview.tbDataHora.Text = data_fim.Text;
+        }
+
+        private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (Semanal.IsChecked == true)
+                PostItPreview.tbDados.Text = "Semanal - " + cbImportancia.Text;
+            else if (Diaria.IsChecked == true)
+                PostItPreview.tbDados.Text = "Diária - " + cbImportancia.Text;
+            else
+                PostItPreview.tbDados.Text = "Periodicidade - " + cbImportancia.Text;
+        }
+
+        private void Diaria_Checked(object sender, RoutedEventArgs e)
+        {
+            PostItPreview.tbDados.Text = "Diária - " + cbImportancia.Text;
+        }
+
+        private void Semanal_Checked(object sender, RoutedEventArgs e)
+        {
+            PostItPreview.tbDados.Text = "Semanal - " + cbImportancia.Text;
         }
     }
 }
