@@ -33,11 +33,7 @@ namespace Trabalho_LAB
 
             defResolution(); // Define a resolução e inicializa os componentes gráficos
             defIcon(); // Define o Icon da Aplicação
-
-            //Atualização dos dados do utilizador na primeira utilização
-            tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
-            app.perfil.tbNome.Text = Environment.UserName;
-            app.perfil.tbEmail.Text = app.model.stringEmail();
+            carregaDados(); // Carrega os dados do utilizador
 
             // Inicializa o temporizador para atualizar a data e hora a cada segundo
             timer = new DispatcherTimer();
@@ -50,6 +46,76 @@ namespace Trabalho_LAB
             app.model.cancelar += Model_cancelar;
             app.model.AtualizarImagemPerfil += Model_AtualizarImagemPerfil;
             app.model.AtualizarDados += Model_AtualizarDados;
+        }
+
+        private void carregaDados()
+        {
+            //while (!Directory.Exists(tempPath))
+            //{
+            //    iconPath = Directory.GetParent(iconPath).ToString();
+            //    tempPath = Path.Combine(iconPath, "Assets");
+            //}
+
+            //// Verificar se o diretório existe, se não, criar
+            //if (!Directory.Exists(tempPath))
+            //{
+            //    Directory.CreateDirectory(tempPath);
+            //}
+
+            //// Gerar o caminho completo do arquivo
+            //string filePath = Path.Combine(tempPath, "dados.txt");
+
+            //if (!File.Exists(filePath))
+            //{
+                // Atualização dos dados do utilizador na primeira utilização
+                tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+                app.perfil.tbNome.Text = Environment.UserName;
+                app.perfil.tbEmail.Text = app.model.stringEmail();
+            //}
+            //else
+            //{
+            //    // Carregar os dados salvos do arquivo
+            //    using (StreamReader reader = new StreamReader(filePath))
+            //    {
+            //        string line;
+            //        while ((line = reader.ReadLine()) != null)
+            //        {
+            //            // Processar cada linha do arquivo
+            //            // Por exemplo, se as informações estiverem no formato "Chave: Valor", você pode separar a chave e o valor e agir de acordo
+            //            string[] parts = line.Split(new char[] { ':' }, 2, StringSplitOptions.RemoveEmptyEntries);
+            //            if (parts.Length == 2)
+            //            {
+            //                string key = parts[0].Trim();
+            //                string value = parts[1].Trim();
+
+            //                // Atualizar as informações conforme necessário
+            //                switch (key)
+            //                {
+            //                    case "Nome":
+            //                        app.perfil.tbNome.Text = value;
+            //                        break;
+            //                    case "Email":
+            //                        app.perfil.tbEmail.Text = value;
+            //                        break;
+            //                        // Adicione mais casos conforme necessário para outras informações
+            //                }
+            //            }
+            //        }
+            //        string imagePath = Path.ChangeExtension(filePath, "png"); // Supondo que a imagem foi salva como PNG
+
+            //        if (File.Exists(imagePath))
+            //        {
+            //            // Carregar a imagem de perfil
+            //            BitmapImage bitmapImage = new BitmapImage();
+            //            bitmapImage.BeginInit();
+            //            bitmapImage.UriSource = new Uri(imagePath);
+            //            bitmapImage.EndInit();
+
+            //            // Atribuir a imagem carregada ao controle de imagem no perfil
+            //            iFoto.Source = bitmapImage; // Substitua 'ImageControl' pelo nome do controle de imagem em seu aplicativo
+            //        }
+            //    }
+            //}
         }
 
         private void Model_AtualizarDados(string strNome, string strEmail)
