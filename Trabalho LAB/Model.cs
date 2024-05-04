@@ -9,6 +9,8 @@ namespace Trabalho_LAB
 {
     public class Model
     {
+        public event MetodosSemParametros cancelar;
+
         public string stringEmail()
         {
             string email = string.Empty;
@@ -33,6 +35,12 @@ namespace Trabalho_LAB
             }
 
             return email;
+        }
+
+        public void Cancelar()
+        {
+            if (cancelar != null)
+                cancelar();
         }
     }
 }

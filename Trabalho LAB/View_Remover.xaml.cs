@@ -29,5 +29,10 @@ namespace Trabalho_LAB
 
             InitializeComponent();
         }
+
+        private void btnCancelar_Click(object sender, RoutedEventArgs e)
+        {
+            app.model.Cancelar();
+        }
     }
 }

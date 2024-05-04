@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Trabalho_LAB"
         mc:Ignorable="d"
-        Title="Post-its Space" SizeToContent="WidthAndHeight" Height="960" Width="1920" ResizeMode="NoResize" WindowStyle="None" MinHeight="600" MinWidth="800">
+        Title="Post-its Space" Height="960" Width="1920" ResizeMode="NoResize" WindowStyle="None" MinHeight="600" MinWidth="800">
     
     <Window.Resources>
         <ResourceDictionary>
@@ -17,17 +17,17 @@
 
     <Grid x:Name="MainGrid">
         <Viewbox Stretch="Uniform">
-            <Grid Width="1080">
-                <TextBlock FontFamily="Bradley Hand ITC" Margin="-800,-400,0,0" Width="100" Height="40" FontSize="30" ><Run Language="pt-pt" Text="Foto:"/></TextBlock>
-                <Button x:Name="btnUpload" Width="100" Height="100" Margin="-800,-250,0,0" BorderBrush="Black">
+            <Grid Width="1920" Height="780">
+                <TextBlock FontFamily="Bradley Hand ITC" Margin="0,100,0,0" Width="200" Height="80" FontSize="60" HorizontalAlignment="Center" VerticalAlignment="Top" TextAlignment="Center" ><Run Language="pt-pt" Text="Foto:"/></TextBlock>
+                <Button x:Name="btnUpload" Width="200" Height="200" Margin="0,170,0,0" BorderBrush="Black" HorizontalAlignment="Center" VerticalAlignment="Top">
                     <Button.Background>
-                        <ImageBrush ImageSource="/Assets/Rectangle18.png"/>
+                        <ImageBrush ImageSource="{Binding ImageBrush}"/>
                     </Button.Background>
                 </Button>
-                <TextBlock TextWrapping="Wrap" FontFamily="Bradley Hand ITC" Margin="-800,-100,0,0" Width="100" Height="40" FontSize="30"><Run Language="pt-pt" Text="Nome:"/></TextBlock>
-                <TextBox Width="500" Height="20" Margin="-400,0,0,0"/>
-                <TextBlock TextWrapping="Wrap" FontFamily="Bradley Hand ITC" Margin="-800,100,0,0" Width="100" Height="40" FontSize="30"><Run Language="pt-pt" Text="Email:"/></TextBlock>
-                <TextBox Width="500" Height="20" Margin="-400,200,0,0"/>
+                <TextBlock TextWrapping="Wrap" TextAlignment="Center" FontFamily="Bradley Hand ITC" Margin="0,400,0,0" Width="200" Height="80" FontSize="60" HorizontalAlignment="Center" VerticalAlignment="Top"><Run Language="pt-pt" Text="Nome:"/></TextBlock>
+                <TextBox Width="500" Height="40" Margin="0,470,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Bradley Hand ITC" FontSize="50"/>
+                <TextBlock TextWrapping="Wrap" TextAlignment="Center" FontFamily="Bradley Hand ITC" Margin="0,530,0,0" Width="200" Height="80" FontSize="60" HorizontalAlignment="Center" VerticalAlignment="Top"><Run Language="pt-pt" Text="Email:"/></TextBlock>
+                <TextBox Width="500" Height="40" Margin="0,600,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Bradley Hand ITC" FontSize="50"/>
             </Grid>
         </Viewbox>
 
@@ -37,7 +37,7 @@
                 <Viewbox x:Name="vbButtonsRodape" HorizontalAlignment="Left" Height="70" Stretch="Fill" VerticalAlignment="Center" Width="1920">
                     <Grid Height="70" Width="2300">
                         <Button x:Name="btnRemoverPostIts" Content="ALTERAR" Margin="2000,0,0,0" Background="Green" Style="{StaticResource button}"/>
-                        <Button x:Name="btnCancelar" Content="CANCELAR" Margin="50,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
+                        <Button x:Name="btnCancelar" Content="CANCELAR" Margin="50,0,0,0" Background="#FF505050" Style="{StaticResource button}" Click="btnCancelar_Click"/>
                     </Grid>
                 </Viewbox>
             </Grid>

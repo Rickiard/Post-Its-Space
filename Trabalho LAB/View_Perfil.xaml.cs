@@ -23,15 +23,16 @@ namespace Trabalho_LAB
     {
         string iconPath = Directory.GetCurrentDirectory();
         string tempPath = String.Empty;
+        private App app;
 
         public View_Perfil()
         {
-            defImage();
-
             InitializeComponent();
+            ImageBrush();
+            app = App.Current as App;
         }
 
-        private void defImage()
+        private void ImageBrush()
         {
             while (!File.Exists(tempPath))
             {
@@ -43,6 +44,11 @@ namespace Trabalho_LAB
             ImageBrush brush = new ImageBrush();
             brush.ImageSource = new BitmapImage(iconUri);
             btnUpload.Background = brush;
+        }
+
+        private void btnCancelar_Click(object sender, RoutedEventArgs e)
+        {
+            app.model.Cancelar();
         }
     }
 }

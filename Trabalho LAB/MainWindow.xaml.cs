@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Shell;
 using System.Windows.Threading;
 
 namespace Trabalho_LAB
@@ -21,6 +22,8 @@ namespace Trabalho_LAB
     /// </summary>
     public partial class MainWindow : Window
     {
+        string iconPath = Directory.GetCurrentDirectory();
+        string tempPath = string.Empty;
         private DispatcherTimer timer;            
         private App app;
 
@@ -29,6 +32,7 @@ namespace Trabalho_LAB
             app = App.Current as App;
 
             defResolution(); // Define a resolução e inicializa os componentes gráficos
+            defIcon(); // Define o Icon da Aplicação
 
             //Atualização dos dados do utilizador na primeira utilização
             tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
@@ -40,6 +44,31 @@ namespace Trabalho_LAB
 
             // Inicia o temporizador
             timer.Start();
+
+            app.model.cancelar += Model_cancelar;
+        }
+
+        private void Model_cancelar()
+        {
+            btnVer.BorderThickness = new Thickness(5);
+            btnNovo.BorderThickness = new Thickness(0);
+            btnRemover.BorderThickness = new Thickness(0);
+            btnFavoritos.BorderThickness = new Thickness(0);
+            btnArquivados.BorderThickness = new Thickness(0);
+            ccWindow.Content = app.ver.MainGrid;
+        }
+
+        private void defIcon()
+        {
+            //definicao do icon
+            while (!File.Exists(tempPath))
+            {
+                iconPath = (Directory.GetParent(iconPath.ToString())).ToString();
+                tempPath = iconPath + "\\Assets\\645771.png";
+            }
+
+            Uri iconUri = new Uri(tempPath, UriKind.RelativeOrAbsolute); //obter icon
+            this.Icon = BitmapFrame.Create(iconUri); //define o icon
         }
 
         private void Timer_Tick(object sender, EventArgs e)

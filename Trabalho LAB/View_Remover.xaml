@@ -20,7 +20,7 @@
                 <Viewbox x:Name="vbButtonsRodape" HorizontalAlignment="Left" Height="70" Stretch="Fill" VerticalAlignment="Center" Width="1920">
                     <Grid Height="70" Width="2300">
                         <Button x:Name="btnRemoverPostIts" Content="REMOVER SELECIONADOS" Margin="1650,0,0,0" Background="#FF0000" Style="{StaticResource button}"/>
-                        <Button x:Name="btnCancelar" Content="CANCELAR" Margin="50,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
+                        <Button x:Name="btnCancelar" Content="CANCELAR" Margin="50,0,0,0" Background="#FF505050" Style="{StaticResource button}" Click="btnCancelar_Click"/>
                     </Grid>
                 </Viewbox>
             </Grid>
