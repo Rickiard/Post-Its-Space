@@ -118,5 +118,10 @@ namespace Trabalho_LAB
         {
             app.Shutdown();
         }
+
+        private void iFoto_Click(object sender, RoutedEventArgs e)
+        {
+            ccWindow.Content = app.perfil.MainGrid;
+        }
     }
 } 

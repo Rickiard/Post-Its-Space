@@ -30,16 +30,7 @@ namespace Trabalho_LAB
             
             defImage();
 
-            // Obter a resolução da tela primária
-            double screenWidth = SystemParameters.PrimaryScreenWidth;
-            double screenHeight = SystemParameters.PrimaryScreenHeight;
-
-            InitializeComponent();
-
-            Left = 0;
-
-            this.MinHeight = screenHeight; //define o minimo de largura para se adaptar à resolucao do pc
-            this.MinWidth = screenWidth;
+            //InitializeComponent();
         }
 
         private void defImage()

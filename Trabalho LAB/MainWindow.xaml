@@ -11,11 +11,11 @@
             <Viewbox x:Name="vbCabecalho" HorizontalAlignment="Center" VerticalAlignment="Top">
                 <Grid Height="120" Width="1920">
                     <Rectangle x:Name="rCabecalho" HorizontalAlignment="Center" Height="120" Stroke="Black" VerticalAlignment="Center" Width="1920" Fill="Black"/>
-                    <Image x:Name="iFoto" HorizontalAlignment="Left" Height="80" Margin="28,16,0,0" VerticalAlignment="Top" Width="80">
-                        <Image.Clip>
+                    <Button x:Name="iFoto" HorizontalAlignment="Left" Height="80" Margin="28,16,0,0" VerticalAlignment="Top" Width="80" Background="{x:Null}" BorderBrush="{x:Null}" Click="iFoto_Click">
+                        <Button.Content>
                             <EllipseGeometry Center="40,40" RadiusX="40" RadiusY="40"/>
-                        </Image.Clip>
-                    </Image>
+                        </Button.Content>
+                    </Button>
                     <TextBlock x:Name="tbDados" HorizontalAlignment="Left" Margin="140,40,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="White" RenderTransformOrigin="0.809,0.436"><Run Text="João Pacheco"/><LineBreak/><Run Text="joaopacheco@outlook.pt"/></TextBlock>
                     <Viewbox x:Name="vbButtons" HorizontalAlignment="Left" Height="70" Stretch="Fill" VerticalAlignment="Center" Width="1457" Margin="350,0,0,0">
                         <Grid Height="69.860000000000014" Width="1456.8866666666668">
