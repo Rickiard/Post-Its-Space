@@ -4,12 +4,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media;
 
 namespace Trabalho_LAB
 {
     public class Model
     {
         public event MetodosSemParametros cancelar;
+        public event MetodosComBrush AtualizarImagemPerfil;
+        public event MetodosCom2Strings AtualizarDados;
 
         public string stringEmail()
         {
@@ -39,6 +42,16 @@ namespace Trabalho_LAB
 
         public void Cancelar()
         {
+            if (cancelar != null)
+                cancelar();
+        }
+
+        public void AlterarDados(Brush newImage, string newNome, string newEmail)
+        {
+            if (AtualizarImagemPerfil != null)
+                AtualizarImagemPerfil(newImage);
+            if (AtualizarDados != null)
+                AtualizarDados(newNome, newEmail);
             if (cancelar != null)
                 cancelar();
         }

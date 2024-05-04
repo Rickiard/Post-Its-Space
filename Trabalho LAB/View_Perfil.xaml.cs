@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -49,6 +50,26 @@ namespace Trabalho_LAB
         private void btnCancelar_Click(object sender, RoutedEventArgs e)
         {
             app.model.Cancelar();
+        }
+
+        private void btnUpload_Click(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Filter = "Imagens|*.jpg;*.jpeg;*.png;*.gif;*.bmp|Todos os Arquivos|*.*";
+
+            if (openFileDialog.ShowDialog() == true)
+            {
+                string imagePath = openFileDialog.FileName;
+                Uri iconUri = new Uri(imagePath, UriKind.RelativeOrAbsolute);
+                ImageBrush brush = new ImageBrush();
+                brush.ImageSource = new BitmapImage(iconUri);
+                btnUpload.Background = brush;
+            }
+        }
+
+        private void btnAlterarDados_Click(object sender, RoutedEventArgs e)
+        {
+            app.model.AlterarDados(btnUpload.Background, tbNome.Text, tbEmail.Text);
         }
     }
 }

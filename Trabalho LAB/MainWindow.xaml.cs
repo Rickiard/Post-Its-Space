@@ -36,6 +36,8 @@ namespace Trabalho_LAB
 
             //Atualização dos dados do utilizador na primeira utilização
             tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+            app.perfil.tbNome.Text = Environment.UserName;
+            app.perfil.tbEmail.Text = app.model.stringEmail();
 
             // Inicializa o temporizador para atualizar a data e hora a cada segundo
             timer = new DispatcherTimer();
@@ -46,6 +48,18 @@ namespace Trabalho_LAB
             timer.Start();
 
             app.model.cancelar += Model_cancelar;
+            app.model.AtualizarImagemPerfil += Model_AtualizarImagemPerfil;
+            app.model.AtualizarDados += Model_AtualizarDados;
+        }
+
+        private void Model_AtualizarDados(string strNome, string strEmail)
+        {
+            tbDados.Text = strNome + "\n" + strEmail;
+        }
+
+        private void Model_AtualizarImagemPerfil(Brush brush)
+        {
+            iFoto.Background = brush;
         }
 
         private void Model_cancelar()

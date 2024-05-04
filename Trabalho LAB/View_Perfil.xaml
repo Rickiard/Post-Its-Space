@@ -18,16 +18,16 @@
     <Grid x:Name="MainGrid">
         <Viewbox Stretch="Uniform">
             <Grid Width="1920" Height="780">
-                <TextBlock FontFamily="Bradley Hand ITC" Margin="0,100,0,0" Width="200" Height="80" FontSize="60" HorizontalAlignment="Center" VerticalAlignment="Top" TextAlignment="Center" ><Run Language="pt-pt" Text="Foto:"/></TextBlock>
-                <Button x:Name="btnUpload" Width="200" Height="200" Margin="0,170,0,0" BorderBrush="Black" HorizontalAlignment="Center" VerticalAlignment="Top">
+                <TextBlock FontFamily="Bradley Hand ITC" Margin="300,100,0,0" Width="200" Height="80" FontSize="60" HorizontalAlignment="Left" VerticalAlignment="Top" TextAlignment="Center" ><Run Language="pt-pt" Text="Foto:"/></TextBlock>
+                <Button x:Name="btnUpload" Width="400" Height="400" Margin="200,200,0,0" BorderBrush="Black" HorizontalAlignment="Left" VerticalAlignment="Top" Click="btnUpload_Click">
                     <Button.Background>
                         <ImageBrush ImageSource="{Binding ImageBrush}"/>
                     </Button.Background>
                 </Button>
-                <TextBlock TextWrapping="Wrap" TextAlignment="Center" FontFamily="Bradley Hand ITC" Margin="0,400,0,0" Width="200" Height="80" FontSize="60" HorizontalAlignment="Center" VerticalAlignment="Top"><Run Language="pt-pt" Text="Nome:"/></TextBlock>
-                <TextBox Width="500" Height="40" Margin="0,470,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Bradley Hand ITC" FontSize="50"/>
-                <TextBlock TextWrapping="Wrap" TextAlignment="Center" FontFamily="Bradley Hand ITC" Margin="0,530,0,0" Width="200" Height="80" FontSize="60" HorizontalAlignment="Center" VerticalAlignment="Top"><Run Language="pt-pt" Text="Email:"/></TextBlock>
-                <TextBox Width="500" Height="40" Margin="0,600,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Bradley Hand ITC" FontSize="50"/>
+                <TextBlock TextWrapping="Wrap" TextAlignment="Center" FontFamily="Bradley Hand ITC" Margin="500,200,0,0" Width="200" Height="80" FontSize="60" HorizontalAlignment="Center" VerticalAlignment="Top"><Run Language="pt-pt" Text="Nome:"/></TextBlock>
+                <TextBox x:Name="tbNome" Width="1000" Height="70" Margin="500,300,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Bradley Hand ITC" FontSize="50"/>
+                <TextBlock TextWrapping="Wrap" TextAlignment="Center" FontFamily="Bradley Hand ITC" Margin="500,400,0,0" Width="200" Height="80" FontSize="60" HorizontalAlignment="Center" VerticalAlignment="Top"><Run Language="pt-pt" Text="Email:"/></TextBlock>
+                <TextBox x:Name="tbEmail" Width="1000" Height="70" Margin="500,500,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Bradley Hand ITC" FontSize="50"/>
             </Grid>
         </Viewbox>
 
@@ -36,7 +36,7 @@
                 <Rectangle x:Name="rRodape" HorizontalAlignment="Center" Height="120" Stroke="Black" VerticalAlignment="Center" Width="1920" Fill="Black"/>
                 <Viewbox x:Name="vbButtonsRodape" HorizontalAlignment="Left" Height="70" Stretch="Fill" VerticalAlignment="Center" Width="1920">
                     <Grid Height="70" Width="2300">
-                        <Button x:Name="btnRemoverPostIts" Content="ALTERAR" Margin="2000,0,0,0" Background="Green" Style="{StaticResource button}"/>
+                        <Button x:Name="btnAlterarDados" Content="ALTERAR" Margin="2000,0,0,0" Background="Green" Style="{StaticResource button}" Click="btnAlterarDados_Click"/>
                         <Button x:Name="btnCancelar" Content="CANCELAR" Margin="50,0,0,0" Background="#FF505050" Style="{StaticResource button}" Click="btnCancelar_Click"/>
                     </Grid>
                 </Viewbox>
