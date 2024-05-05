@@ -1,5 +1,6 @@
 ﻿using Microsoft.Win32;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -16,6 +17,7 @@ namespace Trabalho_LAB
         public event MetodosSemParametros cancelar;
         public event MetodosComBrush AtualizarImagemPerfil;
         public event MetodosCom2Strings AtualizarDados;
+        public event MetodosComIList RemoverFromList;
 
         public string stringEmail()
         {
@@ -106,5 +108,11 @@ namespace Trabalho_LAB
         //        writer.WriteLine($"Caminho da imagem: {Path.ChangeExtension(filePath, "png")}");
         //    }
         //}
+
+        public void RemoverPostIts(IList selecionados)
+        {
+            if (RemoverFromList != null)
+                RemoverFromList(selecionados);
+        }
     }
 }

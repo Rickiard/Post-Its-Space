@@ -16,6 +16,20 @@
     <Grid x:Name="MainGrid">
         <Viewbox x:Name="vbCorpo" Stretch="Uniform">
             <Grid Height="960" Width="1920" VerticalAlignment="Bottom">
+                <ScrollViewer Margin="50,180,10,180">
+                    <ListBox x:Name="lbPostItsArquivados" Margin="0,0,500,0" BorderBrush="{x:Null}" Foreground="{x:Null}" Background="{x:Null}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <local:Post_It Margin="10"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </ScrollViewer>
                 <TextBlock x:Name="tbData" HorizontalAlignment="Left" TextWrapping="Wrap" Text="" VerticalAlignment="Top" FontSize="25" FontFamily="Bradley Hand ITC" FontWeight="Bold" Margin="20,120,0,0" Width="auto"/>
                 <Calendar Width="300" HorizontalAlignment="Left" Margin="1500,200,-100,500" FontFamily="Bradley Hand ITC">
                     <Calendar.RenderTransform>

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,4 +11,5 @@ namespace Trabalho_LAB
     public delegate void MetodosSemParametros();
     public delegate void MetodosComBrush(Brush brush);
     public delegate void MetodosCom2Strings(string str1,string str2);
+    public delegate void MetodosComIList(IList selecionados);
 }

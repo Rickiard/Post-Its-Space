@@ -1,4 +1,5 @@
 ﻿using Microsoft.Win32;
+using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
 using System.Reflection;
@@ -26,6 +27,7 @@ namespace Trabalho_LAB
         string tempPath = string.Empty;
         private DispatcherTimer timer;            
         private App app;
+        public List<Post_It> post_Its;
 
         public MainWindow()
         {
@@ -48,7 +50,35 @@ namespace Trabalho_LAB
             app.model.AtualizarDados += Model_AtualizarDados;
 
             //Post_It post_It = new Post_It(); // Instanciando o UserControl
-            //gCorpo.Children.Add(post_It); // Adicionando ao Grid
+            post_Its = new List<Post_It>();
+
+            //for (int i = 0; i < 8; i++)
+            //    post_Its.Add(post_It);
+
+            //lbPostIts.ItemsSource = post_Its;
+            //app.remover.lbPostIts.ItemsSource = post_Its;
+            //app.ver.lbPostIts.ItemsSource = post_Its;
+
+            //app.model.RemoverFromList += Model_RemoverFromList;
+        }
+
+        private void Model_RemoverFromList(System.Collections.IList selecionados)
+        {
+            // Converta a lista selecionada em uma lista de Post_It
+            List<Post_It> selectedPostIts = selecionados.Cast<Post_It>().ToList();
+
+            // Remova os itens selecionados da fonte de dados (se post_Its é a fonte de dados)
+            foreach (var postItToRemove in selectedPostIts)
+            {
+                post_Its.Remove(postItToRemove);
+            }
+
+            lbPostIts.ItemsSource = null;
+            app.remover.lbPostIts.ItemsSource = null;
+            app.ver.lbPostIts.ItemsSource = null;
+            lbPostIts.ItemsSource = post_Its;
+            app.remover.lbPostIts.ItemsSource = post_Its;
+            app.ver.lbPostIts.ItemsSource = post_Its;
         }
 
         private void carregaDados()

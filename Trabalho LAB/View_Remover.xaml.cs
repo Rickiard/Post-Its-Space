@@ -34,5 +34,15 @@ namespace Trabalho_LAB
         {
             app.model.Cancelar();
         }
+
+        private void btnRemoverPostIts_Click(object sender, RoutedEventArgs e)
+        {
+            // Converta a lista selecionada em uma lista de Post_It
+            var selectedPostIts = lbPostIts.SelectedItems.Cast<Post_It>().ToList();
+
+            // Remova os itens selecionados da fonte de dados
+            app.model.RemoverPostIts(selectedPostIts);
+            app.model.Cancelar();
+        }
     }
 }
