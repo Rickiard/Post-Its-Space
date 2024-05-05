@@ -18,6 +18,9 @@ namespace Trabalho_LAB
         public event MetodosComBrush AtualizarImagemPerfil;
         public event MetodosCom2Strings AtualizarDados;
         public event MetodosComIList RemoverFromList;
+        public event MetodosComPostIt AdicionarFavorito;
+        public event MetodosComPostIt RemoverFavorito;
+        public event MetodosComPostIt ArquivarPostIt;
 
         public string stringEmail()
         {
@@ -113,6 +116,24 @@ namespace Trabalho_LAB
         {
             if (RemoverFromList != null)
                 RemoverFromList(selecionados);
+        }
+
+        public void favoritar(Post_It post_It)
+        {
+            if (AdicionarFavorito != null)
+                AdicionarFavorito(post_It);
+        }
+
+        public void desfavoritar(Post_It post_It)
+        {
+            if (RemoverFavorito != null)
+                RemoverFavorito(post_It);
+        }
+
+        public void arquivar(Post_It post_It)
+        {
+            if (ArquivarPostIt != null)
+                ArquivarPostIt(post_It);
         }
     }
 }

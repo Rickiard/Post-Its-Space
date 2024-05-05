@@ -20,12 +20,33 @@ namespace Trabalho_LAB
     public partial class View_Favoritos : Window
     {
         private App app;
+        private List<Post_It> favoritos;
 
         public View_Favoritos()
         {
             app = App.Current as App;
+            favoritos = new List<Post_It>();
 
             InitializeComponent();
+
+            app.model.AdicionarFavorito += Model_AdicionarFavorito;
+            app.model.RemoverFavorito += Model_RemoverFavorito;
+        }
+
+        private void Model_RemoverFavorito(Post_It post_It)
+        {
+            favoritos.Remove(post_It);
+
+            lbPostItsFavoritos.ItemsSource = null;
+            lbPostItsFavoritos.ItemsSource = favoritos;
+        }
+
+        private void Model_AdicionarFavorito(Post_It post_It)
+        {
+            favoritos.Add(post_It);
+
+            lbPostItsFavoritos.ItemsSource = null;
+            lbPostItsFavoritos.ItemsSource = favoritos;
         }
     }
 }

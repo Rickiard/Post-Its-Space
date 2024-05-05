@@ -20,12 +20,24 @@ namespace Trabalho_LAB
     public partial class View_Arquivados : Window
     {
         private App app;
+        private List<Post_It> arquivados;
 
         public View_Arquivados()
         {
             app = App.Current as App;
+            arquivados = new List<Post_It>();
 
             InitializeComponent();
+
+            app.model.ArquivarPostIt += Model_ArquivarPostIt;
+        }
+
+        private void Model_ArquivarPostIt(Post_It post_It)
+        {
+            arquivados.Add(post_It);
+
+            lbPostItsArquivados.ItemsSource = null;
+            lbPostItsArquivados.ItemsSource = arquivados;
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
