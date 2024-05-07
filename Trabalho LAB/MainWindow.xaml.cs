@@ -21,31 +21,25 @@ namespace Trabalho_LAB
     /// </summary>
     public partial class MainWindow : Window
     {
-        private DispatcherTimer timer;
+        private DispatcherTimer timer;            
+        string iconPath = Directory.GetCurrentDirectory();
+        string tempPath = String.Empty;
+        private App app;
 
         public MainWindow()
         {
-            // Obter a resolução da tela primária
-            double screenWidth = SystemParameters.PrimaryScreenWidth;
-            double screenHeight = SystemParameters.PrimaryScreenHeight;
-            
-            WindowState = WindowState.Maximized; //coloca a janela maximizada
+            app = App.Current as App;
 
-            InitializeComponent();
-            
-            this.MinHeight = screenHeight; //define o minimo de largura para se adaptar à resolucao do pc
-            this.MinWidth = screenWidth; //define o minimo de comprimento para se adaptar à resolucao do pc
-            vbCabecalho.Width = screenWidth; //ajuste do cabecalho
+            defResolution(); // Define a resolução e inicializa os componentes gráficos
 
-            //definicao do icon
-            //string userProfilePath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-            string currentDirectory = Directory.GetCurrentDirectory(); //obtem a path atual
-            DirectoryInfo projectDirectory = Directory.GetParent(Directory.GetParent(Directory.GetParent(currentDirectory).ToString()).ToString()); //obtem a pasta do projeto
+            //Atualização dos dados do utilizador na primeira utilização
+            tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+            //app.novo.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+            //app.remover.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+            //app.favoritos.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+            //app.arquivo.tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
 
-            string path = projectDirectory + "\\Assets\\645771.png"; //path do icon
-
-            Uri iconUri = new Uri(path, UriKind.RelativeOrAbsolute); //obter icon
-            this.Icon = BitmapFrame.Create(iconUri); //define o icon
+            defIcon(); // Define o icone da aplicação
 
             // Inicializa o temporizador para atualizar a data e hora a cada segundo
             timer = new DispatcherTimer();
@@ -68,7 +62,7 @@ namespace Trabalho_LAB
             DateTime agora = DateTime.Now;
 
             // Formata a data no formato "Dia DiaDoMes de Mes Ano - Hora:minuto"
-            string dataFormatada = agora.ToString("dddd dd 'de' MMMM 'de' yyyy", new CultureInfo("pt-BR")); // "dddd" formata o dia da semana completo
+            string dataFormatada = agora.ToString("dddd ',' dd 'de' MMMM 'de' yyyy", new CultureInfo("pt-BR")); // "dddd" formata o dia da semana completo
 
             // Capitaliza a primeira letra da string
             dataFormatada = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(dataFormatada);
@@ -81,6 +75,65 @@ namespace Trabalho_LAB
 
             // Define o texto do TextBlock com a string formatada
             tbData.Text = resultado;
+            //app.favoritos.tbData.Text = resultado;
+            //app.arquivo.tbData.Text = resultado;
+        }
+
+        private void defResolution()
+        {
+            // Obter a resolução da tela primária
+            double screenWidth = SystemParameters.PrimaryScreenWidth;
+            double screenHeight = SystemParameters.PrimaryScreenHeight;
+
+            InitializeComponent();
+
+            this.MinHeight = screenHeight; //define o minimo de largura para se adaptar à resolucao do pc
+            this.MinWidth = screenWidth; //define o minimo de comprimento para se adaptar à resolucao do pc
+            ccWindow.MinHeight = screenHeight;
+            ccWindow.MinWidth = screenWidth;
+        }
+
+        private void defIcon()
+        {
+            //definicao do icon
+            while (!File.Exists(tempPath))
+            {
+                iconPath = (Directory.GetParent(iconPath.ToString())).ToString();
+                tempPath = iconPath + "\\Assets\\645771.png";
+            }
+
+            Uri iconUri = new Uri(tempPath, UriKind.RelativeOrAbsolute); //obter icon
+            this.Icon = BitmapFrame.Create(iconUri); //define o icon
+        }
+
+        private void Window_Closing(object sender, EventArgs e)
+        {
+            app.Shutdown();
+        }
+
+        private void btnRemover_Click(object sender, RoutedEventArgs e)
+        {
+            ccWindow.Content = app.remover.MainGrid;
+        }
+
+        private void btnNovo_Click(object sender, RoutedEventArgs e)
+        {
+            ccWindow.Content = app.novo.MainGrid;
+        }
+
+        private void btnFavoritos_Click(object sender, RoutedEventArgs e)
+        {
+            ccWindow.Content = app.favoritos.MainGrid;
+        }
+
+        private void btnArquivados_Click(object sender, RoutedEventArgs e)
+        {
+            ccWindow.Content = app.arquivo.MainGrid;
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            app.Shutdown();
         }
 
         private void Nota_TextChanged(object sender, TextChangedEventArgs e)
