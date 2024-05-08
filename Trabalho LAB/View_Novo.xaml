@@ -4,76 +4,70 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Trabalho_LAB"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
         mc:Ignorable="d"
-        Title="Post-its Space" SizeToContent="WidthAndHeight" Height="1080" Width="1920" ResizeMode="NoResize" WindowStyle="None" MaxHeight="4320" MaxWidth="7680" MinHeight="600" MinWidth="800">
+        Title="Post-its Space" SizeToContent="WidthAndHeight" Height="960" Width="1920" ResizeMode="NoResize" WindowStyle="None" MaxHeight="4320" MaxWidth="7680" MinHeight="600" MinWidth="800">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="CustomStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
     <Grid x:Name="MainGrid">
-            <Viewbox x:Name="vbCabecalho" HorizontalAlignment="Center" VerticalAlignment="Top">
-            <Grid Height="120" Width="1920">
-                <Rectangle x:Name="rCabecalho" HorizontalAlignment="Center" Height="120" Stroke="Black" VerticalAlignment="Center" Width="1920" Fill="Black"/>
-                <Image HorizontalAlignment="Left" Height="80" Margin="28,16,0,0" VerticalAlignment="Top" Width="80">
-                    <Image.Clip>
-                        <EllipseGeometry Center="40,40" RadiusX="40" RadiusY="40"/>
-                    </Image.Clip>
-                </Image>
-                <TextBlock x:Name="tbDados" HorizontalAlignment="Left" Margin="140,40,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="White" RenderTransformOrigin="0.809,0.436"><Run Text="João Pacheco"/><LineBreak/><Run Text="joaopacheco@outlook.pt"/></TextBlock>
-                <Viewbox x:Name="vbButtons" HorizontalAlignment="Left" Height="70" Stretch="Fill" VerticalAlignment="Center" Width="1457" Margin="350,0,0,0">
-                    <Grid Height="69.860000000000014" Width="1456.8866666666668">
-                        <Button x:Name="btnVer" Content="Ver Post-its" Margin="0,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
-                        <Button x:Name="btnNovo" Content="Novo Post-it" Margin="300,0,0,0" Background="#FF505050" BorderBrush="#FFACACAC" BorderThickness="5" Style="{StaticResource button}"/>
-                        <Button x:Name="btnRemover" Content="Remover Post-it" Margin="600,0,0,0" Background="#FF0000" Style="{StaticResource button}"/>
-                        <Button x:Name="btnFavoritos" Content="Favoritos" Margin="980,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
-                        <Button x:Name="btnArquivados" Content="Arquivados" Margin="1220,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
-                        <Button Content="X" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-20,-90,0" Click="Button_Click" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="Red"  FontSize="20" FontFamily="Bradley Hand ITC"/>
-                    </Grid>
-                </Viewbox>
+        <ScrollViewer>
+        <Viewbox Stretch="UniformToFill">
+            <Grid Margin="0,0,0,0">
+                <local:Post_It x:Name="PostItPreview" Width="300" Height="300" Margin="1300,250,376,721">
+                    <local:Post_It.RenderTransform>
+                        <ScaleTransform ScaleX="2" ScaleY="2"/>
+                    </local:Post_It.RenderTransform>
+
+                    <!-- Vinculando a visibilidade dos componentes -->
+                    <local:Post_It.CbPostItVisibility>
+                        <Visibility>Collapsed</Visibility>
+                    </local:Post_It.CbPostItVisibility>
+                    <local:Post_It.BtnEditarVisibility>
+                        <Visibility>Collapsed</Visibility>
+                    </local:Post_It.BtnEditarVisibility>
+                </local:Post_It>
+                <TextBox x:Name="Titulo" HorizontalAlignment="Left" Margin="147,200,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="514" Height="78" FontSize="60" FontFamily="Bradley Hand ITC" TextChanged="Titulo_TextChanged"/>
+                <TextBox x:Name="Nota" HorizontalAlignment="Left" Margin="147,350,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="513" Height="81" FontSize="60" FontFamily="Bradley Hand ITC" TextChanged="Nota_TextChanged"/>
+                <xctk:DateTimePicker x:Name="data_inicio" HorizontalAlignment="Left" Margin="150,500,0,0" VerticalAlignment="Top" Text="Data" FontSize="40" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
+                <xctk:DateTimePicker x:Name="data_fim" HorizontalAlignment="Left" Margin="700,500,0,0" VerticalAlignment="Top" Text="Data"  FontSize="40" FontFamily="Bradley Hand ITC" Opacity="0.5" LostFocus="data_fim_LostFocus"/>
+                <Button x:Name="segunda" Content="S" Margin="137,640,0,0" Style="{StaticResource periodicidade}"/>
+                <Button x:Name="terça" Content="T" Margin="211,640,0,0" Style="{StaticResource periodicidade}"/>
+                <Button x:Name="quarta" Content="Q" Margin="287,640,0,0" Style="{StaticResource periodicidade}"/>
+                <Button x:Name="quinta" Content="Q" Margin="366,640,0,0" Style="{StaticResource periodicidade}"/>
+                <Button x:Name="sexta" Content="S" Margin="440,640,0,0" Style="{StaticResource periodicidade}"/>
+                <Button x:Name="sabado" Content="S" Margin="514,640,0,0" Style="{StaticResource periodicidade}"/>
+                <Button x:Name="domingo" Content="D" Margin="592,640,0,0" Style="{StaticResource periodicidade}"/>
+                <RadioButton GroupName="periodicidade" x:Name="Diaria" Content="Diaria" HorizontalAlignment="Left" Margin="137,720,0,0" VerticalAlignment="Top" Height="46" Width="133" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center" Checked="Diaria_Checked"/>
+                <RadioButton GroupName="periodicidade" x:Name="Semanal" Content="Semanal" HorizontalAlignment="Left" Margin="352,720,0,0" VerticalAlignment="Top" Height="46" Width="179" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center" Checked="Semanal_Checked"/>
+                <TextBlock Margin="150,570,0,0" Style="{StaticResource Titulo}" Text="Periodicidade:" Width="229"/>
+                <TextBlock Margin="150,450,0,0" Text="De:" Width="57" Style="{StaticResource Titulo}"/>
+                <TextBlock Margin="700,450,0,0" Width="auto" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Até"/><Run Text=":"/></TextBlock>
+                <TextBlock Margin="150,150,0,0" Width="123" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Titulo"/><Run Text=":"/></TextBlock>
+                <TextBlock Margin="1200,150,0,0" Width="1200" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Preview do Post_It"/><Run Text=":"/></TextBlock>
+                <TextBlock Margin="150,300,0,0" Width="123" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Nota"/><Run Text=":"/></TextBlock>
+                <TextBlock Margin="150,800,0,0" Width="400" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Nivel de Importância:"/></TextBlock>
+                <TextBlock Margin="150,930,0,0"  Width="351" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Estado"/><Run Text=":"/></TextBlock>
+                <TextBlock Margin="150,1040,0,0"  Width="351" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Lembrete"/><Run Text=":"/></TextBlock>
+                <ComboBox x:Name="cbImportancia" HorizontalAlignment="Left" Margin="150,855,0,0" VerticalAlignment="Top" Width="444" Height="41" FontSize="30" SelectionChanged="ComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Pouco Importante"/>
+                    <ComboBoxItem Content="Normal"/>
+                    <ComboBoxItem Content="Importante"/>
+                    <ComboBoxItem Content="Prioritaria"/>
+                </ComboBox>
+                <ComboBox HorizontalAlignment="Left" Margin="150,980,0,0" VerticalAlignment="Top" Width="444" Height="41" FontSize="30">
+                    <ComboBoxItem Content="Por Iniciar"/>
+                    <ComboBoxItem Content="Em Execução"/>
+                    <ComboBoxItem Content="Concluida"/>
+                </ComboBox>
+                <RadioButton GroupName="email" x:Name="email" Content="Email" HorizontalAlignment="Left" Margin="137,1100,0,0" VerticalAlignment="Top" Height="46" Width="133" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center"/>
+                <RadioButton GroupName="notificacao" x:Name="notificaçao" Content="Notificação" HorizontalAlignment="Left" Margin="352,1100,0,0" VerticalAlignment="Top" Height="46" Width="210" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center"/>
             </Grid>
         </Viewbox>
-        <ScrollViewer x:Name="svNovo" Margin="0,120,0,0">
-            <Viewbox>
-                <Grid>
-                    <local:Post_It x:Name="PostItPreview" Width="300" Height="300" Margin="951,85,376,721">
-                        <local:Post_It.RenderTransform>
-                            <ScaleTransform ScaleX="2" ScaleY="2"/>
-                        </local:Post_It.RenderTransform>
-                    </local:Post_It>
-                    <TextBox x:Name="Titulo" HorizontalAlignment="Left" Margin="147,110,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="514" Height="78" FontSize="60" FontFamily="Bradley Hand ITC"/>
-                    <TextBox x:Name="Nota" HorizontalAlignment="Left" Margin="147,260,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="513" Height="81" FontSize="60" FontFamily="Bradley Hand ITC" TextChanged="Nota_TextChanged"/>
-                    <TextBox x:Name="hora_inicio" HorizontalAlignment="Left" Margin="323,410,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="146" Height="78" Text="Hora" TextAlignment="Center" FontSize="60" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
-                    <TextBox x:Name="hora_fim" HorizontalAlignment="Left" Margin="719,410,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="145" Height="78" Text="Hora" TextAlignment="Center" FontSize="60" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
-                    <DatePicker x:Name="data_inicio" HorizontalAlignment="Left" Margin="147,410,0,0" VerticalAlignment="Top" Text="Data" Width="145" Height="78" FontSize="60" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
-                    <DatePicker x:Name="data_fim" HorizontalAlignment="Left" Margin="537,410,0,0" VerticalAlignment="Top" Text="Data" Width="145" Height="78" FontSize="60" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
-                    <Button x:Name="segunda" Content="S" Margin="137,600,0,0" Style="{StaticResource periodicidade}"/>
-                    <Button x:Name="terça" Content="T" Margin="211,600,0,0" Style="{StaticResource periodicidade}"/>
-                    <Button x:Name="quarta" Content="Q" Margin="287,600,0,0" Style="{StaticResource periodicidade}"/>
-                    <Button x:Name="quinta" Content="Q" Margin="366,600,0,0" Style="{StaticResource periodicidade}"/>
-                    <Button x:Name="sexta" Content="S" Margin="440,600,0,0" Style="{StaticResource periodicidade}"/>
-                    <Button x:Name="sabado" Content="S" Margin="514,600,0,0" Style="{StaticResource periodicidade}"/>
-                    <Button x:Name="domingo" Content="D" Margin="592,600,0,0" Style="{StaticResource periodicidade}"/>
-                    <RadioButton GroupName="periodicidade" x:Name="Diaria" Content="Diaria" HorizontalAlignment="Left" Margin="137,680,0,0" VerticalAlignment="Top" Height="46" Width="133" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
-                    <RadioButton GroupName="periodicidade" x:Name="Semanal" Content="Semanal" HorizontalAlignment="Left" Margin="352,680,0,0" VerticalAlignment="Top" Height="46" Width="179" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
-                    <TextBlock Margin="147,530,0,0" Style="{StaticResource Titulo}" Text="Periodicidade:" Width="229"/>
-                    <TextBlock Margin="147,360,0,0" Text="De:" Width="57" Style="{StaticResource Titulo}"/>
-                    <TextBlock Margin="537,360,0,0" Width="62" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="até"/><Run Text=":"/></TextBlock>
-                    <TextBlock Margin="147,60,0,0" Width="123" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Titulo"/><Run Text=":"/></TextBlock>
-                    <TextBlock Margin="147,210,0,0" Width="123" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Nota"/><Run Text=":"/></TextBlock>
-                    <TextBlock Margin="147,760,0,0" Width="400" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Nivel de importancia:"/></TextBlock>
-                    <TextBlock Margin="147,980,0,0"  Width="351" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Estado"/><Run Text=":"/></TextBlock>
-                    <TextBlock Margin="147,890,0,0"  Width="351" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Lembrete"/><Run Text=":"/></TextBlock>
-                    <ComboBox HorizontalAlignment="Left" Margin="147,815,0,0" VerticalAlignment="Top" Width="444" Height="41" FontSize="30">
-                        <ComboBoxItem Content="Pouco Importante"/>
-                        <ComboBoxItem Content="Normal"/>
-                        <ComboBoxItem Content="Importante"/>
-                        <ComboBoxItem Content="Prioritaria"/>
-                    </ComboBox>
-                    <ComboBox HorizontalAlignment="Left" Margin="147,940,0,0" VerticalAlignment="Top" Width="444" Height="41" FontSize="30">
-                        <ComboBoxItem Content="Por Iniciar"/>
-                        <ComboBoxItem Content="Em Execução"/>
-                        <ComboBoxItem Content="Concluida"/>
-                    </ComboBox>
-                    <RadioButton GroupName="email" x:Name="email" Content="Email" HorizontalAlignment="Left" Margin="137,1060,0,0" VerticalAlignment="Top" Height="46" Width="133" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
-                    <RadioButton GroupName="notificacao" x:Name="notificaçao" Content="Notificação" HorizontalAlignment="Left" Margin="352,1060,0,0" VerticalAlignment="Top" Height="46" Width="210" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
-                </Grid>
-            </Viewbox>
         </ScrollViewer>
     </Grid>
 </Window>

@@ -10,7 +10,7 @@
         <!-- Icon (Square) -->
         <Rectangle HorizontalAlignment="Left" Height="100" Stroke="Black" VerticalAlignment="Top" Width="600" Fill="Black" Opacity="0.2"/>
 
-        <ComboBox Width="100" Height="20" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,15,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold">
+        <ComboBox x:Name="cbPostIt" Width="100" Height="20" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,15,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold" Visibility="{Binding CbPostItVisibility, RelativeSource={RelativeSource AncestorType=UserControl}}" SelectionChanged="cbPostIt_SelectionChanged">
             <ComboBoxItem Content="Por Iniciar"/>
             <ComboBoxItem Content="Em Execução"/>
             <ComboBoxItem Content="Terminado"/>
@@ -20,7 +20,7 @@
 
         <Button x:Name="btnFavorito" Content="☆" FontSize="30" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,10,0" Background="{x:Null}" BorderBrush="{x:Null}" Click="Button_Click"/>
 
-        <Button x:Name="btnEditar" Content="✎" FontSize="30" Foreground="Black" HorizontalAlignment="Right" Margin="0,1,41,0" VerticalAlignment="Top" BorderBrush="{x:Null}" Background="{x:Null}"/>
+        <Button x:Name="btnEditar" Content="✎" FontSize="30" Foreground="Black" HorizontalAlignment="Right" Margin="0,1,41,0" VerticalAlignment="Top" BorderBrush="{x:Null}" Background="{x:Null}" Visibility="{Binding BtnEditarVisibility, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
 
         <!-- "Pagar Propinas" Text -->
         <TextBlock x:Name="Nota" Text="Nota" FontSize="60" FontWeight="Bold" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Bradley Hand ITC" Opacity="0.5"/>

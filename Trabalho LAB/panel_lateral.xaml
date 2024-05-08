@@ -6,6 +6,13 @@
              xmlns:local="clr-namespace:Trabalho_LAB"
              mc:Ignorable="d" 
              d:DesignHeight="400" d:DesignWidth="500">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="CustomStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
     <Viewbox Stretch="Uniform">
         <Grid Height="400" Width="500">
             <!-- Painel lateral -->
