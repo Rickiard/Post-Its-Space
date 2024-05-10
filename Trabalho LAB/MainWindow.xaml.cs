@@ -49,17 +49,17 @@ namespace Trabalho_LAB
             app.model.AtualizarImagemPerfil += Model_AtualizarImagemPerfil;
             app.model.AtualizarDados += Model_AtualizarDados;
 
-            //Post_It post_It = new Post_It(); // Instanciando o UserControl
+            Post_It post_It = new Post_It(); // Instanciando o UserControl
             post_Its = new List<Post_It>();
 
-            //for (int i = 0; i < 8; i++)
-            //    post_Its.Add(post_It);
+            for (int i = 0; i < 8; i++)
+                post_Its.Add(post_It);
 
-            //lbPostIts.ItemsSource = post_Its;
-            //app.remover.lbPostIts.ItemsSource = post_Its;
-            //app.ver.lbPostIts.ItemsSource = post_Its;
+            lbPostIts.ItemsSource = post_Its;
+            app.remover.lbPostIts.ItemsSource = post_Its;
+            app.ver.lbPostIts.ItemsSource = post_Its;
 
-            //app.model.RemoverFromList += Model_RemoverFromList;
+            app.model.RemoverFromList += Model_RemoverFromList;
         }
 
         private void Model_RemoverFromList(System.Collections.IList selecionados)
