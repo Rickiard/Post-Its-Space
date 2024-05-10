@@ -41,7 +41,7 @@
         <Viewbox x:Name="vbCabecalho" HorizontalAlignment="Center" VerticalAlignment="Top">
             <Grid Height="120" Width="1920">
                 <Rectangle x:Name="rCabecalho" HorizontalAlignment="Center" Height="120" Stroke="Black" VerticalAlignment="Center" Width="1920" Fill="Black"/>
-                <Button x:Name="iFoto" HorizontalAlignment="Left" Height="80" Margin="28,16,0,0" VerticalAlignment="Top" Width="80" Background="{x:Null}" BorderBrush="{x:Null}" Click="iFoto_Click" Foreground="{x:Null}">
+                <Button x:Name="iFoto" HorizontalAlignment="Left" Height="80" Margin="28,16,0,0" VerticalAlignment="Top" Width="80" Background="Black" BorderBrush="{x:Null}" Click="iFoto_Click" Foreground="{x:Null}">
                     <EllipseGeometry Center="40,40" RadiusX="40" RadiusY="40"/>
                 </Button>
                 <TextBlock x:Name="tbDados" HorizontalAlignment="Left" Margin="140,40,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="White" RenderTransformOrigin="0.809,0.436"><Run Text="João Pacheco"/><LineBreak/><Run Text="joaopacheco@outlook.pt"/></TextBlock>
