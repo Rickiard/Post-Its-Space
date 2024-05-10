@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -22,6 +23,7 @@ namespace Trabalho_LAB
     public partial class Post_It : UserControl
     {
         private App app;
+        public List<Post_It> post_Its;
 
         public Post_It()
         {
@@ -74,6 +76,11 @@ namespace Trabalho_LAB
                 post_itRemove.Add(this);
                 app.model.RemoverPostIts(post_itRemove);
             }
+        }
+
+        private void btnEditar_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

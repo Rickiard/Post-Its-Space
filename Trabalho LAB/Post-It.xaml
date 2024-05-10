@@ -20,7 +20,7 @@
 
         <Button x:Name="btnFavorito" Content="☆" FontSize="30" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,10,0" Background="{x:Null}" BorderBrush="{x:Null}" Click="Button_Click"/>
 
-        <Button x:Name="btnEditar" Content="✎" FontSize="30" Foreground="Black" HorizontalAlignment="Right" Margin="0,1,41,0" VerticalAlignment="Top" BorderBrush="{x:Null}" Background="{x:Null}" Visibility="{Binding BtnEditarVisibility, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+        <Button x:Name="btnEditar" Content="✎" FontSize="30" Foreground="Black" HorizontalAlignment="Right" Margin="0,1,41,0" VerticalAlignment="Top" BorderBrush="{x:Null}" Background="{x:Null}" Visibility="{Binding BtnEditarVisibility, RelativeSource={RelativeSource AncestorType=UserControl}}" Click="btnEditar_Click"/>
 
         <!-- "Pagar Propinas" Text -->
         <TextBlock x:Name="Nota" Text="Nota" FontSize="20" FontWeight="Bold" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
