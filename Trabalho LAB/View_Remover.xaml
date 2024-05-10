@@ -30,7 +30,7 @@
                         </ListBox.ItemTemplate>
                     </ListBox>
                 </ScrollViewer>
-                <Grid Height="120" Width="1920" Margin="0,0,0,155" VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                <Grid Height="120" Width="1920" Margin="0,0,0,0" VerticalAlignment="Bottom" HorizontalAlignment="Center">
                     <Rectangle x:Name="rRodape" HorizontalAlignment="Center" Height="120" Stroke="Black" VerticalAlignment="Center" Width="1920" Fill="Black"/>
                     <Viewbox x:Name="vbButtonsRodape" HorizontalAlignment="Left" Height="70" Stretch="Fill" VerticalAlignment="Center" Width="1920">
                         <Grid Height="70" Width="2300">
