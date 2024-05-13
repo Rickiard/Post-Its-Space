@@ -28,11 +28,12 @@ namespace Trabalho_LAB
         string tempPath2 = string.Empty;
         private DispatcherTimer timer;            
         private App app;
-        public List<Post_It> post_Its;
+        private List<Post_It> post_Its;
 
         public MainWindow()
         {
             app = App.Current as App;
+            post_Its = new List<Post_It>();
 
             defResolution(); // Define a resolução e inicializa os componentes gráficos
             defIcon(); // Define o Icon da Aplicação
@@ -50,18 +51,8 @@ namespace Trabalho_LAB
             app.model.cancelar += Model_cancelar;
             app.model.AtualizarImagemPerfil += Model_AtualizarImagemPerfil;
             app.model.AtualizarDados += Model_AtualizarDados;
-
-            Post_It post_It = new Post_It(); // Instanciando o UserControl
-            post_Its = new List<Post_It>();
-
-            for (int i = 0; i < 8; i++)
-                post_Its.Add(post_It);
-
-            lbPostIts.ItemsSource = post_Its;
-            app.remover.lbPostIts.ItemsSource = post_Its;
-            app.ver.lbPostIts.ItemsSource = post_Its;
-
             app.model.RemoverFromList += Model_RemoverFromList;
+            app.model.AdicionarPostIt += Model_AdicionarPostIt;
         }
 
         private void Model_RemoverFromList(System.Collections.IList selecionados)
@@ -85,72 +76,9 @@ namespace Trabalho_LAB
 
         private void carregaDados()
         {
-            //while (!Directory.Exists(tempPath))
-            //{
-            //    iconPath = Directory.GetParent(iconPath).ToString();
-            //    tempPath = Path.Combine(iconPath, "Assets");
-            //}
-
-            //// Verificar se o diretório existe, se não, criar
-            //if (!Directory.Exists(tempPath))
-            //{
-            //    Directory.CreateDirectory(tempPath);
-            //}
-
-            //// Gerar o caminho completo do arquivo
-            //string filePath = Path.Combine(tempPath, "dados.txt");
-
-            //if (!File.Exists(filePath))
-            //{
-                // Atualização dos dados do utilizador na primeira utilização
                 tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
                 app.perfil.tbNome.Text = Environment.UserName;
                 app.perfil.tbEmail.Text = app.model.stringEmail();
-            //}
-            //else
-            //{
-            //    // Carregar os dados salvos do arquivo
-            //    using (StreamReader reader = new StreamReader(filePath))
-            //    {
-            //        string line;
-            //        while ((line = reader.ReadLine()) != null)
-            //        {
-            //            // Processar cada linha do arquivo
-            //            // Por exemplo, se as informações estiverem no formato "Chave: Valor", você pode separar a chave e o valor e agir de acordo
-            //            string[] parts = line.Split(new char[] { ':' }, 2, StringSplitOptions.RemoveEmptyEntries);
-            //            if (parts.Length == 2)
-            //            {
-            //                string key = parts[0].Trim();
-            //                string value = parts[1].Trim();
-
-            //                // Atualizar as informações conforme necessário
-            //                switch (key)
-            //                {
-            //                    case "Nome":
-            //                        app.perfil.tbNome.Text = value;
-            //                        break;
-            //                    case "Email":
-            //                        app.perfil.tbEmail.Text = value;
-            //                        break;
-            //                        // Adicione mais casos conforme necessário para outras informações
-            //                }
-            //            }
-            //        }
-            //        string imagePath = Path.ChangeExtension(filePath, "png"); // Supondo que a imagem foi salva como PNG
-
-            //        if (File.Exists(imagePath))
-            //        {
-            //            // Carregar a imagem de perfil
-            //            BitmapImage bitmapImage = new BitmapImage();
-            //            bitmapImage.BeginInit();
-            //            bitmapImage.UriSource = new Uri(imagePath);
-            //            bitmapImage.EndInit();
-
-            //            // Atribuir a imagem carregada ao controle de imagem no perfil
-            //            iFoto.Source = bitmapImage; // Substitua 'ImageControl' pelo nome do controle de imagem em seu aplicativo
-            //        }
-            //    }
-            //}
         }
 
         private void Model_AtualizarDados(string strNome, string strEmail)
@@ -247,6 +175,7 @@ namespace Trabalho_LAB
             btnRemover.BorderThickness = new Thickness(5);
             btnFavoritos.BorderThickness = new Thickness(0);
             btnArquivados.BorderThickness = new Thickness(0);
+            app.novo = new View_Novo();
             ccWindow.Content = app.remover.MainGrid;
         }
 
@@ -267,6 +196,7 @@ namespace Trabalho_LAB
             btnRemover.BorderThickness = new Thickness(0);
             btnFavoritos.BorderThickness = new Thickness(5);
             btnArquivados.BorderThickness = new Thickness(0);
+            app.novo = new View_Novo();
             ccWindow.Content = app.favoritos.MainGrid;
         }
 
@@ -277,6 +207,7 @@ namespace Trabalho_LAB
             btnRemover.BorderThickness = new Thickness(0);
             btnFavoritos.BorderThickness = new Thickness(0);
             btnArquivados.BorderThickness = new Thickness(5);
+            app.novo = new View_Novo();
             ccWindow.Content = app.arquivo.MainGrid;
         }
 
@@ -292,6 +223,7 @@ namespace Trabalho_LAB
             btnRemover.BorderThickness = new Thickness(0);
             btnFavoritos.BorderThickness = new Thickness(0);
             btnArquivados.BorderThickness = new Thickness(0);
+            app.novo = new View_Novo();
             ccWindow.Content = app.perfil.MainGrid;
         }
 
@@ -302,6 +234,7 @@ namespace Trabalho_LAB
             btnRemover.BorderThickness = new Thickness(0);
             btnFavoritos.BorderThickness = new Thickness(0);
             btnArquivados.BorderThickness = new Thickness(0);
+            app.novo = new View_Novo();
             ccWindow.Content = app.ver.MainGrid;
         }
 
@@ -346,6 +279,14 @@ namespace Trabalho_LAB
             iFoto.Background = imageBrushGeneric;
 
             return;
+        }
+
+        private void Model_AdicionarPostIt(Post_It post_It)
+        {
+            post_Its.Add(post_It);
+
+            lbPostIts.ItemsSource = null;
+            lbPostIts.ItemsSource = post_Its;
         }
     }
 } 

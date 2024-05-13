@@ -22,12 +22,24 @@ namespace Trabalho_LAB
     public partial class View_Remover : Window
     {
         private App app;
+        private List<Post_It> post_Its;
 
         public View_Remover()
         {
             app = App.Current as App;
+            post_Its = new List<Post_It>();
 
             InitializeComponent();
+
+            app.model.AdicionarPostIt += Model_AdicionarPostIt;
+        }
+
+        private void Model_AdicionarPostIt(Post_It post_It)
+        {
+            post_Its.Add(post_It);
+
+            lbPostIts.ItemsSource = null;
+            lbPostIts.ItemsSource = post_Its;
         }
 
         private void btnCancelar_Click(object sender, RoutedEventArgs e)

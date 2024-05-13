@@ -19,9 +19,25 @@ namespace Trabalho_LAB
     /// </summary>
     public partial class View_Ver : Window
     {
+        private App app;
+        private List<Post_It> post_Its;
+
         public View_Ver()
         {
             InitializeComponent();
+
+            app = App.Current as App;
+            post_Its = new List<Post_It>();
+
+            app.model.AdicionarPostIt += Model_AdicionarPostIt;
+        }
+
+        private void Model_AdicionarPostIt(Post_It post_It)
+        {
+            post_Its.Add(post_It);
+
+            lbPostIts.ItemsSource = null;
+            lbPostIts.ItemsSource = post_Its;
         }
     }
 }

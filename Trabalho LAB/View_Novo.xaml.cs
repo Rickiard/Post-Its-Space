@@ -62,5 +62,22 @@ namespace Trabalho_LAB
         {
             PostItPreview.tbDados.Text = "Semanal - " + cbImportancia.Text;
         }
+
+        private void btnCancelar_Click(object sender, RoutedEventArgs e)
+        {
+            app.model.Cancelar();
+            app.novo = new View_Novo();
+        }
+
+        private void btnCriar_Click(object sender, RoutedEventArgs e)
+        {   
+            app.model.Adicionar(PostItPreview);
+            app.novo = new View_Novo();
+        }
+
+        private void cbEstado_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            PostItPreview.cbPostIt.SelectedItem = cbEstado.SelectedItem;
+        }
     }
 }

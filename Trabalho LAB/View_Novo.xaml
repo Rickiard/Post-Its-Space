@@ -20,8 +20,8 @@
                 <Rectangle x:Name="rRodape" HorizontalAlignment="Center" Height="120" Stroke="Black" VerticalAlignment="Center" Width="1920" Fill="Black"/>
                 <Viewbox x:Name="vbButtonsRodape" HorizontalAlignment="Left" Height="70" Stretch="Fill" VerticalAlignment="Center" Width="1920">
                     <Grid Height="70" Width="2300">
-                        <Button x:Name="btnAlterarDados" Content="CRIAR" Margin="2100,0,0,0" Background="Green" Style="{StaticResource button}"/>
-                        <Button x:Name="btnCancelar" Content="CANCELAR" Margin="50,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
+                        <Button x:Name="btnCriar" Content="CRIAR" Margin="2100,0,0,0" Background="Green" Style="{StaticResource button}" Click="btnCriar_Click"/>
+                        <Button x:Name="btnCancelar" Content="CANCELAR" Margin="50,0,0,0" Background="#FF505050" Style="{StaticResource button}" Click="btnCancelar_Click"/>
                     </Grid>
                 </Viewbox>
             </Grid>
@@ -70,7 +70,7 @@
                     <ComboBoxItem Content="Importante"/>
                     <ComboBoxItem Content="Prioritaria"/>
                 </ComboBox>
-                <ComboBox HorizontalAlignment="Left" Margin="150,980,0,0" VerticalAlignment="Top" Width="444" Height="41" FontSize="30">
+                <ComboBox x:Name="cbEstado" HorizontalAlignment="Left" Margin="150,980,0,0" VerticalAlignment="Top" Width="444" Height="41" FontSize="30" SelectionChanged="cbEstado_SelectionChanged">
                     <ComboBoxItem Content="Por Iniciar"/>
                     <ComboBoxItem Content="Em Execução"/>
                     <ComboBoxItem Content="Concluida"/>
