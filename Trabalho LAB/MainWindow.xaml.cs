@@ -302,33 +302,31 @@ namespace Trabalho_LAB
 
         private void DefinirImagemPerfilComoBrush()
         {
-            // Obtém o nome do usuário atualmente logado
-            string userName = Environment.UserName;
-
-            // Caminho para a pasta de fotos de perfil do usuário
-            string profilePicturesPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Microsoft\\Windows\\AccountPictures", userName);
-
-            // Verifica se o diretório existe
-            if (Directory.Exists(profilePicturesPath))
+            while (!File.Exists(tempPath2))
             {
-                // Procura por arquivos de imagem no diretório
-                string[] imageFiles = Directory.GetFiles(profilePicturesPath, "*", SearchOption.TopDirectoryOnly);
-
-                // Verifica se foram encontrados arquivos de imagem
-                if (imageFiles.Length > 0)
-                {
-                    // Escolhe o primeiro arquivo encontrado
-                    string imagePath = imageFiles[0];
-
-                    // Cria um brush de imagem a partir do arquivo de imagem
-                    var imageBrush = new ImageBrush(new BitmapImage(new Uri(imagePath, UriKind.RelativeOrAbsolute)));
-
-                    // Define o brush de imagem como fundo de algum elemento, como uma janela ou painel
-                    iFoto.Background = imageBrush;
-
-                    return;
-                }
+                iFotoPath = (Directory.GetParent(iFotoPath.ToString())).ToString();
+                tempPath2 = iFotoPath + "\\AppData\\Roaming\\Microsoft\\Windows\\AccountPictures\\" + Environment.UserName + ".png";
             }
+
+            while (!File.Exists(tempPath2))
+            {
+                iFotoPath = (Directory.GetParent(iFotoPath.ToString())).ToString();
+                tempPath2 = iFotoPath + "\\AppData\\Roaming\\Microsoft\\Windows\\AccountPictures\\" + Environment.UserName + ".jpg";
+            }
+
+            if (File.Exists(tempPath2))
+            {
+                // Cria um brush de imagem a partir do ícone padrão
+                var imageBrush = new ImageBrush(new BitmapImage(new Uri(tempPath2, UriKind.RelativeOrAbsolute)));
+
+                // Define o brush de imagem como fundo de algum elemento, como um controle de imagem
+                iFoto.Background = imageBrush;
+
+                return;
+            }
+
+            iFotoPath = Directory.GetCurrentDirectory();
+            tempPath2 = string.Empty;
 
             while (!File.Exists(tempPath2))
             {
