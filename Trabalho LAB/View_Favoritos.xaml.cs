@@ -43,6 +43,12 @@ namespace Trabalho_LAB
 
         private void Model_AdicionarFavorito(Post_It post_It)
         {
+            foreach(Post_It favorito in favoritos)
+            {
+                if (favorito == post_It)
+                    return;
+            }
+
             favoritos.Add(post_It);
 
             lbPostItsFavoritos.ItemsSource = null;

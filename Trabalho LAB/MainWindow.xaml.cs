@@ -232,7 +232,12 @@ namespace Trabalho_LAB
 
         private void Window_Closing(object sender, EventArgs e)
         {
-            app.Shutdown();
+            // guardar dados do perfil
+            // guardar lista de post-its
+            // guardar lista de post-its favoritos
+            // guardar lista de post-its arquivados
+
+            return;
         }
 
         private void btnRemover_Click(object sender, RoutedEventArgs e)
