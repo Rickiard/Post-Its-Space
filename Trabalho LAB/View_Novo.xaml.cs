@@ -24,42 +24,65 @@ namespace Trabalho_LAB
         public View_Novo()
         {
             app = App.Current as App;
-            
+
             InitializeComponent();
+
+            Titulo.MaxLength = 12;
+            Nota.MaxLength = 100;
         }
 
         private void Nota_TextChanged(object sender, TextChangedEventArgs e)
         {
-            PostItPreview.Nota.Text = Nota.Text;
+            if (Nota.Text == string.Empty)
+            {
+                PostItPreview.Nota.Text = "Nota";
+                PostItPreview.Nota.Opacity = 0.5;
+            }
+            else
+            {
+                PostItPreview.Nota.Opacity = 1;
+                PostItPreview.Nota.Text = Nota.Text;
+            }
         }
 
         private void Titulo_TextChanged(object sender, TextChangedEventArgs e)
         {
-            PostItPreview.tbTitulo.Text = Titulo.Text;
-        }
-
-        private void data_fim_LostFocus(object sender, RoutedEventArgs e)
-        {
-            PostItPreview.tbDataHora.Text = data_fim.Text;
+            if(Titulo.Text == string.Empty)
+            {
+                PostItPreview.tbTitulo.Text = "Título";
+                PostItPreview.tbTitulo.Opacity = 0.5;
+            }
+            else
+            {
+                PostItPreview.tbTitulo.Opacity = 1;
+                PostItPreview.tbTitulo.Text = Titulo.Text;
+            }
         }
 
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (Semanal.IsChecked == true)
-                PostItPreview.tbDados.Text = "Semanal - " + cbImportancia.Text;
-            else if (Diaria.IsChecked == true)
+            PostItPreview.tbDados.Opacity = 1;    
+
+            if (Diaria.IsChecked == true)
                 PostItPreview.tbDados.Text = "Diária - " + cbImportancia.Text;
+            else if (Semanal.IsChecked == true)
+                PostItPreview.tbDados.Text = "Semanal - " + cbImportancia.Text;
             else
+            {
+                PostItPreview.tbDados.Opacity = 0.5;
                 PostItPreview.tbDados.Text = "Periodicidade - " + cbImportancia.Text;
+            }
         }
 
         private void Diaria_Checked(object sender, RoutedEventArgs e)
         {
+            PostItPreview.tbDados.Opacity = 1;
             PostItPreview.tbDados.Text = "Diária - " + cbImportancia.Text;
         }
 
         private void Semanal_Checked(object sender, RoutedEventArgs e)
         {
+            PostItPreview.tbDados.Opacity = 1;
             PostItPreview.tbDados.Text = "Semanal - " + cbImportancia.Text;
         }
 
@@ -78,6 +101,12 @@ namespace Trabalho_LAB
         private void cbEstado_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             PostItPreview.cbPostIt.SelectedItem = cbEstado.SelectedItem;
+        }
+
+        private void data_fim_ValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
+        {
+            PostItPreview.tbDataHora.Opacity = 1;
+            PostItPreview.tbDataHora.Text = data_fim.Text;
         }
     }
 }
