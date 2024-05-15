@@ -61,17 +61,19 @@ namespace Trabalho_LAB
 
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            // Obtenha o item selecionado como um ComboBoxItem
+            ComboBoxItem itemSelecionado = (ComboBoxItem)cbImportancia.SelectedItem;
+            // Obtenha o texto do item selecionado
+            string textoSelecionado = itemSelecionado.Content.ToString();
+
             PostItPreview.tbDados.Opacity = 1;    
 
             if (Diaria.IsChecked == true)
-                PostItPreview.tbDados.Text = "Diária - " + cbImportancia.Text;
+                PostItPreview.tbDados.Text = "Diária - " + textoSelecionado;
             else if (Semanal.IsChecked == true)
-                PostItPreview.tbDados.Text = "Semanal - " + cbImportancia.Text;
+                PostItPreview.tbDados.Text = "Semanal - " + textoSelecionado;
             else
-            {
-                PostItPreview.tbDados.Opacity = 0.5;
-                PostItPreview.tbDados.Text = "Periodicidade - " + cbImportancia.Text;
-            }
+                PostItPreview.tbDados.Text = "Periodicidade - " + textoSelecionado;
         }
 
         private void Diaria_Checked(object sender, RoutedEventArgs e)
@@ -93,9 +95,14 @@ namespace Trabalho_LAB
         }
 
         private void btnCriar_Click(object sender, RoutedEventArgs e)
-        {   
-            app.model.Adicionar(PostItPreview);
-            app.novo = new View_Novo();
+        {
+            if ((Diaria.IsChecked == true || Semanal.IsChecked == true) && cbImportancia.Text != "" && cbEstado.Text != "" && Titulo.Text != "" && Nota.Text != "")
+            {
+                app.model.Adicionar(PostItPreview);
+                app.novo = new View_Novo();
+            }
+            else
+                MessageBox.Show("Itens necessários à criação por preencher.", "Falta de informação!", MessageBoxButton.OK, MessageBoxImage.Exclamation);
         }
 
         private void cbEstado_SelectionChanged(object sender, SelectionChangedEventArgs e)
