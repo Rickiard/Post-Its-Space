@@ -16,6 +16,7 @@ namespace Trabalho_LAB
         public View_Novo novo { get; set; }
         public View_Perfil perfil { get; private set; }
         public View_Ver ver {  get; private set; }
+        public View_editar editar { get; private set; }
 
         public App()
         {
@@ -26,6 +27,7 @@ namespace Trabalho_LAB
             novo = new View_Novo();
             perfil = new View_Perfil();
             ver = new View_Ver();
+            editar = new View_editar();
         }
     }
 }
