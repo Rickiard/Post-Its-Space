@@ -240,13 +240,16 @@ namespace Trabalho_LAB
 
         private void DefinirImagemPerfilComoBrush()
         {
-            while (!File.Exists(tempPath2))
+            while (!File.Exists(tempPath2) && iFotoPath != "C:\\")
             {
                 iFotoPath = (Directory.GetParent(iFotoPath.ToString())).ToString();
                 tempPath2 = iFotoPath + "\\AppData\\Roaming\\Microsoft\\Windows\\AccountPictures\\" + Environment.UserName + ".png";
             }
 
-            while (!File.Exists(tempPath2))
+            iFotoPath = Directory.GetCurrentDirectory();
+            tempPath2 = string.Empty;
+
+            while (!File.Exists(tempPath2) && iFotoPath != "C:\\")
             {
                 iFotoPath = (Directory.GetParent(iFotoPath.ToString())).ToString();
                 tempPath2 = iFotoPath + "\\AppData\\Roaming\\Microsoft\\Windows\\AccountPictures\\" + Environment.UserName + ".jpg";
