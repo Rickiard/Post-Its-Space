@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Text;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -26,7 +27,7 @@ namespace Trabalho_LAB
         string tempPath = string.Empty;
         string iFotoPath = Directory.GetCurrentDirectory();
         string tempPath2 = string.Empty;
-        private DispatcherTimer timer;            
+        private DispatcherTimer timer;
         private App app;
         private List<Post_It> post_Its;
 
@@ -76,9 +77,9 @@ namespace Trabalho_LAB
 
         private void carregaDados()
         {
-                tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
-                app.perfil.tbNome.Text = Environment.UserName;
-                app.perfil.tbEmail.Text = app.model.stringEmail();
+            tbDados.Text = Environment.UserName + "\n" + app.model.stringEmail();
+            app.perfil.tbNome.Text = Environment.UserName;
+            app.perfil.tbEmail.Text = app.model.stringEmail();
         }
 
         private void Model_AtualizarDados(string strNome, string strEmail)
@@ -161,11 +162,9 @@ namespace Trabalho_LAB
         private void Window_Closing(object sender, EventArgs e)
         {
             // guardar dados do perfil
-            // guardar lista de post-its
-            // guardar lista de post-its favoritos
-            // guardar lista de post-its arquivados
-
-            return;
+            SaveListToFile(app.ver.post_Its); // guardar lista de post-its
+            SaveListToFile(app.favoritos.favoritos); // guardar lista de post-its favoritos
+            SaveListToFile(app.arquivo.arquivados); // guardar lista de post-its arquivados
         }
 
         private void btnRemover_Click(object sender, RoutedEventArgs e)
@@ -290,6 +289,67 @@ namespace Trabalho_LAB
 
             lbPostIts.ItemsSource = null;
             lbPostIts.ItemsSource = post_Its;
+        }
+
+        public static void SaveListToFile(List<Post_It> list)
+        {
+            string dataPath = Directory.GetCurrentDirectory();
+            string tempPath3 = string.Empty;
+
+            // Encontrar o diretório Data
+            while (!Directory.Exists(tempPath3))
+            {
+                dataPath = Directory.GetParent(dataPath).ToString();
+                tempPath3 = Path.Combine(dataPath, "Data");
+            }
+
+            // Caminho completo do arquivo
+            string filePath = Path.Combine(tempPath3, "post_its.json");
+
+            // Verificar permissões de acesso
+            try
+            {
+                // Serializar a lista para JSON e salvar no arquivo
+                string jsonString = JsonSerializer.Serialize(list, new JsonSerializerOptions { WriteIndented = true });
+                File.WriteAllText(filePath, jsonString);
+                Console.WriteLine("Lista salva com sucesso.");
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                Console.WriteLine($"Acesso negado: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Erro ao salvar a lista: {ex.Message}");
+            }
+        }
+
+        List<Post_It> LoadListFromFile()
+        {
+            string dataPath = Directory.GetCurrentDirectory();
+            string tempPath3 = string.Empty;
+
+            // Find the Data directory
+            while (!Directory.Exists(tempPath3))
+            {
+                dataPath = Directory.GetParent(dataPath).ToString();
+                tempPath3 = Path.Combine(dataPath, "Data");
+            }
+
+            // Path to the file containing the list
+            string filePath = Path.Combine(tempPath3, "post_its.json");
+
+            // Read and deserialize the JSON file to a list of Post_It objects
+            if (File.Exists(filePath))
+            {
+                string jsonString = File.ReadAllText(filePath);
+                return JsonSerializer.Deserialize<List<Post_It>>(jsonString);
+            }
+            else
+            {
+                Console.WriteLine("File not found.");
+                return new List<Post_It>();
+            }
         }
     }
 } 

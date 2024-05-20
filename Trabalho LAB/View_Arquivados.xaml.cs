@@ -20,7 +20,7 @@ namespace Trabalho_LAB
     public partial class View_Arquivados : Window
     {
         private App app;
-        private List<Post_It> arquivados;
+        public List<Post_It> arquivados;
 
         public View_Arquivados()
         {

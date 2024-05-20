@@ -20,7 +20,7 @@ namespace Trabalho_LAB
     public partial class View_Favoritos : Window
     {
         private App app;
-        private List<Post_It> favoritos;
+        public List<Post_It> favoritos;
 
         public View_Favoritos()
         {
@@ -35,6 +35,7 @@ namespace Trabalho_LAB
 
         private void Model_RemoverFavorito(Post_It post_It)
         {
+            post_It = new Post_It(post_It.data);
             favoritos.Remove(post_It);
 
             lbPostItsFavoritos.ItemsSource = null;
@@ -43,7 +44,9 @@ namespace Trabalho_LAB
 
         private void Model_AdicionarFavorito(Post_It post_It)
         {
-            foreach(Post_It favorito in favoritos)
+            post_It = new Post_It(post_It.data);
+
+            foreach (Post_It favorito in favoritos)
             {
                 if (favorito == post_It)
                     return;

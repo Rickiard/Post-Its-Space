@@ -11,6 +11,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using System.Xml;
+using Microsoft.Toolkit.Uwp.Notifications; // Namespace para notificações de toast
 
 namespace Trabalho_LAB
 {
@@ -20,7 +22,7 @@ namespace Trabalho_LAB
     public partial class View_Ver : Window
     {
         private App app;
-        private List<Post_It> post_Its;
+        public List<Post_It> post_Its;
 
         public View_Ver()
         {

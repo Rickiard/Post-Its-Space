@@ -79,9 +79,7 @@ namespace Trabalho_LAB
 
         private void cbPostIt_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            object terminado = "Terminado";
-
-            if(cbPostIt.SelectedItem == terminado)
+            if(cbPostIt.SelectedIndex == 2)
             {
                 app.model.arquivar(this);
                 List<Post_It> post_itRemove = new List<Post_It>();

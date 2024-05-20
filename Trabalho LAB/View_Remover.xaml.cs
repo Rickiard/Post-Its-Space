@@ -22,7 +22,7 @@ namespace Trabalho_LAB
     public partial class View_Remover : Window
     {
         private App app;
-        private List<Post_It> post_Its;
+        public List<Post_It> post_Its;
 
         public View_Remover()
         {
