@@ -23,11 +23,25 @@ namespace Trabalho_LAB
     {
         private App app;
 
+        public PostItData data { get; set; }
+
         public Post_It()
         {
             app = App.Current as App;
 
             InitializeComponent();
+        }
+
+        public Post_It(PostItData data)
+        {
+            app = App.Current as App;
+
+            InitializeComponent();
+
+            this.data = data;
+            DataContext = data;
+
+            btnFavorito.Content = "☆";
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)

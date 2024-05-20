@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shell;
@@ -65,13 +66,11 @@ namespace Trabalho_LAB
                 cancelar();
         }
 
-        public void Adicionar(Post_It post_It)
+        public void Adicionar(PostItData data)
         {
-            post_It.RenderTransform = null;
-            post_It.CbPostItVisibility = System.Windows.Visibility.Visible;
-            post_It.BtnEditarVisibility = System.Windows.Visibility.Visible;
+            Post_It post_It = new Post_It(data);
 
-            if (post_It.btnFavorito.Content == "★")
+            if (data.Favorito == "★")
                 AdicionarFavorito(post_It);
 
             if (AdicionarPostIt != null)

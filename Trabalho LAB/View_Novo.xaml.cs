@@ -73,7 +73,7 @@ namespace Trabalho_LAB
             else if (Semanal.IsChecked == true)
                 PostItPreview.tbDados.Text = "Semanal - " + textoSelecionado;
             else
-                PostItPreview.tbDados.Text = "Periodicidade - " + textoSelecionado;
+                PostItPreview.tbDados.Text = " - " + textoSelecionado;
         }
 
         private void Diaria_Checked(object sender, RoutedEventArgs e)
@@ -96,9 +96,34 @@ namespace Trabalho_LAB
 
         private void btnCriar_Click(object sender, RoutedEventArgs e)
         {
+            PostItData postItData = null;
+
             if ((Diaria.IsChecked == true || Semanal.IsChecked == true) && cbImportancia.Text != "" && cbEstado.Text != "" && Titulo.Text != "" && Nota.Text != "")
             {
-                app.model.Adicionar(PostItPreview);
+                if(Diaria.IsChecked == true)
+                {
+                    if (email.IsChecked == true && notificaçao.IsChecked == true)
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, PostItPreview.btnFavorito.Content.ToString(), data_inicio.Text, data_fim.Text, "Diaria - " + cbImportancia.Text, "EmailNotificacao");
+                    else if (email.IsChecked == true)
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, PostItPreview.btnFavorito.Content.ToString(), data_inicio.Text, data_fim.Text, "Diaria - " + cbImportancia.Text, "Email");
+                    else if (notificaçao.IsChecked == true)
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, PostItPreview.btnFavorito.Content.ToString(), data_inicio.Text, data_fim.Text, "Diaria - " + cbImportancia.Text, "Notificacao");
+                    else
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, PostItPreview.btnFavorito.Content.ToString(), data_inicio.Text, data_fim.Text, "Diaria - " + cbImportancia.Text, "Nada");
+                }
+                else
+                {
+                    if(email.IsChecked == true && notificaçao.IsChecked == true)
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, PostItPreview.btnFavorito.Content.ToString(), data_inicio.Text, data_fim.Text, "Semanal - " + cbImportancia.Text, "EmailNotificacao");
+                    else if (email.IsChecked == true)
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, PostItPreview.btnFavorito.Content.ToString(), data_inicio.Text, data_fim.Text, "Semanal - " + cbImportancia.Text, "Email");
+                    else if(notificaçao.IsChecked == true)
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, PostItPreview.btnFavorito.Content.ToString(), data_inicio.Text, data_fim.Text, "Semanal - " + cbImportancia.Text, "Notificacao");
+                    else
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, PostItPreview.btnFavorito.Content.ToString(), data_inicio.Text, data_fim.Text, "Semanal - " + cbImportancia.Text, "Nada");
+                }
+                
+                app.model.Adicionar(postItData);
                 app.novo = new View_Novo();
             }
             else
