@@ -17,7 +17,7 @@ using System.Windows.Shapes;
 namespace Trabalho_LAB
 {
     /// <summary>
-    /// Interação lógica para Post_It.xam
+    /// Interação lógica para Post_It.xaml
     /// </summary>
     public partial class Post_It : UserControl
     {
@@ -78,7 +78,9 @@ namespace Trabalho_LAB
 
         private void btnEditar_Click(object sender, RoutedEventArgs e)
         {
-
+            //Alterar a estrutura de visualização esta é só de teste para ver se recebe as alterações do utilizador 
+            View_editar editar = new View_editar();
+            editar.Show();
 
         }
     }
