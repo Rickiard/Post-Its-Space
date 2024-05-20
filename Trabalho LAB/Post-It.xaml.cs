@@ -13,12 +13,16 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Xml;
+using System.Xml.Serialization;
+using System.Windows.Markup;
 
 namespace Trabalho_LAB
 {
     /// <summary>
     /// Interação lógica para Post_It.xam
     /// </summary>
+    [XmlSerializerAssembly()]
     public partial class Post_It : UserControl
     {
         private App app;

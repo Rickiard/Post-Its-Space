@@ -5,11 +5,16 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shell;
+using System.Xml;
+using System.Xml.Serialization;
+using System.Windows.Markup;
+using System.Windows.Controls;
 
 namespace Trabalho_LAB
 {
@@ -102,6 +107,115 @@ namespace Trabalho_LAB
         {
             if (ArquivarPostIt != null)
                 ArquivarPostIt(post_It);
+        }
+
+        public void SaveListToFile(List<Post_It> list, string filename)
+        {
+            string dataPath = Directory.GetCurrentDirectory();
+            string tempPath3 = string.Empty;
+
+            // Encontrar o diretório Data
+            while (!Directory.Exists(tempPath3))
+            {
+                dataPath = Directory.GetParent(dataPath).ToString();
+                tempPath3 = Path.Combine(dataPath, "Data");
+            }
+
+            // Caminho completo do arquivo
+            string filePath = Path.Combine(tempPath3, filename);
+
+            // Serializar a lista para XAML e salvar no arquivo
+            using (FileStream fs = new FileStream(filePath, FileMode.Create))
+            {
+                XmlWriterSettings settings = new XmlWriterSettings { Indent = true };
+                using (XmlWriter writer = XmlWriter.Create(fs, settings))
+                {
+                    foreach(Post_It post_It in list)
+                    {
+                        XamlWriter.Save(post_It.data, writer);
+                    }
+                }
+            }
+        }
+
+        public void SaveButtonToFile(Button btn, string filename)
+        {
+            string dataPath = Directory.GetCurrentDirectory();
+            string tempPath3 = string.Empty;
+
+            // Encontrar o diretório Data
+            while (!Directory.Exists(tempPath3))
+            {
+                dataPath = Directory.GetParent(dataPath).ToString();
+                tempPath3 = Path.Combine(dataPath, "Data");
+            }
+
+            // Caminho completo do arquivo
+            string filePath = Path.Combine(tempPath3, filename);
+
+            // Serializar a lista para XAML e salvar no arquivo
+            using (FileStream fs = new FileStream(filePath, FileMode.Create))
+            {
+                XmlWriterSettings settings = new XmlWriterSettings { Indent = true };
+                using (XmlWriter writer = XmlWriter.Create(fs, settings))
+                {
+                        XamlWriter.Save(btn, writer);
+                }
+            }
+        }
+
+        public void SaveStringToFile(string dados, string filename)
+        {
+            string dataPath = Directory.GetCurrentDirectory();
+            string tempPath3 = string.Empty;
+
+            // Encontrar o diretório Data
+            while (!Directory.Exists(tempPath3))
+            {
+                dataPath = Directory.GetParent(dataPath).ToString();
+                tempPath3 = Path.Combine(dataPath, "Data");
+            }
+
+            // Caminho completo do arquivo
+            string filePath = Path.Combine(tempPath3, filename);
+
+            // Serializar a lista para XAML e salvar no arquivo
+            using (FileStream fs = new FileStream(filePath, FileMode.Create))
+            {
+                XmlWriterSettings settings = new XmlWriterSettings { Indent = true };
+                using (XmlWriter writer = XmlWriter.Create(fs, settings))
+                {
+                        XamlWriter.Save(dados, writer);
+                }
+            }
+        }
+
+        public List<Post_It> LoadListFromFile()
+        {
+            string dataPath = Directory.GetCurrentDirectory();
+            string tempPath3 = string.Empty;
+
+            // Find the Data directory
+            while (!Directory.Exists(tempPath3))
+            {
+                dataPath = Directory.GetParent(dataPath).ToString();
+                tempPath3 = Path.Combine(dataPath, "Data");
+            }
+
+            // Path to the file containing the list
+            string filePath = Path.Combine(tempPath3, "post_its.json");
+
+            // Read and deserialize the JSON file to a list of Post_It objects
+            if (File.Exists(filePath))
+            {
+                string jsonString = File.ReadAllText(filePath);
+                return JsonSerializer.Deserialize<List<Post_It>>(jsonString);
+            }
+            else
+            {
+                Console.WriteLine("File not found.");
+                return new List<Post_It>();
+            }
         }
     }
 }
