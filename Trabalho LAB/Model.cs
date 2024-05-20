@@ -22,6 +22,7 @@ namespace Trabalho_LAB
         public event MetodosComPostIt RemoverFavorito;
         public event MetodosComPostIt ArquivarPostIt;
         public event MetodosComPostIt AdicionarPostIt;
+        public event MetodosComPostIt EditarPostIt;
 
         public string stringEmail()
         {
@@ -103,6 +104,22 @@ namespace Trabalho_LAB
         {
             if (ArquivarPostIt != null)
                 ArquivarPostIt(post_It);
+        }
+
+        public void Editar(Post_It post_It)
+        {
+            post_It.RenderTransform = null;
+            post_It.CbPostItVisibility = System.Windows.Visibility.Visible;
+            post_It.BtnEditarVisibility = System.Windows.Visibility.Visible;
+
+            if (post_It.btnFavorito.Content == "★")
+                AdicionarFavorito(post_It);
+
+            if (EditarPostIt != null)
+                EditarPostIt(post_It);
+
+            if (cancelar != null)
+                cancelar();
         }
     }
 }

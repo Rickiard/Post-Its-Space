@@ -39,5 +39,9 @@ namespace Trabalho_LAB
             lbPostIts.ItemsSource = null;
             lbPostIts.ItemsSource = post_Its;
         }
+        private void Model_EditarPostIt(Post_It post_It)
+        {
+            
+        }
     }
 }
