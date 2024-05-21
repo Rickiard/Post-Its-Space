@@ -66,12 +66,30 @@ namespace Trabalho_LAB
             // Obtenha o texto do item selecionado
             string textoSelecionado = itemSelecionado.Content.ToString();
 
-            PostItPreview.tbDados.Opacity = 1;    
+            switch (cbImportancia.SelectedIndex)
+            {
+                case 0:
+                    PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(144, 238, 144)); // Verde Claro
+                    break;
+                case 1:
+                    PostItPreview.background.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99)); // Dourado/Amarelo Escuro
+                    break;
+                case 2:
+                    PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(255, 255, 0)); // Amarelo
+                    break;
+                case 3:
+                    PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(255, 165, 0)); // Laranja
+                    break; 
+            }
+
+            PostItPreview.tbDados.Opacity = 1;
 
             if (Diaria.IsChecked == true)
                 PostItPreview.tbDados.Text = "Diária - " + textoSelecionado;
             else if (Semanal.IsChecked == true)
                 PostItPreview.tbDados.Text = "Semanal - " + textoSelecionado;
+            else if (UmaVez.IsChecked == true)
+                PostItPreview.tbDados.Text = "Uma vez - " + textoSelecionado;
             else
                 PostItPreview.tbDados.Text = " - " + textoSelecionado;
         }
@@ -88,6 +106,15 @@ namespace Trabalho_LAB
             PostItPreview.tbDados.Text = "Semanal - " + cbImportancia.Text;
         }
 
+        private void UmaVez_Checked(object sender, RoutedEventArgs e)
+        {
+            PostItPreview.tbDados.Opacity = 1;
+            if (cbImportancia != null)
+                PostItPreview.tbDados.Text = "Uma vez - " + cbImportancia.Text;
+            else
+                PostItPreview.tbDados.Text = "Uma vez - ";
+        }
+
         private void btnCancelar_Click(object sender, RoutedEventArgs e)
         {
             app.model.Cancelar();
@@ -98,7 +125,7 @@ namespace Trabalho_LAB
         {
             PostItData postItData = null;
 
-            if ((Diaria.IsChecked == true || Semanal.IsChecked == true) && cbImportancia.Text != "" && cbEstado.Text != "" && Titulo.Text != "" && Nota.Text != "")
+            if (cbImportancia.Text != "" && cbEstado.Text != "" && Titulo.Text != "" && Nota.Text != "")
             {
                 if(Diaria.IsChecked == true)
                 {
@@ -111,7 +138,7 @@ namespace Trabalho_LAB
                     else
                         postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Diaria - " + cbImportancia.Text, "Nada");
                 }
-                else
+                else if(Semanal.IsChecked == true)
                 {
                     if(email.IsChecked == true && notificaçao.IsChecked == true)
                         postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Semanal - " + cbImportancia.Text, "EmailNotificacao");
@@ -122,7 +149,18 @@ namespace Trabalho_LAB
                     else
                         postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Semanal - " + cbImportancia.Text, "Nada");
                 }
-                
+                else
+                {
+                    if (email.IsChecked == true && notificaçao.IsChecked == true)
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Uma vez - " + cbImportancia.Text, "EmailNotificacao");
+                    else if (email.IsChecked == true)
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Uma vez - " + cbImportancia.Text, "Email");
+                    else if (notificaçao.IsChecked == true)
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Uma vez - " + cbImportancia.Text, "Notificacao");
+                    else
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Uma vez - " + cbImportancia.Text, "Nada");
+                }
+
                 app.model.Adicionar(postItData);
                 app.novo = new View_Novo();
             }

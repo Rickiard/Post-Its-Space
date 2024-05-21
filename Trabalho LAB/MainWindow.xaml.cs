@@ -52,6 +52,110 @@ namespace Trabalho_LAB
             app.model.AtualizarDados += Model_AtualizarDados;
             app.model.RemoverFromList += Model_RemoverFromList;
             app.model.AdicionarPostIt += Model_AdicionarPostIt;
+            app.model.AtualizarCores += Model_AtualizarCores;
+        }
+
+        private void Model_AtualizarCores()
+        {
+            foreach(Post_It post_It in post_Its)
+            {
+                var cor = post_It.data.PeriodicidadeImportancia.Split(" - ");
+                switch (cor[1])
+                {
+                    case "Pouco Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(144, 238, 144)); // Verde Claro
+                        break;
+                    case "Normal":
+                        post_It.background.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99)); // Dourado/Amarelo Escuro
+                        break;
+                    case "Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(255, 255, 0)); // Amarelo
+                        break;
+                    case "Muito Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(255, 165, 0)); // Laranja
+                        break;
+                }
+            }
+
+            foreach (Post_It post_It in app.ver.post_Its)
+            {
+                var cor = post_It.data.PeriodicidadeImportancia.Split(" - ");
+                switch (cor[1])
+                {
+                    case "Pouco Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(144, 238, 144)); // Verde Claro
+                        break;
+                    case "Normal":
+                        post_It.background.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99)); // Dourado/Amarelo Escuro
+                        break;
+                    case "Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(255, 255, 0)); // Amarelo
+                        break;
+                    case "Muito Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(255, 165, 0)); // Laranja
+                        break;
+                }
+            }
+
+            foreach (Post_It post_It in app.remover.post_Its)
+            {
+                var cor = post_It.data.PeriodicidadeImportancia.Split(" - ");
+                switch (cor[1])
+                {
+                    case "Pouco Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(144, 238, 144)); // Verde Claro
+                        break;
+                    case "Normal":
+                        post_It.background.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99)); // Dourado/Amarelo Escuro
+                        break;
+                    case "Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(255, 255, 0)); // Amarelo
+                        break;
+                    case "Muito Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(255, 165, 0)); // Laranja
+                        break;
+                }
+            }
+
+            foreach (Post_It post_It in app.arquivo.arquivados)
+            {
+                var cor = post_It.data.PeriodicidadeImportancia.Split(" - ");
+                switch (cor[1])
+                {
+                    case "Pouco Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(144, 238, 144)); // Verde Claro
+                        break;
+                    case "Normal":
+                        post_It.background.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99)); // Dourado/Amarelo Escuro
+                        break;
+                    case "Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(255, 255, 0)); // Amarelo
+                        break;
+                    case "Muito Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(255, 165, 0)); // Laranja
+                        break;
+                }
+            }
+
+            foreach (Post_It post_It in app.favoritos.favoritos)
+            {
+                var cor = post_It.data.PeriodicidadeImportancia.Split(" - ");
+                switch (cor[1])
+                {
+                    case "Pouco Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(144, 238, 144)); // Verde Claro
+                        break;
+                    case "Normal":
+                        post_It.background.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99)); // Dourado/Amarelo Escuro
+                        break;
+                    case "Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(255, 255, 0)); // Amarelo
+                        break;
+                    case "Muito Importante":
+                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(255, 165, 0)); // Laranja
+                        break;
+                }
+            }
         }
 
         private void Model_RemoverFromList(System.Collections.IList selecionados)
@@ -297,9 +401,6 @@ namespace Trabalho_LAB
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             // Load para cabeçalho
-            //iFoto.Background = app.model.LoadButtonBackgroundFromFile("perfilImage.xml");
-            //tbDados.Text = app.model.LoadStringFromFile("dados.xml");
-
             if((iFoto.Background = app.model.LoadButtonBackgroundFromFile("perfilImage.xml") )== null)
                 DefinirImagemPerfilComoBrush();
 

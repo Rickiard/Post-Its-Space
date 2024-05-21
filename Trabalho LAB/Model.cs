@@ -28,6 +28,7 @@ namespace Trabalho_LAB
         public event MetodosComPostIt RemoverFavorito;
         public event MetodosComPostIt ArquivarPostIt;
         public event MetodosComPostIt AdicionarPostIt;
+        public event MetodosSemParametros AtualizarCores;
 
         public string stringEmail()
         {
@@ -75,14 +76,14 @@ namespace Trabalho_LAB
         {
             Post_It post_It = new Post_It(data);
 
-            if (data.Favorito == "★")
-                AdicionarFavorito(post_It);
-
             if (AdicionarPostIt != null)
                 AdicionarPostIt(post_It);
 
             if(cancelar != null)
                 cancelar();
+
+            if (AtualizarCores != null)
+                AtualizarCores();
         }
 
         public void RemoverPostIts(IList selecionados)
