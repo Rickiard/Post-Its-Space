@@ -46,12 +46,6 @@ namespace Trabalho_LAB
         {
             post_It = new Post_It(post_It.data);
 
-            foreach (Post_It favorito in favoritos)
-            {
-                if (favorito == post_It)
-                    return;
-            }
-
             favoritos.Add(post_It);
 
             lbPostItsFavoritos.ItemsSource = null;

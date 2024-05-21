@@ -266,9 +266,12 @@ namespace Trabalho_LAB
         {
             app.model.SaveButtonBackgroundToFile(iFoto, "perfilImage.xml"); // guardar botão do perfil
             app.model.SaveStringToFile(tbDados.Text, "dados.xml"); // guardar dados do perfil
-            app.model.SaveListToFile(app.ver.post_Its, "lista.xml"); // guardar lista de post-its
-            app.model.SaveListToFile(app.favoritos.favoritos, "favoritos.xml"); // guardar lista de post-its favoritos
-            app.model.SaveListToFile(app.arquivo.arquivados, "arquivados.xml"); // guardar lista de post-its arquivados
+            if(app.ver.post_Its != null)
+                app.model.SaveListToFile(app.ver.post_Its, "lista.xml"); // guardar lista de post-its
+            if(app.favoritos.favoritos != null)
+                app.model.SaveListToFile(app.favoritos.favoritos, "favoritos.xml"); // guardar lista de post-its favoritos
+            if(app.arquivo.arquivados != null)
+                app.model.SaveListToFile(app.arquivo.arquivados, "arquivados.xml"); // guardar lista de post-its arquivados
         }
 
         private void btnRemover_Click(object sender, RoutedEventArgs e)
@@ -407,20 +410,20 @@ namespace Trabalho_LAB
             if ((tbDados.Text = app.model.LoadStringFromFile("dados.xml")) == null)
                 carregaDados();
 
-            //// Load para MainWindow
-            //this.post_Its = app.model.LoadListFromFile("lista.xml");
-            //lbPostIts.ItemsSource = null;
-            //lbPostIts.ItemsSource = post_Its;
+            // Load para MainWindow
+            this.post_Its = app.model.LoadListFromFile("lista.xml");
+            lbPostIts.ItemsSource = null;
+            lbPostIts.ItemsSource = post_Its;
 
-            //// Load para View_Ver
-            //app.ver.post_Its = app.model.LoadListFromFile("lista.xml");
-            //app.ver.lbPostIts.ItemsSource = null;
-            //app.ver.lbPostIts.ItemsSource = app.ver.post_Its;
+            // Load para View_Ver
+            app.ver.post_Its = app.model.LoadListFromFile("lista.xml");
+            app.ver.lbPostIts.ItemsSource = null;
+            app.ver.lbPostIts.ItemsSource = app.ver.post_Its;
 
-            //// Load para View_Remover
-            //app.remover.post_Its = app.model.LoadListFromFile("lista.xml");
-            //app.remover.lbPostIts.ItemsSource = null;
-            //app.remover.lbPostIts.ItemsSource = app.remover.post_Its;
+            // Load para View_Remover
+            app.remover.post_Its = app.model.LoadListFromFile("lista.xml");
+            app.remover.lbPostIts.ItemsSource = null;
+            app.remover.lbPostIts.ItemsSource = app.remover.post_Its;
 
             //// Load para favoritos
             //app.favoritos.favoritos = app.model.LoadListFromFile("favoritos.xml");

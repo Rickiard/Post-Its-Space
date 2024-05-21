@@ -15,6 +15,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using System.Windows.Markup;
 using System.Windows.Controls;
+using System.Windows;
 
 namespace Trabalho_LAB
 {
@@ -196,13 +197,39 @@ namespace Trabalho_LAB
             using (FileStream fs = new FileStream(filePath, FileMode.Open))
             {
                 XmlReaderSettings settings = new XmlReaderSettings();
+                settings.IgnoreWhitespace = true; // Ignora espaços em branco entre elementos
                 using (XmlReader reader = XmlReader.Create(fs, settings))
                 {
+                    // Move para o primeiro elemento do documento
+                    try
+                    {
+                        reader.MoveToContent();
+                    }
+                    catch(XmlException)
+                    {
+                        MessageBox.Show("Tinhas razão!");
+                    }
+
+                    // Loop através dos elementos até o final do documento
                     while (reader.Read())
                     {
+                        // Verifica se o elemento atual é um elemento de PostItData
                         if (reader.NodeType == XmlNodeType.Element && reader.Name == "PostItData")
                         {
-                            PostItData data = (PostItData)XamlReader.Load(reader);
+                            // Lê os atributos do elemento PostItData
+                            string titulo = reader.GetAttribute("Titulo");
+                            string nota = reader.GetAttribute("Nota");
+                            int estado = int.Parse(reader.GetAttribute("Estado"));
+                            string favorito = reader.GetAttribute("Favorito");
+                            string dataHoraInicio = reader.GetAttribute("DataHoraInicio");
+                            string dataHoraFim = reader.GetAttribute("DataHoraFim");
+                            string periodicidadeImportancia = reader.GetAttribute("PeriodicidadeImportancia");
+                            string notificacao = reader.GetAttribute("Notificacao");
+
+                            // Cria um objeto PostItData com os atributos lidos
+                            PostItData data = new PostItData(titulo, nota, estado, favorito, dataHoraInicio, dataHoraFim, periodicidadeImportancia, notificacao);
+
+                            // Adiciona o objeto Post_It à lista
                             postIts.Add(new Post_It(data));
                         }
                     }
