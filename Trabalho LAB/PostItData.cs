@@ -28,5 +28,22 @@ namespace Trabalho_LAB
             PeriodicidadeImportancia = _PeriodicidadeImportancia;
             Notificacao = _Notificacao;
         }
+
+        public PostItData(string str)
+        {
+            string[] parts = str.Split(','); // Supondo que os atributos são separados por vírgulas
+
+            if (parts.Length >= 8)
+            {
+                Titulo = parts[0];
+                Nota = parts[1];
+                Estado = int.Parse(parts[2]);
+                Favorito = parts[3];
+                DataHoraInicio = parts[4];
+                DataHoraFim = parts[5];
+                PeriodicidadeImportancia = parts[6];
+                Notificacao = parts[7];
+            }
+        }
     }
 }

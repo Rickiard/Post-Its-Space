@@ -70,7 +70,7 @@ namespace Trabalho_LAB
         private void btnAlterarDados_Click(object sender, RoutedEventArgs e)
         {
             app.model.AlterarDados(btnUpload.Background, tbNome.Text, tbEmail.Text);
-            //app.model.GuardarDados(btnUpload.Background, tbNome.Text, tbEmail.Text);
+            app.perfil = new View_Perfil();
         }
     }
 }

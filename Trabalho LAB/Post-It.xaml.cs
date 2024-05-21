@@ -22,7 +22,6 @@ namespace Trabalho_LAB
     /// <summary>
     /// Interação lógica para Post_It.xam
     /// </summary>
-    [XmlSerializerAssembly()]
     public partial class Post_It : UserControl
     {
         private App app;

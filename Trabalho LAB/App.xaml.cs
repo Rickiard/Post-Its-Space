@@ -14,7 +14,7 @@ namespace Trabalho_LAB
         public View_Arquivados arquivo { get; private set; }
         public View_Favoritos favoritos { get; private set; }
         public View_Novo novo { get; set; }
-        public View_Perfil perfil { get; private set; }
+        public View_Perfil perfil { get; set; }
         public View_Ver ver {  get; private set; }
 
         public App()

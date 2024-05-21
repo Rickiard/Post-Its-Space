@@ -38,8 +38,6 @@ namespace Trabalho_LAB
 
             defResolution(); // Define a resolução e inicializa os componentes gráficos
             defIcon(); // Define o Icon da Aplicação
-            carregaDados(); // Carrega os dados do utilizador
-            DefinirImagemPerfilComoBrush();
 
             // Inicializa o temporizador para atualizar a data e hora a cada segundo
             timer = new DispatcherTimer();
@@ -89,7 +87,8 @@ namespace Trabalho_LAB
 
         private void Model_AtualizarImagemPerfil(Brush brush)
         {
-            iFoto.Background = brush;
+            if(brush != null)
+                iFoto.Background = brush;
         }
 
         private void Model_cancelar()
@@ -161,7 +160,7 @@ namespace Trabalho_LAB
 
         private void Window_Closing(object sender, EventArgs e)
         {
-            app.model.SaveButtonToFile(iFoto, "perfilImage.xml"); // guardar botão do perfil
+            app.model.SaveButtonBackgroundToFile(iFoto, "perfilImage.xml"); // guardar botão do perfil
             app.model.SaveStringToFile(tbDados.Text, "dados.xml"); // guardar dados do perfil
             app.model.SaveListToFile(app.ver.post_Its, "lista.xml"); // guardar lista de post-its
             app.model.SaveListToFile(app.favoritos.favoritos, "favoritos.xml"); // guardar lista de post-its favoritos
@@ -225,6 +224,9 @@ namespace Trabalho_LAB
             btnArquivados.BorderThickness = new Thickness(0);
             app.novo = new View_Novo();
             ccWindow.Content = app.perfil.MainGrid;
+            string[] dados = tbDados.Text.Split('\n');
+            app.perfil.tbNome.Text = dados[0];
+            app.perfil.tbEmail.Text = dados[1];
         }
 
         private void btnVer_Click(object sender, RoutedEventArgs e)
@@ -290,6 +292,44 @@ namespace Trabalho_LAB
 
             lbPostIts.ItemsSource = null;
             lbPostIts.ItemsSource = post_Its;
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            // Load para cabeçalho
+            //iFoto.Background = app.model.LoadButtonBackgroundFromFile("perfilImage.xml");
+            //tbDados.Text = app.model.LoadStringFromFile("dados.xml");
+
+            if((iFoto.Background = app.model.LoadButtonBackgroundFromFile("perfilImage.xml") )== null)
+                DefinirImagemPerfilComoBrush();
+
+            if ((tbDados.Text = app.model.LoadStringFromFile("dados.xml")) == null)
+                carregaDados();
+
+            //// Load para MainWindow
+            //this.post_Its = app.model.LoadListFromFile("lista.xml");
+            //lbPostIts.ItemsSource = null;
+            //lbPostIts.ItemsSource = post_Its;
+
+            //// Load para View_Ver
+            //app.ver.post_Its = app.model.LoadListFromFile("lista.xml");
+            //app.ver.lbPostIts.ItemsSource = null;
+            //app.ver.lbPostIts.ItemsSource = app.ver.post_Its;
+
+            //// Load para View_Remover
+            //app.remover.post_Its = app.model.LoadListFromFile("lista.xml");
+            //app.remover.lbPostIts.ItemsSource = null;
+            //app.remover.lbPostIts.ItemsSource = app.remover.post_Its;
+
+            //// Load para favoritos
+            //app.favoritos.favoritos = app.model.LoadListFromFile("favoritos.xml");
+            //app.favoritos.lbPostItsFavoritos.ItemsSource = null;
+            //app.favoritos.lbPostItsFavoritos.ItemsSource = app.favoritos.favoritos;
+
+            //// Load para arquivados
+            //app.arquivo.arquivados = app.model.LoadListFromFile("arquivados.xml");
+            //app.arquivo.lbPostItsArquivados.ItemsSource = null;
+            //app.arquivo.lbPostItsArquivados.ItemsSource = app.arquivo.arquivados;
         }
     }
 } 
