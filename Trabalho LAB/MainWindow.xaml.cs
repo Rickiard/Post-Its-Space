@@ -53,6 +53,12 @@ namespace Trabalho_LAB
             app.model.AtualizarDados += Model_AtualizarDados;
             app.model.RemoverFromList += Model_RemoverFromList;
             app.model.AdicionarPostIt += Model_AdicionarPostIt;
+            app.model.EditarPostIt += Model_EditarPostIt;
+        }
+
+        private void Model_EditarPostIt(Post_It post_It)
+        {
+            throw new NotImplementedException();
         }
 
         private void Model_RemoverFromList(System.Collections.IList selecionados)

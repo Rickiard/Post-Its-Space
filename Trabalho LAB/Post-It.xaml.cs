@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -81,6 +82,10 @@ namespace Trabalho_LAB
             //Alterar a estrutura de visualização esta é só de teste para ver se recebe as alterações do utilizador 
             View_editar editar = new View_editar();
             editar.Show();
+
+            app.model.Editar();
+            app.editar = new View_editar();
+
 
         }
     }

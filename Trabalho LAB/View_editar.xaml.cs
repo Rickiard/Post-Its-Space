@@ -19,9 +19,14 @@ namespace Trabalho_LAB
     /// </summary>
     public partial class View_editar : Window
     {
+        private App app;
+
         public View_editar()
         {
+            app = App.Current as App;
+            
             InitializeComponent();
+            
         }
     }
 }
