@@ -82,9 +82,62 @@ namespace Trabalho_LAB
 
         private void cbPostIt_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            
             if(cbPostIt.SelectedIndex == 2)
             {
+                var periodicidade = this.data.PeriodicidadeImportancia.Split(" - ");
+                if (periodicidade[0] == "Diária") {
+
+                    string dateString = this.data.DataHoraInicio;
+                    DateTime date = DateTime.Parse(dateString);
+
+                    date = date.AddDays(1);
+
+                    string dateString1 = this.data.DataHoraFim;
+                    DateTime date1 = DateTime.Parse(dateString1);
+
+                    if (date != date1)
+                    {
+
+
+
+                        string novadata = date.ToString();
+
+
+                        PostItData novo = new PostItData(this.data.Titulo, this.data.Nota, this.data.Estado, this.data.Favorito, novadata, this.data.DataHoraFim, this.data.PeriodicidadeImportancia, this.data.Notificacao);
+                        app.model.Adicionar(novo);
+                    }
+
+                }
+
+                if (periodicidade[0] == "Semanal")
+                {
+
+                    string dateString = this.data.DataHoraInicio;
+                    DateTime date = DateTime.Parse(dateString);
+
+                    date = date.AddDays(7);
+
+                    string dateString1 = this.data.DataHoraFim;
+                    DateTime date1 = DateTime.Parse(dateString1);
+
+                    if (date != date1)
+                    {
+
+
+
+                        string novadata = date.ToString();
+
+
+                        PostItData novo = new PostItData(this.data.Titulo, this.data.Nota, this.data.Estado, this.data.Favorito, novadata, this.data.DataHoraFim, this.data.PeriodicidadeImportancia, this.data.Notificacao);
+                        app.model.Adicionar(novo);
+                    }
+
+                }
+
+
                 app.model.arquivar(this);
+
                 List<Post_It> post_itRemove = new List<Post_It>();
                 post_itRemove.Add(this);
                 app.model.RemoverPostIts(post_itRemove);
