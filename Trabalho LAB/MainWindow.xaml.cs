@@ -53,6 +53,24 @@ namespace Trabalho_LAB
             app.model.RemoverFromList += Model_RemoverFromList;
             app.model.AdicionarPostIt += Model_AdicionarPostIt;
             app.model.AtualizarCores += Model_AtualizarCores;
+            app.model.AplicarFiltro += Model_AplicarFiltro;
+        }
+
+        private void Model_AplicarFiltro(string importancia, string estado, string lembrete, string titulo, string dataDe, string dataAte)
+        {
+            List<Post_It> filtrado = new List<Post_It>();
+
+            // Adicionar itens que correspondem ao critério de filtro
+            foreach (Post_It post_It in post_Its)
+            {
+                var PerIm = post_It.data.PeriodicidadeImportancia.Split(" - ");
+                PostItData filtro = new PostItData(titulo, post_It.data.Nota, Convert.ToInt32(estado), post_It.data.Favorito, dataDe, dataAte, PerIm[0] + " - " + importancia, post_It.data.Notificacao);
+                if (post_It.data == filtro)
+                    filtrado.Add(post_It);
+            }
+
+            lbPostIts.ItemsSource = null;
+            lbPostIts.ItemsSource = filtrado;
         }
 
         private void Model_AtualizarCores()

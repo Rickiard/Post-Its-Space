@@ -17,6 +17,7 @@ using System.Windows.Markup;
 using System.Windows.Controls;
 using System.Windows;
 using System.Diagnostics;
+using Xceed.Wpf.Toolkit.PropertyGrid.Attributes;
 
 namespace Trabalho_LAB
 {
@@ -31,6 +32,7 @@ namespace Trabalho_LAB
         public event MetodosComPostIt ArquivarPostIt;
         public event MetodosComPostIt AdicionarPostIt;
         public event MetodosSemParametros AtualizarCores;
+        public event MetodosCom6Strings AplicarFiltro;
 
         public string stringEmail()
         {
@@ -325,6 +327,12 @@ namespace Trabalho_LAB
             }
 
             return Path.Combine(tempPath3, filename);
+        }
+
+        public void Filtrar(string importancia, string estado, string lembrete, string titulo, string dataDe, string dataAte)
+        {
+            if(AplicarFiltro != null)
+                AplicarFiltro(importancia, estado, lembrete, titulo, dataDe, dataAte);
         }
     }
 }

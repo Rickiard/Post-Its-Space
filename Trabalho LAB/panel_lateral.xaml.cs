@@ -22,11 +22,14 @@ namespace Trabalho_LAB
     /// </summary>
     public partial class panel_lateral : UserControl
     {
+        private App app;
         string iconFiltro = Directory.GetCurrentDirectory();
         string tempPath = String.Empty;
 
         public panel_lateral()
         {
+            app = App.Current as App;
+
             InitializeComponent();
             sidePanel.Visibility = Visibility.Collapsed;
 
@@ -101,6 +104,8 @@ namespace Trabalho_LAB
             }
 
             tbFiltros.Text = "Filtros Aplicados(" + count + "): " + filtrosAplicados;
+
+            app.model.Filtrar(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
 
             sidePanel.Visibility = Visibility.Collapsed;
         }

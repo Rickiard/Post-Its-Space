@@ -13,4 +13,5 @@ namespace Trabalho_LAB
     public delegate void MetodosCom2Strings(string str1,string str2);
     public delegate void MetodosComIList(IList selecionados);
     public delegate void MetodosComPostIt(Post_It post_It);
+    public delegate void MetodosCom6Strings(string str1, string str2, string str3, string str4, string str5, string str6);
 }
