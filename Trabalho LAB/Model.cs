@@ -15,6 +15,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using System.Windows.Markup;
 using System.Windows.Controls;
+using System.Windows;
 
 namespace Trabalho_LAB
 {
@@ -28,6 +29,7 @@ namespace Trabalho_LAB
         public event MetodosComPostIt RemoverFavorito;
         public event MetodosComPostIt ArquivarPostIt;
         public event MetodosComPostIt AdicionarPostIt;
+        public event MetodosSemParametros AtualizarCores;
 
         public string stringEmail()
         {
@@ -75,14 +77,14 @@ namespace Trabalho_LAB
         {
             Post_It post_It = new Post_It(data);
 
-            if (data.Favorito == "★")
-                AdicionarFavorito(post_It);
-
             if (AdicionarPostIt != null)
                 AdicionarPostIt(post_It);
 
             if(cancelar != null)
                 cancelar();
+
+            if (AtualizarCores != null)
+                AtualizarCores();
         }
 
         public void RemoverPostIts(IList selecionados)
@@ -138,28 +140,18 @@ namespace Trabalho_LAB
             }
         }
 
-        public void SaveButtonToFile(Button btn, string filename)
+        public void SaveButtonBackgroundToFile(Button btn, string filename)
         {
-            string dataPath = Directory.GetCurrentDirectory();
-            string tempPath3 = string.Empty;
+            string filePath = GetFilePath(filename);
+            if (filePath == null)
+                return;
 
-            // Encontrar o diretório Data
-            while (!Directory.Exists(tempPath3))
-            {
-                dataPath = Directory.GetParent(dataPath).ToString();
-                tempPath3 = Path.Combine(dataPath, "Data");
-            }
-
-            // Caminho completo do arquivo
-            string filePath = Path.Combine(tempPath3, filename);
-
-            // Serializar a lista para XAML e salvar no arquivo
             using (FileStream fs = new FileStream(filePath, FileMode.Create))
             {
                 XmlWriterSettings settings = new XmlWriterSettings { Indent = true };
                 using (XmlWriter writer = XmlWriter.Create(fs, settings))
                 {
-                        XamlWriter.Save(btn, writer);
+                    XamlWriter.Save(btn.Background, writer);
                 }
             }
         }
@@ -190,32 +182,117 @@ namespace Trabalho_LAB
             }
         }
 
-        public List<Post_It> LoadListFromFile()
+        public List<Post_It> LoadListFromFile(string filename)
+        {
+            string filePath = GetFilePath(filename);
+            if (filePath == null || !File.Exists(filePath))
+                return null;
+
+            FileInfo fileInfo = new FileInfo(filePath);
+            if (fileInfo.Length == 0)
+                return new List<Post_It>(); // Retorna uma lista vazia se o arquivo estiver vazio
+
+            List<Post_It> postIts = new List<Post_It>();
+
+            using (FileStream fs = new FileStream(filePath, FileMode.Open))
+            {
+                XmlReaderSettings settings = new XmlReaderSettings();
+                settings.IgnoreWhitespace = true; // Ignora espaços em branco entre elementos
+                using (XmlReader reader = XmlReader.Create(fs, settings))
+                {
+                    // Move para o primeiro elemento do documento
+                    try
+                    {
+                        reader.MoveToContent();
+                    }
+                    catch(XmlException)
+                    {
+                        MessageBox.Show("Tinhas razão!");
+                    }
+
+                    // Loop através dos elementos até o final do documento
+                    while (reader.Read())
+                    {
+                        // Verifica se o elemento atual é um elemento de PostItData
+                        if (reader.NodeType == XmlNodeType.Element && reader.Name == "PostItData")
+                        {
+                            // Lê os atributos do elemento PostItData
+                            string titulo = reader.GetAttribute("Titulo");
+                            string nota = reader.GetAttribute("Nota");
+                            int estado = int.Parse(reader.GetAttribute("Estado"));
+                            string favorito = reader.GetAttribute("Favorito");
+                            string dataHoraInicio = reader.GetAttribute("DataHoraInicio");
+                            string dataHoraFim = reader.GetAttribute("DataHoraFim");
+                            string periodicidadeImportancia = reader.GetAttribute("PeriodicidadeImportancia");
+                            string notificacao = reader.GetAttribute("Notificacao");
+
+                            // Cria um objeto PostItData com os atributos lidos
+                            PostItData data = new PostItData(titulo, nota, estado, favorito, dataHoraInicio, dataHoraFim, periodicidadeImportancia, notificacao);
+
+                            // Adiciona o objeto Post_It à lista
+                            postIts.Add(new Post_It(data));
+                        }
+                    }
+                }
+            }
+
+            return postIts;
+        }
+
+        public string LoadStringFromFile(string filename)
+        {
+            string filePath = GetFilePath(filename);
+            if (filePath == null || !File.Exists(filePath))
+                return null;
+
+            FileInfo fileInfo = new FileInfo(filePath);
+            if (fileInfo.Length == 0)
+                return null; // Retorna null se o arquivo estiver vazio
+
+            using (FileStream fs = new FileStream(filePath, FileMode.Open))
+            {
+                XmlReaderSettings settings = new XmlReaderSettings();
+                using (XmlReader reader = XmlReader.Create(fs, settings))
+                {
+                    return (string)XamlReader.Load(reader);
+                }
+            }
+        }
+
+        public Brush LoadButtonBackgroundFromFile(string filename)
+        {
+            string filePath = GetFilePath(filename);
+            if (filePath == null || !File.Exists(filePath))
+                return null;
+
+            FileInfo fileInfo = new FileInfo(filePath);
+            if (fileInfo.Length == 0)
+                return null; // Retorna null se o arquivo estiver vazio
+
+            using (FileStream fs = new FileStream(filePath, FileMode.Open))
+            {
+                XmlReaderSettings settings = new XmlReaderSettings();
+                using (XmlReader reader = XmlReader.Create(fs, settings))
+                {
+                    return (Brush)XamlReader.Load(reader);
+                }
+            }
+        }
+
+        private string GetFilePath(string filename)
         {
             string dataPath = Directory.GetCurrentDirectory();
             string tempPath3 = string.Empty;
 
-            // Find the Data directory
             while (!Directory.Exists(tempPath3))
             {
                 dataPath = Directory.GetParent(dataPath).ToString();
                 tempPath3 = Path.Combine(dataPath, "Data");
+                if (dataPath == Directory.GetDirectoryRoot(dataPath))
+                    return null; // If we reached the root and didn't find the "Data" directory, return null.
             }
 
-            // Path to the file containing the list
-            string filePath = Path.Combine(tempPath3, "post_its.json");
-
-            // Read and deserialize the JSON file to a list of Post_It objects
-            if (File.Exists(filePath))
-            {
-                string jsonString = File.ReadAllText(filePath);
-                return JsonSerializer.Deserialize<List<Post_It>>(jsonString);
-            }
-            else
-            {
-                Console.WriteLine("File not found.");
-                return new List<Post_It>();
-            }
+            return Path.Combine(tempPath3, filename);
         }
     }
 }
