@@ -410,20 +410,20 @@ namespace Trabalho_LAB
             if ((tbDados.Text = app.model.LoadStringFromFile("dados.xml")) == null)
                 carregaDados();
 
-            // Load para MainWindow
-            this.post_Its = app.model.LoadListFromFile("lista.xml");
-            lbPostIts.ItemsSource = null;
-            lbPostIts.ItemsSource = post_Its;
+            //// Load para MainWindow
+            //this.post_Its = app.model.LoadListFromFile("lista.xml");
+            //lbPostIts.ItemsSource = null;
+            //lbPostIts.ItemsSource = post_Its;
 
-            // Load para View_Ver
-            app.ver.post_Its = app.model.LoadListFromFile("lista.xml");
-            app.ver.lbPostIts.ItemsSource = null;
-            app.ver.lbPostIts.ItemsSource = app.ver.post_Its;
+            //// Load para View_Ver
+            //app.ver.post_Its = app.model.LoadListFromFile("lista.xml");
+            //app.ver.lbPostIts.ItemsSource = null;
+            //app.ver.lbPostIts.ItemsSource = app.ver.post_Its;
 
-            // Load para View_Remover
-            app.remover.post_Its = app.model.LoadListFromFile("lista.xml");
-            app.remover.lbPostIts.ItemsSource = null;
-            app.remover.lbPostIts.ItemsSource = app.remover.post_Its;
+            //// Load para View_Remover
+            //app.remover.post_Its = app.model.LoadListFromFile("lista.xml");
+            //app.remover.lbPostIts.ItemsSource = null;
+            //app.remover.lbPostIts.ItemsSource = app.remover.post_Its;
 
             //// Load para favoritos
             //app.favoritos.favoritos = app.model.LoadListFromFile("favoritos.xml");
