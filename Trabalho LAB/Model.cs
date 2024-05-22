@@ -16,6 +16,7 @@ using System.Xml.Serialization;
 using System.Windows.Markup;
 using System.Windows.Controls;
 using System.Windows;
+using System.Diagnostics;
 
 namespace Trabalho_LAB
 {
@@ -186,58 +187,89 @@ namespace Trabalho_LAB
         {
             string filePath = GetFilePath(filename);
             if (filePath == null || !File.Exists(filePath))
+            {
+                Debug.WriteLine("Arquivo não encontrado ou caminho inválido.");
                 return null;
+            }
 
             FileInfo fileInfo = new FileInfo(filePath);
             if (fileInfo.Length == 0)
+            {
+                Debug.WriteLine("Arquivo vazio.");
                 return new List<Post_It>(); // Retorna uma lista vazia se o arquivo estiver vazio
+            }
 
             List<Post_It> postIts = new List<Post_It>();
 
-            using (FileStream fs = new FileStream(filePath, FileMode.Open))
+            try
             {
-                XmlReaderSettings settings = new XmlReaderSettings();
-                settings.IgnoreWhitespace = true; // Ignora espaços em branco entre elementos
-                using (XmlReader reader = XmlReader.Create(fs, settings))
+                using (FileStream fs = new FileStream(filePath, FileMode.Open, FileAccess.Read))
                 {
-                    // Move para o primeiro elemento do documento
-                    try
+                    XmlReaderSettings settings = new XmlReaderSettings
                     {
-                        reader.MoveToContent();
-                    }
-                    catch(XmlException)
+                        IgnoreWhitespace = true // Ignora espaços em branco entre elementos
+                    };
+                    using (XmlReader reader = XmlReader.Create(fs, settings))
                     {
-                        MessageBox.Show("Tinhas razão!");
-                    }
+                        reader.MoveToContent(); // Move para o conteúdo do documento
+                        Debug.WriteLine("Movido para o conteúdo do documento XML.");
 
-                    // Loop através dos elementos até o final do documento
-                    while (reader.Read())
-                    {
-                        // Verifica se o elemento atual é um elemento de PostItData
-                        if (reader.NodeType == XmlNodeType.Element && reader.Name == "PostItData")
+                        // Define o namespace
+                        string namespaceURI = "clr-namespace:Trabalho_LAB;assembly=Trabalho LAB";
+
+                        // Loop através dos elementos até o final do documento
+                        while (reader.Read())
                         {
-                            // Lê os atributos do elemento PostItData
-                            string titulo = reader.GetAttribute("Titulo");
-                            string nota = reader.GetAttribute("Nota");
-                            int estado = int.Parse(reader.GetAttribute("Estado"));
-                            string favorito = reader.GetAttribute("Favorito");
-                            string dataHoraInicio = reader.GetAttribute("DataHoraInicio");
-                            string dataHoraFim = reader.GetAttribute("DataHoraFim");
-                            string periodicidadeImportancia = reader.GetAttribute("PeriodicidadeImportancia");
-                            string notificacao = reader.GetAttribute("Notificacao");
+                            // Verifica se o elemento atual é um elemento de PostItData dentro do namespace
+                            if (reader.NodeType == XmlNodeType.Element && reader.Name == "PostItData" && reader.NamespaceURI == namespaceURI)
+                            {
+                                try
+                                {
+                                    // Lê os atributos do elemento PostItData
+                                    string titulo = reader.GetAttribute("Titulo");
+                                    string nota = reader.GetAttribute("Nota");
+                                    string estadoStr = reader.GetAttribute("Estado");
+                                    bool estadoParsed = int.TryParse(estadoStr, out int estado);
+                                    string favorito = reader.GetAttribute("Favorito");
+                                    string dataHoraInicio = reader.GetAttribute("DataHoraInicio");
+                                    string dataHoraFim = reader.GetAttribute("DataHoraFim");
+                                    string periodicidadeImportancia = reader.GetAttribute("PeriodicidadeImportancia");
+                                    string notificacao = reader.GetAttribute("Notificacao");
 
-                            // Cria um objeto PostItData com os atributos lidos
-                            PostItData data = new PostItData(titulo, nota, estado, favorito, dataHoraInicio, dataHoraFim, periodicidadeImportancia, notificacao);
+                                    // Verifica se os atributos são nulos ou inválidos
+                                    if (titulo == null || nota == null || !estadoParsed || favorito == null || dataHoraInicio == null || dataHoraFim == null || periodicidadeImportancia == null || notificacao == null)
+                                    {
+                                        Debug.WriteLine("Atributo inválido encontrado no elemento PostItData.");
+                                        continue;
+                                    }
 
-                            // Adiciona o objeto Post_It à lista
-                            postIts.Add(new Post_It(data));
+                                    // Cria um objeto PostItData com os atributos lidos
+                                    PostItData data = new PostItData(titulo, nota, estado, favorito, dataHoraInicio, dataHoraFim, periodicidadeImportancia, notificacao);
+
+                                    // Adiciona o objeto Post_It à lista
+                                    postIts.Add(new Post_It(data));
+                                    Debug.WriteLine("Post_It adicionado: " + titulo);
+                                }
+                                catch (Exception ex)
+                                {
+                                    // Log de erro ou tratamento específico, se necessário
+                                    Debug.WriteLine($"Erro ao ler elemento PostItData: {ex.Message}");
+                                }
+                            }
                         }
                     }
                 }
             }
+            catch (Exception ex)
+            {
+                // Log de erro ou tratamento específico, se necessário
+                Debug.WriteLine($"Erro ao ler o arquivo XML: {ex.Message}");
+                return new List<Post_It>();
+            }
 
             return postIts;
         }
+
 
         public string LoadStringFromFile(string filename)
         {
