@@ -58,7 +58,10 @@ namespace Trabalho_LAB
 
         private void Model_EditarPostIt(Post_It post_It)
         {
-            throw new NotImplementedException();
+            post_Its.Add(post_It);
+
+            lbPostIts.ItemsSource = null;
+            lbPostIts.ItemsSource = post_Its;
         }
 
         private void Model_RemoverFromList(System.Collections.IList selecionados)
