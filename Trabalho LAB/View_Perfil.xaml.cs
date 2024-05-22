@@ -1,4 +1,5 @@
-﻿using Microsoft.Win32;
+﻿using Microsoft.Toolkit;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -25,6 +26,7 @@ namespace Trabalho_LAB
         string iconPath = Directory.GetCurrentDirectory();
         string tempPath = String.Empty;
         private App app;
+        private ImageBrush brush;
 
         public View_Perfil()
         {
@@ -42,7 +44,7 @@ namespace Trabalho_LAB
             }
 
             Uri iconUri = new Uri(tempPath, UriKind.RelativeOrAbsolute);
-            ImageBrush brush = new ImageBrush();
+            brush = new ImageBrush();
             brush.ImageSource = new BitmapImage(iconUri);
             btnUpload.Background = brush;
         }
@@ -69,8 +71,17 @@ namespace Trabalho_LAB
 
         private void btnAlterarDados_Click(object sender, RoutedEventArgs e)
         {
-            app.model.AlterarDados(btnUpload.Background, tbNome.Text, tbEmail.Text);
-            app.perfil = new View_Perfil();
+            if (tbEmail.Text.IsEmail())
+            {
+                if(btnUpload.Background == brush)
+                    app.model.AlterarDados(null, tbNome.Text, tbEmail.Text);
+                else
+                    app.model.AlterarDados(btnUpload.Background, tbNome.Text, tbEmail.Text);
+
+                app.perfil = new View_Perfil();
+            }
+            else
+                MessageBox.Show("Email Inválido!", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 }

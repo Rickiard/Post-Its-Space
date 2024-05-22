@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Trabalho_LAB"
              mc:Ignorable="d" 
-             d:DesignHeight="400" d:DesignWidth="500">
+             d:DesignHeight="500" d:DesignWidth="500">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -44,12 +44,15 @@
                     <TextBlock Text="Data:" Margin="10,250,10,110" HorizontalAlignment="Center" FontSize="20" FontFamily="Bradley Hand ITC" FontWeight="Bold"/>
                     <DatePicker x:Name="dpFiltroDe" Margin="10,280,120,75" FontFamily="Bradley Hand ITC" Text="De"/>
                     <DatePicker x:Name="dpFiltroAte" Margin="120,280,10,75" FontFamily="Bradley Hand ITC" Text="Até"/>
-                    <Button Content="FILTRAR" Margin="0,330,0,0" FontSize="20" Background="Green" Style="{StaticResource button}" HorizontalAlignment="Center" Height="50" Width="200"/>
+                    <Button Content="FILTRAR" Margin="0,330,0,0" FontSize="20" Background="Green" Style="{StaticResource button}" HorizontalAlignment="Center" Height="50" Width="200" Click="Button_Click"/>
                 </Grid>
             </Border>
             <Grid HorizontalAlignment="Left" Height="40" VerticalAlignment="Top" Width="114" Margin="6,10,0,0">
                 <ToggleButton x:Name="toggleButton" Content="Filtros" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="40,4,0,0" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="25" FontFamily="Bradley Hand ITC" Checked="ToggleButton_Checked" Unchecked="ToggleButton_Unchecked" FontWeight="Bold"/>
                 <Image x:Name="iFiltroIcon" HorizontalAlignment="Left" Height="40" VerticalAlignment="Center" Width="40" Source="./Assets/Rectangle 24.png"/>
+            </Grid>
+            <Grid HorizontalAlignment="Left" Height="40" VerticalAlignment="Top" Width="300" Margin="150,-45,0,0">
+                <TextBlock x:Name="tbFiltros" Text="Filtros Aplicados(0): " Margin="0" HorizontalAlignment="Left" FontFamily="Bradley Hand ITC" FontSize="15" TextWrapping="Wrap" Width="300" FontWeight="Bold"/>
             </Grid>
         </Grid>
     </Viewbox>

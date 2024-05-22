@@ -85,6 +85,7 @@ namespace Trabalho_LAB
             if(cbPostIt.SelectedIndex == 2)
             {
                 var periodicidade = this.data.PeriodicidadeImportancia.Split(" - ");
+
                 if (periodicidade[0] == "Diária") {
 
                     string dateString = this.data.DataHoraInicio;

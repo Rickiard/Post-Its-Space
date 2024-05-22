@@ -52,5 +52,57 @@ namespace Trabalho_LAB
             // Ocultar o painel lateral
             sidePanel.Visibility = Visibility.Collapsed;
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            int count = 0;
+            string filtrosAplicados = string.Empty;
+
+            if (cbImportancia.Text != "")
+            {
+                count++;
+                filtrosAplicados += cbImportancia.Text;
+            }
+                
+            if (cbEstado.Text != "")
+            {
+                count++;
+                if(filtrosAplicados == "")
+                    filtrosAplicados += cbEstado.Text;
+                else
+                    filtrosAplicados += ", " + cbEstado.Text;
+            }
+
+            if (cbLembrete.Text != "")
+            {
+                count++;
+                if (filtrosAplicados == "")
+                    filtrosAplicados += "Lembrete(" + cbLembrete.Text + ")";
+                else
+                    filtrosAplicados += ", " + "Lembrete(" + cbLembrete.Text + ")";
+            }
+
+            if(tbTitulo.Text != "")
+            {
+                count++;
+                if (filtrosAplicados == "")
+                    filtrosAplicados += "Título(" + tbTitulo.Text + ")";
+                else
+                    filtrosAplicados += ", " + "Título(" + tbTitulo.Text + ")";
+            }
+
+            if(dpFiltroAte.Text != "" || dpFiltroDe.Text != "")
+            {
+                count++;
+                if (filtrosAplicados != "")
+                    filtrosAplicados += dpFiltroDe.Text + dpFiltroAte.Text;
+                else
+                    filtrosAplicados += ", " + dpFiltroDe.Text + dpFiltroAte.Text;
+            }
+
+            tbFiltros.Text = "Filtros Aplicados(" + count + "): " + filtrosAplicados;
+
+            sidePanel.Visibility = Visibility.Collapsed;
+        }
     }
 }
