@@ -74,7 +74,7 @@
                 <ComboBox x:Name="cbEstado" HorizontalAlignment="Left" Margin="150,890,0,0" FontFamily="Bradley Hand ITC" VerticalAlignment="Top" Width="444" Height="50" FontSize="30" SelectionChanged="cbEstado_SelectionChanged">
                     <ComboBoxItem Content="Por Iniciar"/>
                     <ComboBoxItem Content="Em Execução"/>
-                    <ComboBoxItem Content="Concluida"/>
+                    <ComboBoxItem Content="Terminada"/>
                 </ComboBox>
                 <CheckBox x:Name="email" Content="Email" HorizontalAlignment="Left" Margin="137,1030,0,0" VerticalAlignment="Top" Height="46" Width="133" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center"/>
                     <CheckBox x:Name="notificaçao" Content="Notificação" HorizontalAlignment="Left" Margin="352,1030,0,0" VerticalAlignment="Top" Height="46" Width="210" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center"/>

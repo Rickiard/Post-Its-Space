@@ -13,7 +13,7 @@
         <ComboBox x:Name="cbPostIt" SelectedIndex="{Binding data.Estado}" Width="100" Height="20" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,15,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold" Visibility="{Binding CbPostItVisibility, RelativeSource={RelativeSource AncestorType=UserControl}}" SelectionChanged="cbPostIt_SelectionChanged">
             <ComboBoxItem Content="Por Iniciar"/>
             <ComboBoxItem Content="Em Execução"/>
-            <ComboBoxItem Content="Terminado"/>
+            <ComboBoxItem Content="Terminada"/>
         </ComboBox>
 
         <TextBlock x:Name="tbTitulo" Text="{Binding data.Titulo}" FontSize="16" FontWeight="Bold" Foreground="Black" VerticalAlignment="Top" Margin="120,17,80,0" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
