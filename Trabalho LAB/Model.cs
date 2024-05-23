@@ -369,9 +369,34 @@ namespace Trabalho_LAB
                 AplicarFiltroArquivados(importancia, estado, lembrete, titulo, dataDe, dataAte);
         }
 
+        // Ordenação dos Post-Its
+         
+        private string ExtrairImportancia(string periodicidadeImportancia)
+        {
+            var partes = periodicidadeImportancia.Split(" - ");
+            return partes.Length > 1 ? partes[1] : string.Empty;
+        }
+
+        private Dictionary<string, int> importanciaMap = new Dictionary<string, int>
+        {
+            { "Prioritária", 1 },
+            { "Importante", 2 },
+            { "Normal", 3 },
+            { "Pouco Importante", 4}
+        };
+
+        private int ObterValorImportancia(string importancia)
+        {
+            if (importanciaMap.TryGetValue(importancia, out int valor))
+            {
+                return valor;
+            }
+            return int.MaxValue; // Valor alto para importâncias desconhecidas
+        }
+
         public List<Post_It> OrdenarPostIts(List<Post_It> postIts)
         {
-            return postIts.OrderBy(p => p.data.PeriodicidadeImportancia)
+            return postIts.OrderBy(p => ObterValorImportancia(ExtrairImportancia(p.data.PeriodicidadeImportancia)))
                           .ThenBy(p => DateTime.Parse(p.data.DataHoraFim))
                           .ThenBy(p => p.data.Titulo)
                           .ToList();

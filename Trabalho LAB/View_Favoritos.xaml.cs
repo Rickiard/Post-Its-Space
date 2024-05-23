@@ -49,6 +49,8 @@ namespace Trabalho_LAB
 
             favoritos.Add(post_It);
 
+            favoritos = app.model.OrdenarPostIts(favoritos);
+
             lbPostItsFavoritos.ItemsSource = null;
             lbPostItsFavoritos.ItemsSource = favoritos;
         }

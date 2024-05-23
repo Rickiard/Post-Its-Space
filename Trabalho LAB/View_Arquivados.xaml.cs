@@ -120,13 +120,10 @@ namespace Trabalho_LAB
         {
             arquivados.Add(post_It);
 
+            arquivados = app.model.OrdenarPostIts(arquivados);
+
             lbPostItsArquivados.ItemsSource = null;
             lbPostItsArquivados.ItemsSource = arquivados;
-        }
-
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            app.Shutdown();
         }
     }
 }

@@ -122,7 +122,7 @@ namespace Trabalho_LAB
         {
             post_Its.Add(post_It);
 
-            app.model.OrdenarPostIts(post_Its);
+            post_Its = app.model.OrdenarPostIts(post_Its);
 
             lbPostIts.ItemsSource = null;
             lbPostIts.ItemsSource = post_Its;

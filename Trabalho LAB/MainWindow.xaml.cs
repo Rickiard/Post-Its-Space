@@ -344,6 +344,7 @@ namespace Trabalho_LAB
             this.MinWidth = screenWidth; //define o minimo de comprimento para se adaptar à resolucao do pc
             ccWindow.MinHeight = screenHeight;
             ccWindow.MinWidth = screenWidth;
+            ccWindow.Content = app.ver.MainGrid;
         }
 
         private void Window_Closing(object sender, EventArgs e)
@@ -480,6 +481,8 @@ namespace Trabalho_LAB
         private void Model_AdicionarPostIt(Post_It post_It)
         {
             post_Its.Add(post_It);
+
+            post_Its = app.model.OrdenarPostIts(post_Its);
 
             lbPostIts.ItemsSource = null;
             lbPostIts.ItemsSource = post_Its;
