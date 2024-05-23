@@ -28,13 +28,13 @@
                         <ComboBoxItem Content="Prioritária" FontFamily="Bradley Hand ITC"/>
                         <ComboBoxItem Content="Importante" FontFamily="Bradley Hand ITC"/>
                         <ComboBoxItem Content="Normal" FontFamily="Bradley Hand ITC"/>
-                        <ComboBoxItem Content="Pouco importante" FontFamily="Bradley Hand ITC"/>
+                        <ComboBoxItem Content="Pouco Importante" FontFamily="Bradley Hand ITC"/>
                         <ComboBoxItem Content=""/>
                     </ComboBox>
                     <TextBlock Text="Estado:" Margin="10,70,10,290" HorizontalAlignment="Center" FontSize="20" FontFamily="Bradley Hand ITC" FontWeight="Bold"/>
                     <ComboBox x:Name="cbEstado" Margin="10,95,10,260" FontFamily="Bradley Hand ITC" FontSize="20">
-                        <ComboBoxItem Content="Por iniciar" FontFamily="Bradley Hand ITC"/>
-                        <ComboBoxItem Content="Em execução" FontFamily="Bradley Hand ITC"/>
+                        <ComboBoxItem Content="Por Iniciar" FontFamily="Bradley Hand ITC"/>
+                        <ComboBoxItem Content="Em Execução" FontFamily="Bradley Hand ITC"/>
                         <ComboBoxItem Content="Terminada" FontFamily="Bradley Hand ITC"/>
                         <ComboBoxItem Content=""/>
                     </ComboBox>

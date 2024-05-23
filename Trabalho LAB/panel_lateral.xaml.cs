@@ -85,22 +85,67 @@ namespace Trabalho_LAB
 
             if(dpFiltroAte.Text != "" || dpFiltroDe.Text != "")
             {
+                if(dpFiltroAte.Text != "" && dpFiltroDe.Text != "")
+                {
+                    if (DateTime.Parse(dpFiltroDe.Text) > DateTime.Parse(dpFiltroAte.Text))
+                    {
+                        MessageBox.Show("Intervalo Inválido!", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+                }
+
                 count++;
                 if (filtrosAplicados == "")
-                    filtrosAplicados += dpFiltroDe.Text + dpFiltroAte.Text;
+                {
+                    if (dpFiltroDe.Text == "")
+                        filtrosAplicados += "Até " + dpFiltroAte.Text;
+                    else if (dpFiltroAte.Text == "")
+                        filtrosAplicados += "Desde " + dpFiltroDe.Text;
+                    else
+                        filtrosAplicados += "Desde " +  dpFiltroDe.Text + " até " + dpFiltroAte.Text;
+                }
                 else
-                    filtrosAplicados += ", " + dpFiltroDe.Text + dpFiltroAte.Text;
+                {
+                    if (dpFiltroDe.Text == "")
+                        filtrosAplicados += ", " + "Até " + dpFiltroAte.Text;
+                    else if (dpFiltroAte.Text == "")
+                        filtrosAplicados += ", " + "Desde " + dpFiltroDe.Text;
+                    else
+                        filtrosAplicados += ", " + "Desde " + dpFiltroDe.Text + " até " + dpFiltroAte.Text;
+                }
             }
 
             tbFiltros.Text = "Filtros Aplicados(" + count + "): " + filtrosAplicados;
 
-            // app.model.Filtrar(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
+            // Converter o sender para o tipo apropriado (neste exemplo, FrameworkElement)
+            FrameworkElement botao = sender as FrameworkElement;
+
+            // Verificar se a conversão foi bem-sucedida e o botão não é nulo
+            if (botao != null)
+            {
+                // Acessar o pai do botão na hierarquia do layout
+                Window parent = Window.GetWindow(botao);
+
+                // Verificar se o pai é do tipo desejado (por exemplo, Window, UserControl, etc.)
+                if (parent is MainWindow)
+                    app.model.Filtrar(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
+                else if (parent is View_Ver)
+                    app.model.Filtrar(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
+                else if (parent is View_Favoritos)
+                    app.model.FiltrarFavoritos(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
+                else if (parent is View_Arquivados)
+                    app.model.FiltrarArquivados(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
+            }
 
             sidePanel.Visibility = Visibility.Collapsed;
 
             if(count > 0)
             {
                 btnRemoverFiltros.Visibility = Visibility.Visible;
+            }
+            if(count == 0) 
+            {
+                btnRemoverFiltros.Visibility=Visibility.Collapsed;
             }
         }
 

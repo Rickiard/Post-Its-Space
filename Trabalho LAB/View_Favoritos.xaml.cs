@@ -31,6 +31,7 @@ namespace Trabalho_LAB
 
             app.model.AdicionarFavorito += Model_AdicionarFavorito;
             app.model.RemoverFavorito += Model_RemoverFavorito;
+            app.model.AplicarFiltroFavoritos += Model_AplicarFiltroFavoritos;
         }
 
         private void Model_RemoverFavorito(Post_It post_It)
@@ -50,6 +51,76 @@ namespace Trabalho_LAB
 
             lbPostItsFavoritos.ItemsSource = null;
             lbPostItsFavoritos.ItemsSource = favoritos;
+        }
+
+        private void Model_AplicarFiltroFavoritos(string importancia, string estado, string lembrete, string titulo, string dataDe, string dataAte)
+        {
+            List<Post_It> filtrado = new List<Post_It>();
+
+            // Parse dates
+            DateTime.TryParse(dataDe, out DateTime dateFrom);
+            DateTime.TryParse(dataAte, out DateTime dateTo);
+
+            // Add items that match the filter criteria
+            foreach (Post_It post_It in favoritos)
+            {
+                bool match = true;
+
+                // Check importance
+                if (!string.IsNullOrEmpty(importancia))
+                {
+                    var PerIm = post_It.data.PeriodicidadeImportancia.Split(" - ");
+                    match &= PerIm[1].Equals(importancia, StringComparison.OrdinalIgnoreCase);
+                }
+
+                // Check estado
+                if (!string.IsNullOrEmpty(estado))
+                {
+                    switch (estado)
+                    {
+                        case "Por Iniciar":
+                            match &= post_It.data.Estado == 0;
+                            break;
+                        case "Em Execução":
+                            match &= post_It.data.Estado == 1;
+                            break;
+                        case "Terminada":
+                            match &= post_It.data.Estado == 2;
+                            break;
+                    }
+                }
+
+                // Check lembrete
+                if (!string.IsNullOrEmpty(lembrete))
+                {
+                    match &= post_It.data.Notificacao.Contains(lembrete, StringComparison.OrdinalIgnoreCase);
+                }
+
+                // Check titulo
+                if (!string.IsNullOrEmpty(titulo))
+                {
+                    match &= post_It.data.Titulo.Contains(titulo, StringComparison.OrdinalIgnoreCase);
+                }
+                // Check date range
+                if (dateFrom != DateTime.MinValue)
+                {
+                    DateTime postDateTo = DateTime.Parse(post_It.data.DataHoraFim).Date; // Use only the date part
+                    match &= postDateTo <= dateTo.Date; // Compare with the date part of dateTo
+                }
+                if (dateTo != DateTime.MinValue)
+                {
+                    DateTime postDateFrom = DateTime.Parse(post_It.data.DataHoraInicio).Date; // Use only the date part
+                    match &= postDateFrom >= dateFrom.Date; // Compare with the date part of dateFrom
+                }
+
+                if (match)
+                {
+                    filtrado.Add(post_It);
+                }
+            }
+
+            lbPostItsFavoritos.ItemsSource = null;
+            lbPostItsFavoritos.ItemsSource = filtrado;
         }
     }
 }

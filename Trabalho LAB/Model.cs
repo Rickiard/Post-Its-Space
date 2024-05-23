@@ -33,6 +33,8 @@ namespace Trabalho_LAB
         public event MetodosComPostIt AdicionarPostIt;
         public event MetodosSemParametros AtualizarCores;
         public event MetodosCom6Strings AplicarFiltro;
+        public event MetodosCom6Strings AplicarFiltroFavoritos;
+        public event MetodosCom6Strings AplicarFiltroArquivados;
 
         public string stringEmail()
         {
@@ -353,6 +355,18 @@ namespace Trabalho_LAB
         {
             if(AplicarFiltro != null)
                 AplicarFiltro(importancia, estado, lembrete, titulo, dataDe, dataAte);
+        }
+
+        public void FiltrarFavoritos(string importancia, string estado, string lembrete, string titulo, string dataDe, string dataAte)
+        {
+            if (AplicarFiltroFavoritos != null)
+                AplicarFiltroFavoritos(importancia, estado, lembrete, titulo, dataDe, dataAte);
+        }
+
+        public void FiltrarArquivados(string importancia, string estado, string lembrete, string titulo, string dataDe, string dataAte)
+        {
+            if (AplicarFiltroArquivados != null)
+                AplicarFiltroArquivados(importancia, estado, lembrete, titulo, dataDe, dataAte);
         }
     }
 }
