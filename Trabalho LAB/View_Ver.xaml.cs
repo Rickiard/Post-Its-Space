@@ -75,7 +75,20 @@ namespace Trabalho_LAB
                 // Check lembrete
                 if (!string.IsNullOrEmpty(lembrete))
                 {
-                    match &= post_It.data.Notificacao.Contains(lembrete, StringComparison.OrdinalIgnoreCase);
+                    if (lembrete == "Não")
+                    {
+                        if (post_It.data.Notificacao == "Nada")
+                            match &= true;
+                        else
+                            match &= false;
+                    }
+                    else
+                    {
+                        if (post_It.data.Notificacao == "EmailNotificacao" || post_It.data.Notificacao == "Notificacao" || post_It.data.Notificacao == "Email")
+                            match &= true;
+                        else
+                            match &= false;
+                    }
                 }
 
                 // Check titulo
@@ -108,6 +121,8 @@ namespace Trabalho_LAB
         private void Model_AdicionarPostIt(Post_It post_It)
         {
             post_Its.Add(post_It);
+
+            app.model.OrdenarPostIts(post_Its);
 
             lbPostIts.ItemsSource = null;
             lbPostIts.ItemsSource = post_Its;

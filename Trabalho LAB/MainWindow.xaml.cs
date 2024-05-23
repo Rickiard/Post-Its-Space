@@ -96,7 +96,20 @@ namespace Trabalho_LAB
                 // Check lembrete
                 if (!string.IsNullOrEmpty(lembrete))
                 {
-                    match &= post_It.data.Notificacao.Contains(lembrete, StringComparison.OrdinalIgnoreCase);
+                    if (lembrete == "Não")
+                    {
+                        if (post_It.data.Notificacao == "Nada")
+                            match &= true;
+                        else
+                            match &= false;
+                    }
+                    else
+                    {
+                        if (post_It.data.Notificacao == "EmailNotificacao" || post_It.data.Notificacao == "Notificacao" || post_It.data.Notificacao == "Email")
+                            match &= true;
+                        else
+                            match &= false;
+                    }
                 }
 
                 // Check titulo

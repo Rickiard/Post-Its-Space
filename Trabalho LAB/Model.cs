@@ -368,5 +368,13 @@ namespace Trabalho_LAB
             if (AplicarFiltroArquivados != null)
                 AplicarFiltroArquivados(importancia, estado, lembrete, titulo, dataDe, dataAte);
         }
+
+        public List<Post_It> OrdenarPostIts(List<Post_It> postIts)
+        {
+            return postIts.OrderBy(p => p.data.PeriodicidadeImportancia)
+                          .ThenBy(p => DateTime.Parse(p.data.DataHoraFim))
+                          .ThenBy(p => p.data.Titulo)
+                          .ToList();
+        }
     }
 }
