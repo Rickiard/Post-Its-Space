@@ -428,45 +428,45 @@ namespace Trabalho_LAB
             if ((tbDados.Text = app.model.LoadStringFromFile("dados.xml")) == null)
                 carregaDados();
 
-            //// Load para MainWindow
-            //this.post_Its = app.model.LoadListFromFile("lista.xml");
-            //if (this.post_Its != null)
-            //{
-            //    lbPostIts.ItemsSource = null;
-            //    lbPostIts.ItemsSource = this.post_Its;
-            //}
+            // Load para MainWindow
+            this.post_Its = app.model.LoadListFromFile("lista.xml");
+            if (this.post_Its != null)
+            {
+                lbPostIts.ItemsSource = null;
+                lbPostIts.ItemsSource = this.post_Its;
+            }
 
-            //// Load para View_Ver
-            //app.ver.post_Its = app.model.LoadListFromFile("lista.xml");
-            //if (app.ver.post_Its != null)
-            //{
-            //    app.ver.lbPostIts.ItemsSource = null;
-            //    app.ver.lbPostIts.ItemsSource = app.ver.post_Its;
-            //}
+            // Load para View_Ver
+            app.ver.post_Its = app.model.LoadListFromFile("lista.xml");
+            if (app.ver.post_Its != null)
+            {
+                app.ver.lbPostIts.ItemsSource = null;
+                app.ver.lbPostIts.ItemsSource = app.ver.post_Its;
+            }
 
-            //// Load para View_Remover
-            //app.remover.post_Its = app.model.LoadListFromFile("lista.xml");
-            //if (app.remover.post_Its != null)
-            //{
-            //    app.remover.lbPostIts.ItemsSource = null;
-            //    app.remover.lbPostIts.ItemsSource = app.remover.post_Its;
-            //}
+            // Load para View_Remover
+            app.remover.post_Its = app.model.LoadListFromFile("lista.xml");
+            if (app.remover.post_Its != null)
+            {
+                app.remover.lbPostIts.ItemsSource = null;
+                app.remover.lbPostIts.ItemsSource = app.remover.post_Its;
+            }
 
-            //// Load para favoritos
-            //app.favoritos.favoritos = app.model.LoadListFromFile("favoritos.xml");
-            //if (app.favoritos.favoritos != null)
-            //{
-            //    app.favoritos.lbPostItsFavoritos.ItemsSource = null;
-            //    app.favoritos.lbPostItsFavoritos.ItemsSource = app.favoritos.favoritos;
-            //}
+            // Load para favoritos
+            app.favoritos.favoritos = app.model.LoadListFromFile("favoritos.xml");
+            if (app.favoritos.favoritos != null)
+            {
+                app.favoritos.lbPostItsFavoritos.ItemsSource = null;
+                app.favoritos.lbPostItsFavoritos.ItemsSource = app.favoritos.favoritos;
+            }
 
-            //// Load para arquivados
-            //app.arquivo.arquivados = app.model.LoadListFromFile("arquivados.xml");
-            //if (app.arquivo.arquivados != null)
-            //{
-            //    app.arquivo.lbPostItsArquivados.ItemsSource = null;
-            //    app.arquivo.lbPostItsArquivados.ItemsSource = app.arquivo.arquivados;
-            //}
+            // Load para arquivados
+            app.arquivo.arquivados = app.model.LoadListFromFile("arquivados.xml");
+            if (app.arquivo.arquivados != null)
+            {
+                app.arquivo.lbPostItsArquivados.ItemsSource = null;
+                app.arquivo.lbPostItsArquivados.ItemsSource = app.arquivo.arquivados;
+            }
         }
     }
 } 
