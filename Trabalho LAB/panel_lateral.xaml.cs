@@ -32,6 +32,7 @@ namespace Trabalho_LAB
 
             InitializeComponent();
             sidePanel.Visibility = Visibility.Collapsed;
+            btnRemoverFiltros.Visibility = Visibility.Collapsed;
 
             //definicao do icon
             while (!File.Exists(tempPath))
@@ -42,18 +43,6 @@ namespace Trabalho_LAB
 
             Uri icon = new Uri(tempPath, UriKind.RelativeOrAbsolute); //obter icon
             iFiltroIcon.Source = BitmapFrame.Create(icon); //define o icon
-        }
-
-        private void ToggleButton_Checked(object sender, RoutedEventArgs e)
-        {
-            // Mostrar o painel lateral
-            sidePanel.Visibility = Visibility.Visible;
-        }
-
-        private void ToggleButton_Unchecked(object sender, RoutedEventArgs e)
-        {
-            // Ocultar o painel lateral
-            sidePanel.Visibility = Visibility.Collapsed;
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
@@ -97,7 +86,7 @@ namespace Trabalho_LAB
             if(dpFiltroAte.Text != "" || dpFiltroDe.Text != "")
             {
                 count++;
-                if (filtrosAplicados != "")
+                if (filtrosAplicados == "")
                     filtrosAplicados += dpFiltroDe.Text + dpFiltroAte.Text;
                 else
                     filtrosAplicados += ", " + dpFiltroDe.Text + dpFiltroAte.Text;
@@ -105,9 +94,35 @@ namespace Trabalho_LAB
 
             tbFiltros.Text = "Filtros Aplicados(" + count + "): " + filtrosAplicados;
 
-            app.model.Filtrar(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
+            // app.model.Filtrar(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
 
             sidePanel.Visibility = Visibility.Collapsed;
+
+            if(count > 0)
+            {
+                btnRemoverFiltros.Visibility = Visibility.Visible;
+            }
+        }
+
+        private void btnRemoverFiltros_Click(object sender, RoutedEventArgs e)
+        {
+            cbImportancia.SelectedIndex = 4;
+            cbEstado.SelectedIndex = 3;
+            cbLembrete.SelectedIndex = 2;
+            tbTitulo.Text = "";
+            dpFiltroDe.Text = "";
+            dpFiltroAte.Text = "";
+            Button_Click(sender, e);
+        }
+
+        private void btnFiltros_Click(object sender, RoutedEventArgs e)
+        {
+            if(sidePanel.Visibility == Visibility.Collapsed)
+                // Mostrar o painel lateral
+                sidePanel.Visibility = Visibility.Visible;
+            else
+                // Ocultar o painel lateral
+                sidePanel.Visibility = Visibility.Collapsed;
         }
     }
 }

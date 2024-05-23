@@ -18,8 +18,13 @@
             <!-- Painel lateral -->
             <Border x:Name="sidePanel" Grid.Column="0" Background="LightGray" Width="250" Height="400" Margin="0,0,0,0" CornerRadius="20,20,20,20">
                 <Grid Margin="10,10,10,10">
+                    <Button x:Name="btnRemoverFiltros" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="60,305,0,0" FontSize="15" FontFamily="Bradley Hand ITC" FontWeight="Bold" Click="btnRemoverFiltros_Click" FontStyle="Italic" Background="{x:Null}" BorderBrush="{x:Null}">
+                        <TextBlock TextDecorations="Underline">
+                        Remover Filtros
+                        </TextBlock>
+                    </Button>
                     <TextBlock Text="Nível de Importância:" Margin="10,10,10,350" HorizontalAlignment="Center" FontSize="20" FontFamily="Bradley Hand ITC" FontWeight="Bold"/>
-                    <ComboBox x:Name="cbImportancia" Margin="10,40,10,320">
+                    <ComboBox x:Name="cbImportancia" Margin="10,35,10,315" FontFamily="Bradley Hand ITC" FontSize="20">
                         <ComboBoxItem Content="Prioritária" FontFamily="Bradley Hand ITC"/>
                         <ComboBoxItem Content="Importante" FontFamily="Bradley Hand ITC"/>
                         <ComboBoxItem Content="Normal" FontFamily="Bradley Hand ITC"/>
@@ -27,28 +32,36 @@
                         <ComboBoxItem Content=""/>
                     </ComboBox>
                     <TextBlock Text="Estado:" Margin="10,70,10,290" HorizontalAlignment="Center" FontSize="20" FontFamily="Bradley Hand ITC" FontWeight="Bold"/>
-                    <ComboBox x:Name="cbEstado" Margin="10,100,10,260">
+                    <ComboBox x:Name="cbEstado" Margin="10,95,10,260" FontFamily="Bradley Hand ITC" FontSize="20">
                         <ComboBoxItem Content="Por iniciar" FontFamily="Bradley Hand ITC"/>
                         <ComboBoxItem Content="Em execução" FontFamily="Bradley Hand ITC"/>
                         <ComboBoxItem Content="Terminada" FontFamily="Bradley Hand ITC"/>
                         <ComboBoxItem Content=""/>
                     </ComboBox>
                     <TextBlock Text="Lembrete:" Margin="10,130,10,230" HorizontalAlignment="Center" FontSize="20" FontFamily="Bradley Hand ITC" FontWeight="Bold"/>
-                    <ComboBox x:Name="cbLembrete" Margin="10,160,10,200">
+                    <ComboBox x:Name="cbLembrete" Margin="10,155,10,200" FontFamily="Bradley Hand ITC" FontSize="20">
                         <ComboBoxItem Content="Sim" FontFamily="Bradley Hand ITC"/>
                         <ComboBoxItem Content="Não" FontFamily="Bradley Hand ITC"/>
                         <ComboBoxItem Content=""/>
                     </ComboBox>
                     <TextBlock Text="Título:" Margin="10,190,10,170" HorizontalAlignment="Center" FontSize="20" FontFamily="Bradley Hand ITC" FontWeight="Bold"/>
-                    <TextBox x:Name="tbTitulo" Margin="10,220,10,140" FontFamily="Bradley Hand ITC"/>
+                    <TextBox x:Name="tbTitulo" Margin="10,215,10,140" FontFamily="Bradley Hand ITC" FontSize="20"/>
                     <TextBlock Text="Data:" Margin="10,250,10,110" HorizontalAlignment="Center" FontSize="20" FontFamily="Bradley Hand ITC" FontWeight="Bold"/>
-                    <DatePicker x:Name="dpFiltroDe" Margin="10,280,120,75" FontFamily="Bradley Hand ITC" Text="De"/>
-                    <DatePicker x:Name="dpFiltroAte" Margin="120,280,10,75" FontFamily="Bradley Hand ITC" Text="Até"/>
+                    <DatePicker x:Name="dpFiltroDe" Margin="10,275,120,80" FontFamily="Bradley Hand ITC" Text="De">
+                        <DatePicker.RenderTransform>
+                            <ScaleTransform ScaleX="1.1" ScaleY="1.1"/>
+                        </DatePicker.RenderTransform>
+                    </DatePicker>
+                    <DatePicker x:Name="dpFiltroAte" Margin="120,275,10,80" FontFamily="Bradley Hand ITC" Text="Até">
+                        <DatePicker.RenderTransform>
+                            <ScaleTransform ScaleX="1.1" ScaleY="1.1"/>
+                        </DatePicker.RenderTransform>
+                    </DatePicker>
                     <Button Content="FILTRAR" Margin="0,330,0,0" FontSize="20" Background="Green" Style="{StaticResource button}" HorizontalAlignment="Center" Height="50" Width="200" Click="Button_Click"/>
                 </Grid>
             </Border>
             <Grid HorizontalAlignment="Left" Height="40" VerticalAlignment="Top" Width="114" Margin="6,10,0,0">
-                <ToggleButton x:Name="toggleButton" Content="Filtros" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="40,4,0,0" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="25" FontFamily="Bradley Hand ITC" Checked="ToggleButton_Checked" Unchecked="ToggleButton_Unchecked" FontWeight="Bold"/>
+                <Button x:Name="btnFiltros" Content="Filtros" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="40,4,0,0" BorderBrush="{x:Null}" Background="{x:Null}" FontSize="25" FontFamily="Bradley Hand ITC" FontWeight="Bold" Click="btnFiltros_Click"/>
                 <Image x:Name="iFiltroIcon" HorizontalAlignment="Left" Height="40" VerticalAlignment="Center" Width="40" Source="./Assets/Rectangle 24.png"/>
             </Grid>
             <Grid HorizontalAlignment="Left" Height="40" VerticalAlignment="Top" Width="300" Margin="150,-45,0,0">
