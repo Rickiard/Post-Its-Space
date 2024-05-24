@@ -179,22 +179,19 @@ namespace Trabalho_LAB
             }
         }
 
-        private void Model_RemoverFromList(System.Collections.IList selecionados)
+        private void Model_RemoverFromList(List<Post_It> selecionados)
         {
-            // Converta a lista selecionada em uma lista de Post_It
-            List<Post_It> selectedPostIts = selecionados.Cast<Post_It>().ToList();
-
             // Remova os itens selecionados da fonte de dados (se post_Its é a fonte de dados)
-            foreach (var postItToRemove in selectedPostIts)
+            foreach (var postItToRemove in selecionados)
             {
+                postItToRemove.CbPostItVisibility = Visibility.Visible;
+                postItToRemove.BtnEditarVisibility = Visibility.Visible;
+                postItToRemove.IsEnabled = true;
                 post_Its.Remove(postItToRemove);
-                app.remover.post_Its.Remove(postItToRemove);
             }
 
             lbPostIts.ItemsSource = null;
-            app.remover.lbPostIts.ItemsSource = null;
             lbPostIts.ItemsSource = post_Its;
-            app.remover.lbPostIts.ItemsSource = post_Its;
         }
     }
 }

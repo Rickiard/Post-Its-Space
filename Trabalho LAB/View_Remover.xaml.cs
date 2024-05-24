@@ -35,6 +35,19 @@ namespace Trabalho_LAB
             app.model.AplicarFiltro += Model_AplicarFiltro;
             app.model.AplicarFiltroArquivados += Model_AplicarFiltroArquivados;
             app.model.AplicarFiltroFavoritos += Model_AplicarFiltroFavoritos;
+            app.model.RemoverFromList += Model_RemoverFromList;
+        }
+
+        private void Model_RemoverFromList(List<Post_It> selecionados)
+        {
+            // Remova os itens selecionados da fonte de dados (se post_Its é a fonte de dados)
+            foreach (var postItToRemove in selecionados)
+            {
+                post_Its.Remove(postItToRemove);
+            }
+
+            lbPostIts.ItemsSource = null;
+            lbPostIts.ItemsSource = post_Its;
         }
 
         private void Model_AplicarFiltroFavoritos(string importancia, string estado, string lembrete, string titulo, string dataDe, string dataAte)
@@ -304,7 +317,7 @@ namespace Trabalho_LAB
         private void btnRemoverPostIts_Click(object sender, RoutedEventArgs e)
         {
             // Converta a lista selecionada em uma lista de Post_It
-            var selectedPostIts = lbPostIts.SelectedItems.Cast<Post_It>().ToList();
+            List<Post_It> selectedPostIts = lbPostIts.SelectedItems.Cast<Post_It>().ToList();
 
             // Remova os itens selecionados da fonte de dados
             app.model.RemoverPostIts(selectedPostIts);

@@ -26,7 +26,7 @@ namespace Trabalho_LAB
         public event MetodosSemParametros cancelar;
         public event MetodosComBrush AtualizarImagemPerfil;
         public event MetodosCom2Strings AtualizarDados;
-        public event MetodosComIList RemoverFromList;
+        public event MetodosComListPostIt RemoverFromList;
         public event MetodosComPostIt AdicionarFavorito;
         public event MetodosComPostIt RemoverFavorito;
         public event MetodosComPostIt ArquivarPostIt;
@@ -96,7 +96,7 @@ namespace Trabalho_LAB
                 cancelar();
         }
 
-        public void RemoverPostIts(IList selecionados)
+        public void RemoverPostIts(List<Post_It> selecionados)
         {
             if (RemoverFromList != null)
                 RemoverFromList(selecionados);
