@@ -51,9 +51,9 @@ namespace Trabalho_LAB
             app.model.QualCCWindow += Model_QualCCWindow;
         }
 
-        private bool Model_QualCCWindow(Grid str)
+        private bool Model_QualCCWindow(Grid grid)
         {
-            if(ccWindow.Content == str)
+            if(ccWindow.Content == grid)
                 return true;
             else 
                 return false;
