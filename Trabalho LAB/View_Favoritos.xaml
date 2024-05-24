@@ -31,7 +31,7 @@
                     </ListBox>
                 </ScrollViewer>
                 <TextBlock x:Name="tbData" HorizontalAlignment="Left" TextWrapping="Wrap" Text="" VerticalAlignment="Top" FontSize="25" FontFamily="Bradley Hand ITC" FontWeight="Bold" Margin="20,120,0,0" Width="auto"/>
-                <Calendar Width="300" HorizontalAlignment="Left" Margin="1500,200,-100,500" FontFamily="Bradley Hand ITC">
+                <Calendar Name="calendar"  Width="300" HorizontalAlignment="Left" Margin="1500,200,-100,500" FontFamily="Bradley Hand ITC">
                     <Calendar.RenderTransform>
                         <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
                     </Calendar.RenderTransform>

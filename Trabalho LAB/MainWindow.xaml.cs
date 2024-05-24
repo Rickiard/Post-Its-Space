@@ -104,6 +104,14 @@ namespace Trabalho_LAB
         {
             // Atualiza a data e hora em tempo real
             AtualizarDataHora();
+            AtualizarCalendars();
+        }
+
+        private void AtualizarCalendars()
+        {
+            app.ver.Model_AtualizarCalendario(app.ver.post_Its);
+            app.favoritos.Model_AtualizarCalendarioFavoritos(app.favoritos.favoritos);
+            app.arquivo.Model_AtualizarCalendarioArquivados(app.arquivo.arquivados);
         }
 
         private void AtualizarDataHora()
@@ -151,6 +159,8 @@ namespace Trabalho_LAB
             app.model.SaveStringToFile(tbDados.Text, "dados.xml"); // guardar dados do perfil
             if(app.ver.post_Its != null)
                 app.model.SaveListToFile(app.ver.post_Its, "lista.xml"); // guardar lista de post-its
+            if (app.remover.post_Its != null)
+                app.model.SaveListToFile(app.remover.post_Its, "remover.xml");
             if(app.favoritos.favoritos != null)
                 app.model.SaveListToFile(app.favoritos.favoritos, "favoritos.xml"); // guardar lista de post-its favoritos
             if(app.arquivo.arquivados != null)
@@ -294,7 +304,7 @@ namespace Trabalho_LAB
             }
 
             // Load para View_Remover
-            app.remover.post_Its = app.model.LoadListFromFile("lista.xml");
+            app.remover.post_Its = app.model.LoadListFromFile("remover.xml");
             if (app.remover.post_Its != null)
             {
                 app.remover.lbPostIts.ItemsSource = null;

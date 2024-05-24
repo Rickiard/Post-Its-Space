@@ -36,6 +36,9 @@ namespace Trabalho_LAB
         public event MetodosCom6Strings AplicarFiltroFavoritos;
         public event MetodosCom6Strings AplicarFiltroArquivados;
         public event MetodosComRetorno QualCCWindow;
+        public event MetodosComListPostIt AtualizarCalendario;
+        public event MetodosComListPostIt AtualizarCalendarioFavoritos;
+        public event MetodosComListPostIt AtualizarCalendarioArquivados;
 
         public string stringEmail()
         {
@@ -294,6 +297,22 @@ namespace Trabalho_LAB
 
             if (AtualizarCores != null)
                 AtualizarCores();
+
+            if(filename == "lista.xml")
+            {
+                if (AtualizarCalendario != null)
+                    AtualizarCalendario(postIts);
+            }
+            else if (filename == "favoritos.xml")
+            {
+                if (AtualizarCalendarioFavoritos != null)
+                    AtualizarCalendarioFavoritos(postIts);
+            }
+            else if (filename == "arquivados.xml")
+            {
+                if (AtualizarCalendarioArquivados != null)
+                    AtualizarCalendarioArquivados(postIts);
+            }
 
             return postIts;
         }

@@ -35,6 +35,7 @@ namespace Trabalho_LAB
             app.model.AtualizarCores += Model_AtualizarCores;
             app.model.AdicionarPostIt += Model_AdicionarPostIt;
             app.model.AplicarFiltro += Model_AplicarFiltro;
+            app.model.AtualizarCalendario += Model_AtualizarCalendario;
         }
 
         private void Model_AplicarFiltro(string importancia, string estado, string lembrete, string titulo, string dataDe, string dataAte)
@@ -128,6 +129,14 @@ namespace Trabalho_LAB
 
             lbPostIts.ItemsSource = null;
             lbPostIts.ItemsSource = post_Its;
+        }
+
+        public void Model_AtualizarCalendario(List<Post_It> post_Its)
+        {
+            foreach (Post_It post_It in post_Its)
+            {
+                calendar.BlackoutDates.Add(new (DateTime.Parse(post_It.data.DataHoraFim)));
+            }
         }
 
         private void Model_AtualizarCores()
