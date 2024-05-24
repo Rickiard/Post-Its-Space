@@ -153,7 +153,6 @@ namespace Trabalho_LAB
                         writer.WriteAttributeString("DataHoraFim", post_It.data.DataHoraFim);
                         writer.WriteAttributeString("PeriodicidadeImportancia", post_It.data.PeriodicidadeImportancia);
                         writer.WriteAttributeString("Notificacao", post_It.data.Notificacao);
-                        writer.WriteAttributeString("Cor", post_It.data.Cor.ToString());
 
                         writer.WriteEndElement();
                     }
