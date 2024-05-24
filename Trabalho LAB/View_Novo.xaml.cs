@@ -68,16 +68,16 @@ namespace Trabalho_LAB
 
             switch (cbImportancia.SelectedIndex)
             {
-                case 0:
+                case 3:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(144, 238, 144)); // Verde Claro
                     break;
-                case 1:
+                case 2:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99)); // Dourado/Amarelo Escuro
                     break;
-                case 2:
+                case 1:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(255, 255, 0)); // Amarelo
                     break;
-                case 3:
+                case 0:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(255, 165, 0)); // Laranja
                     break; 
             }
