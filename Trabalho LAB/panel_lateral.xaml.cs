@@ -127,9 +127,7 @@ namespace Trabalho_LAB
                 Window parent = Window.GetWindow(botao);
 
                 // Verificar se o pai é do tipo desejado (por exemplo, Window, UserControl, etc.)
-                if (parent is MainWindow)
-                    app.model.Filtrar(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
-                else if (parent is View_Ver)
+                if (parent is View_Ver)
                     app.model.Filtrar(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
                 else if (parent is View_Favoritos)
                     app.model.FiltrarFavoritos(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);

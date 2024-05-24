@@ -81,15 +81,15 @@ namespace Trabalho_LAB
         public void Adicionar(PostItData data)
         {
             Post_It post_It = new Post_It(data);
-
+ 
             if (AdicionarPostIt != null)
                 AdicionarPostIt(post_It);
 
+            if (AtualizarCores != null)
+                            AtualizarCores();
+
             if(cancelar != null)
                 cancelar();
-
-            if (AtualizarCores != null)
-                AtualizarCores();
         }
 
         public void RemoverPostIts(IList selecionados)
@@ -394,10 +394,26 @@ namespace Trabalho_LAB
             return int.MaxValue; // Valor alto para importâncias desconhecidas
         }
 
+        private Dictionary<string, int> favoritoMap = new Dictionary<string, int>
+        {
+            { "★", 1 },
+            { "☆", 2 },
+        };
+
+        private int ObterValorFavorito(string favorito)
+        {
+            if (favoritoMap.TryGetValue(favorito, out int valor))
+            {
+                return valor;
+            }
+            return int.MaxValue; // Valor alto para importâncias desconhecidas
+        }
+
         public List<Post_It> OrdenarPostIts(List<Post_It> postIts)
         {
             return postIts.OrderBy(p => ObterValorImportancia(ExtrairImportancia(p.data.PeriodicidadeImportancia)))
                           .ThenBy(p => DateTime.Parse(p.data.DataHoraFim))
+                          .ThenBy(p => ObterValorFavorito(p.data.Favorito))
                           .ThenBy(p => p.data.Titulo)
                           .ToList();
         }
