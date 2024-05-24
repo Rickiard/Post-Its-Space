@@ -65,13 +65,13 @@
                 <TextBlock Margin="150,710,0,0" Width="400" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Nivel de Importância:"/></TextBlock>
                 <TextBlock Margin="150,840,0,0"  Width="351" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Estado"/><Run Text=":"/></TextBlock>
                 <TextBlock Margin="150,970,0,0"  Width="351" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Lembrete"/><Run Text=":"/></TextBlock>
-                <ComboBox x:Name="cbImportancia" HorizontalAlignment="Left" FontFamily="Bradley Hand ITC" Margin="150,765,0,0" VerticalAlignment="Top" Width="444" Height="50" FontSize="30" SelectionChanged="ComboBox_SelectionChanged">
+                <ComboBox x:Name="cbImportancia" HorizontalAlignment="Left" FontFamily="Bradley Hand ITC" Margin="150,765,0,0" VerticalAlignment="Top" Width="444" Height="50" FontSize="30" SelectionChanged="ComboBox_SelectionChanged" SelectedIndex="2">
                     <ComboBoxItem Content="Prioritária"/>
                     <ComboBoxItem Content="Importante"/>
                     <ComboBoxItem Content="Normal"/>
                     <ComboBoxItem Content="Pouco Importante"/>
                 </ComboBox>
-                <ComboBox x:Name="cbEstado" HorizontalAlignment="Left" Margin="150,890,0,0" FontFamily="Bradley Hand ITC" VerticalAlignment="Top" Width="444" Height="50" FontSize="30" SelectionChanged="cbEstado_SelectionChanged">
+                <ComboBox x:Name="cbEstado" HorizontalAlignment="Left" Margin="150,890,0,0" FontFamily="Bradley Hand ITC" VerticalAlignment="Top" Width="444" Height="50" FontSize="30" SelectionChanged="cbEstado_SelectionChanged" SelectedIndex="0">
                     <ComboBoxItem Content="Por Iniciar"/>
                     <ComboBoxItem Content="Em Execução"/>
                     <ComboBoxItem Content="Terminada"/>
