@@ -48,6 +48,15 @@ namespace Trabalho_LAB
             app.model.cancelar += Model_cancelar;
             app.model.AtualizarImagemPerfil += Model_AtualizarImagemPerfil;
             app.model.AtualizarDados += Model_AtualizarDados;
+            app.model.QualCCWindow += Model_QualCCWindow;
+        }
+
+        private bool Model_QualCCWindow(Grid str)
+        {
+            if(ccWindow.Content == str)
+                return true;
+            else 
+                return false;
         }
 
         private void carregaDados()

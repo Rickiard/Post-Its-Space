@@ -35,6 +35,7 @@ namespace Trabalho_LAB
         public event MetodosCom6Strings AplicarFiltro;
         public event MetodosCom6Strings AplicarFiltroFavoritos;
         public event MetodosCom6Strings AplicarFiltroArquivados;
+        public event MetodosComRetorno QualCCWindow;
 
         public string stringEmail()
         {
@@ -416,6 +417,14 @@ namespace Trabalho_LAB
                           .ThenBy(p => ObterValorFavorito(p.data.Favorito))
                           .ThenBy(p => p.data.Titulo)
                           .ToList();
+        }
+
+        public bool GetccWindow(Grid cc)
+        {
+            if (QualCCWindow != null)
+                return QualCCWindow(cc);
+
+            return false;
         }
     }
 }
