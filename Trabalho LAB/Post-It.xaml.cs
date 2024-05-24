@@ -68,6 +68,9 @@ namespace Trabalho_LAB
         public static readonly DependencyProperty BtnEditarVisibilityProperty =
             DependencyProperty.Register("BtnEditarVisibility", typeof(Visibility), typeof(Post_It), new PropertyMetadata(Visibility.Visible));
 
+        public static readonly DependencyProperty BtnFavoritoVisibilityProperty =
+            DependencyProperty.Register("BtnFavoritoVisibility", typeof(Visibility), typeof(Post_It), new PropertyMetadata(Visibility.Visible));
+
         public Visibility CbPostItVisibility
         {
             get { return (Visibility)GetValue(CbPostItVisibilityProperty); }
@@ -78,6 +81,12 @@ namespace Trabalho_LAB
         {
             get { return (Visibility)GetValue(BtnEditarVisibilityProperty); }
             set { SetValue(BtnEditarVisibilityProperty, value); }
+        }
+
+        public Visibility BtnFavoritoVisibility
+        {
+            get { return (Visibility)GetValue(BtnFavoritoVisibilityProperty); }
+            set { SetValue(BtnFavoritoVisibilityProperty, value); }
         }
 
         private void cbPostIt_SelectionChanged(object sender, SelectionChangedEventArgs e)
