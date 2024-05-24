@@ -35,6 +35,8 @@ namespace Trabalho_LAB
         public event MetodosCom6Strings AplicarFiltro;
         public event MetodosCom6Strings AplicarFiltroFavoritos;
         public event MetodosCom6Strings AplicarFiltroArquivados;
+        public event MetodosComPostIt EditarPostIt;
+        
 
         public string stringEmail()
         {
@@ -401,5 +403,20 @@ namespace Trabalho_LAB
                           .ThenBy(p => p.data.Titulo)
                           .ToList();
         }
+
+        public void Editar(PostItData data)
+        {
+            Post_It post_It = new Post_It(data);
+
+            if (EditarPostIt != null)
+                EditarPostIt(post_It);
+
+            if (cancelar != null)
+                cancelar();
+
+            if (AtualizarCores != null)
+                AtualizarCores();
+        }
+
     }
 }

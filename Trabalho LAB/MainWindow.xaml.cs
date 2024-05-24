@@ -54,7 +54,19 @@ namespace Trabalho_LAB
             app.model.AdicionarPostIt += Model_AdicionarPostIt;
             app.model.AtualizarCores += Model_AtualizarCores;
             app.model.AplicarFiltro += Model_AplicarFiltro;
+            app.model.EditarPostIt += Model_EditarPostIt;
         }
+
+        private void Model_EditarPostIt(Post_It post_It)
+        {
+            post_Its.Add(post_It);
+
+            post_Its = app.model.OrdenarPostIts(post_Its);
+
+            lbPostIts.ItemsSource = null;
+            lbPostIts.ItemsSource = post_Its;
+        }
+
 
         private void Model_AplicarFiltro(string importancia, string estado, string lembrete, string titulo, string dataDe, string dataAte)
         {

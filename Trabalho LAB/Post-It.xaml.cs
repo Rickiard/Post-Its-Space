@@ -131,5 +131,12 @@ namespace Trabalho_LAB
                 app.model.RemoverPostIts(post_itRemove);
             }
         }
+
+        private void btnEditar_Click(object sender, RoutedEventArgs e)
+        {
+            app.model.Editar(PostItData);
+            app.editar = new View_Editar;
+
+        }
     }
 }
