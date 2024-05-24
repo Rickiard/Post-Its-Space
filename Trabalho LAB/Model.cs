@@ -87,7 +87,7 @@ namespace Trabalho_LAB
                 AdicionarPostIt(post_It);
 
             if (AtualizarCores != null)
-                            AtualizarCores();
+                AtualizarCores();
 
             if(cancelar != null)
                 cancelar();
@@ -153,6 +153,7 @@ namespace Trabalho_LAB
                         writer.WriteAttributeString("DataHoraFim", post_It.data.DataHoraFim);
                         writer.WriteAttributeString("PeriodicidadeImportancia", post_It.data.PeriodicidadeImportancia);
                         writer.WriteAttributeString("Notificacao", post_It.data.Notificacao);
+                        writer.WriteAttributeString("Cor", post_It.data.Cor.ToString());
 
                         writer.WriteEndElement();
                     }
@@ -292,9 +293,11 @@ namespace Trabalho_LAB
                // }
             }
 
+            if (AtualizarCores != null)
+                AtualizarCores();
+
             return postIts;
         }
-
 
         public string LoadStringFromFile(string filename)
         {

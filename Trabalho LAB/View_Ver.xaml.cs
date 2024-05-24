@@ -147,7 +147,7 @@ namespace Trabalho_LAB
             app.arquivo.lbPostItsArquivados.ItemsSource = app.arquivo.arquivados;
         }
 
-        private void AtualizarCoresPostIts(IEnumerable<Post_It> postIts)
+        private void AtualizarCoresPostIts(List<Post_It> postIts)
         {
             foreach (Post_It post_It in postIts)
             {
@@ -155,16 +155,16 @@ namespace Trabalho_LAB
                 switch (cor)
                 {
                     case "Pouco Importante":
-                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(144, 238, 144)); // Verde Claro
+                        post_It.data.Cor = new SolidColorBrush(Color.FromRgb(144, 238, 144)); // Verde Claro
                         break;
                     case "Normal":
-                        post_It.background.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99)); // Dourado/Amarelo Escuro
+                        post_It.data.Cor = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99)); // Dourado/Amarelo Escuro
                         break;
                     case "Importante":
-                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(255, 255, 0)); // Amarelo
+                        post_It.data.Cor = new SolidColorBrush(Color.FromRgb(255, 255, 0)); // Amarelo
                         break;
                     case "Prioritária":
-                        post_It.background.Background = new SolidColorBrush(Color.FromRgb(255, 165, 0)); // Laranja
+                        post_It.data.Cor = new SolidColorBrush(Color.FromRgb(255, 165, 0)); // Laranja
                         break;
                 }
             }

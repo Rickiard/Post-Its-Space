@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media;
 
 namespace Trabalho_LAB
 {
@@ -17,6 +17,7 @@ namespace Trabalho_LAB
         public string DataHoraFim { get; set; }
         public string PeriodicidadeImportancia { get; set; }
         public string Notificacao { get; set; }
+        public SolidColorBrush Cor { get; set; }
 
         public PostItData(string _Titulo, string _Nota, int _Estado, string _Favorito, string _DataHoraInicio, string _DataHoraFim, string _PeriodicidadeImportancia, string _Notificacao)
         { 
@@ -28,6 +29,7 @@ namespace Trabalho_LAB
             DataHoraFim = _DataHoraFim;
             PeriodicidadeImportancia = _PeriodicidadeImportancia;
             Notificacao = _Notificacao;
+            Cor = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99));
         }
     }
 }
