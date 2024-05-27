@@ -125,6 +125,12 @@ namespace Trabalho_LAB
         {
             PostItData postItData = null;
 
+            if (DateTime.Parse(data_inicio.Text) > DateTime.Parse(data_fim.Text))
+            {
+                MessageBox.Show("Intervalo Inválido!", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
             if (cbImportancia.Text != "" && cbEstado.Text != "" && Titulo.Text != "" && Nota.Text != "")
             {
                 if(Diaria.IsChecked == true)
