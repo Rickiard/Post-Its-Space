@@ -118,9 +118,24 @@ namespace Trabalho_LAB
 
         private void Model_ArquivarPostIt(Post_It post_It)
         {
-            arquivados.Add(post_It);
+            foreach  (Post_It item in app.ver.post_Its)
+            {
+                if(item.data.Estado == 2)
+                {
+                    
+                    PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, item.data.Estado, item.data.Favorito, item.data.DataHoraInicio, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
+                    Post_It novo1 = new Post_It(novo);
+                    
+                    arquivados.Add(novo1);
 
-            arquivados = app.model.OrdenarPostIts(arquivados);
+                    app.ver.post_Its.Remove(item);
+
+                }
+                
+            }
+           
+
+            //arquivados = app.model.OrdenarPostIts(arquivados);
 
             lbPostItsArquivados.ItemsSource = null;
             lbPostItsArquivados.ItemsSource = arquivados;

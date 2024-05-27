@@ -53,7 +53,7 @@ namespace Trabalho_LAB
             {
                 btnFavorito.Content = "☆";
                 app.model.desfavoritar(this);
-            }    
+            }
             else
             {
                 btnFavorito.Content = "★";
@@ -82,53 +82,57 @@ namespace Trabalho_LAB
 
         private void cbPostIt_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if(cbPostIt.SelectedIndex == 2)
+            foreach (Post_It item in app.ver.post_Its)
             {
-                var periodicidade = this.data.PeriodicidadeImportancia.Split(" - ");
-
-                if (periodicidade[0] == "Diária") {
-
-                    string dateString = this.data.DataHoraInicio;
-                    DateTime date = DateTime.Parse(dateString);
-
-                    date = date.AddDays(1);
-
-                    string dateString1 = this.data.DataHoraFim;
-                    DateTime date1 = DateTime.Parse(dateString1);
-
-                    if (date != date1)
-                    {
-                        string novadata = date.ToString();
-
-                        PostItData novo = new PostItData(this.data.Titulo, this.data.Nota, this.data.Estado, this.data.Favorito, novadata, this.data.DataHoraFim, this.data.PeriodicidadeImportancia, this.data.Notificacao);
-                        app.model.Adicionar(novo);
-                    }
-                }
-
-                if (periodicidade[0] == "Semanal")
+                if (item.cbPostIt.SelectedIndex == 2)
                 {
-                    string dateString = this.data.DataHoraInicio;
-                    DateTime date = DateTime.Parse(dateString);
+                    var periodicidade = item.data.PeriodicidadeImportancia.Split(" - ");
 
-                    date = date.AddDays(7);
-
-                    string dateString1 = this.data.DataHoraFim;
-                    DateTime date1 = DateTime.Parse(dateString1);
-
-                    if (date != date1)
+                    if (periodicidade[0] == "Diária")
                     {
-                        string novadata = date.ToString();
 
-                        PostItData novo = new PostItData(this.data.Titulo, this.data.Nota, this.data.Estado, this.data.Favorito, novadata, this.data.DataHoraFim, this.data.PeriodicidadeImportancia, this.data.Notificacao);
-                        app.model.Adicionar(novo);
+                        string dateString = item.data.DataHoraInicio;
+                        DateTime date = DateTime.Parse(dateString);
+
+                        date = date.AddDays(1);
+
+                        string dateString1 = item.data.DataHoraFim;
+                        DateTime date1 = DateTime.Parse(dateString1);
+
+                        if (date != date1)
+                        {
+                            string novadata = date.ToString();
+
+                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, item.data.Estado, item.data.Favorito, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
+                            app.model.Adicionar(novo);
+                        }
                     }
+
+                    if (periodicidade[0] == "Semanal")
+                    {
+                        string dateString = item.data.DataHoraInicio;
+                        DateTime date = DateTime.Parse(dateString);
+
+                        date = date.AddDays(7);
+
+                        string dateString1 = item.data.DataHoraFim;
+                        DateTime date1 = DateTime.Parse(dateString1);
+
+                        if (date != date1)
+                        {
+                            string novadata = date.ToString();
+
+                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, item.data.Estado, item.data.Favorito, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
+                            app.model.Adicionar(novo);
+                        }
+                    }
+
+                    app.model.arquivar(item);
+
+                    List<Post_It> post_itRemove = new List<Post_It>();
+                    post_itRemove.Add(item);
+                    app.model.RemoverPostIts(post_itRemove);
                 }
-
-                app.model.arquivar(this);
-
-                List<Post_It> post_itRemove = new List<Post_It>();
-                post_itRemove.Add(this);
-                app.model.RemoverPostIts(post_itRemove);
             }
         }
     }
