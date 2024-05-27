@@ -451,5 +451,75 @@ namespace Trabalho_LAB
 
             return false;
         }
+
+        // Editar Post-Its
+
+        public View_Ver ver = null;
+        public View_Arquivados arquivados = null;
+        public View_Favoritos favoritos = null;
+        public Post_It it;
+
+        public void Editar(Post_It postIt, View_Arquivados view)
+        {
+            if (MudarCC != null)
+                MudarCC();
+
+            it = postIt;
+            arquivados = view;
+        }
+
+        public void Editar(Post_It postIt, View_Favoritos view)
+        {
+            if (MudarCC != null)
+                MudarCC();
+
+            it = postIt;
+            favoritos = view;
+        }
+
+        public void Editar(Post_It postIt, View_Ver view)
+        {
+            if (MudarCC != null)
+                MudarCC();
+
+            it = postIt;
+            ver = view;
+        }
+
+        public void Alterar()
+        {
+            if (favoritos != null)
+            {
+                if (EditarPostIt != null)
+                    EditarPostItFavoritos(it);
+                if (MudarCCFavoritos != null)
+                    MudarCCFavoritos(favoritos);
+            }
+            else if (arquivados != null)
+            {
+                if (EditarPostIt != null)
+                    EditarPostItArquivados(it);
+                if (MudarCCArquivados != null)
+                    MudarCCArquivados(arquivados);
+            }
+            else if (ver != null)
+            {
+                if (EditarPostIt != null)
+                    EditarPostIt(it);
+                if (MudarCCVer != null)
+                    MudarCCVer(ver);
+                if (cancelar != null)
+                    cancelar();
+
+            }
+
+            if (AtualizarCores != null)
+                AtualizarCores();
+
+            it = null;
+            ver = null;
+            arquivados = null;
+            favoritos = null;
+        }
     }
 }
