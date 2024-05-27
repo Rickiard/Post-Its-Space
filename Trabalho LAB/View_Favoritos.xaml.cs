@@ -33,11 +33,27 @@ namespace Trabalho_LAB
             app.model.RemoverFavorito += Model_RemoverFavorito;
             app.model.AplicarFiltroFavoritos += Model_AplicarFiltroFavoritos;
             app.model.AtualizarCalendarioFavoritos += Model_AtualizarCalendarioFavoritos;
+            app.model.RemoverFromList += Model_RemoverFromList;
+        }
+
+        private void Model_RemoverFromList(List<Post_It> selecionados)
+        {
+            // Remova os itens selecionados da fonte de dados (se post_Its é a fonte de dados)
+            foreach (var postItToRemove in selecionados)
+            {
+                postItToRemove.BtnEditarVisibility = Visibility.Visible;
+                postItToRemove.BtnFavoritoVisibility = Visibility.Visible;
+                postItToRemove.IsEnabled = true;
+                favoritos.Remove(postItToRemove);
+            }
+
+            lbPostItsFavoritos.ItemsSource = null;
+            lbPostItsFavoritos.ItemsSource = favoritos;
         }
 
         public void Model_AtualizarCalendarioFavoritos(List<Post_It> post_Its)
         {
-            foreach (Post_It post_It in post_Its)
+            foreach (Post_It post_It in favoritos)
             {
                 calendar.BlackoutDates.Add(new(DateTime.Parse(post_It.data.DataHoraFim)));
             }
@@ -45,7 +61,6 @@ namespace Trabalho_LAB
 
         private void Model_RemoverFavorito(Post_It post_It)
         {
-            post_It = new Post_It(post_It.data);
             favoritos.Remove(post_It);
 
             lbPostItsFavoritos.ItemsSource = null;
@@ -54,8 +69,6 @@ namespace Trabalho_LAB
 
         private void Model_AdicionarFavorito(Post_It post_It)
         {
-            post_It = new Post_It(post_It.data);
-
             favoritos.Add(post_It);
 
             favoritos = app.model.OrdenarPostIts(favoritos);
@@ -145,6 +158,41 @@ namespace Trabalho_LAB
 
             lbPostItsFavoritos.ItemsSource = null;
             lbPostItsFavoritos.ItemsSource = filtrado;
+        }
+
+        private void ListBoxItem_MouseEnter(object sender, MouseEventArgs e)
+        {
+            if (sender is ListBoxItem listBoxItem)
+            {
+                listBoxItem.IsSelected = true;
+            }
+        }
+
+        private void ListBoxItem_MouseLeave(object sender, MouseEventArgs e)
+        {
+            if (sender is ListBoxItem listBoxItem)
+            {
+                listBoxItem.IsSelected = false;
+            }
+        }
+
+        private void lbPostItsFavoritos_MouseMove(object sender, MouseEventArgs e)
+        {
+            // Remove seleção dos itens que o mouse não está sobre eles
+            Point point = e.GetPosition(lbPostItsFavoritos);
+            IInputElement element = lbPostItsFavoritos.InputHitTest(point);
+
+            if (element is ListBoxItem itemUnderMouse)
+            {
+                foreach (var item in lbPostItsFavoritos.Items)
+                {
+                    var container = lbPostItsFavoritos.ItemContainerGenerator.ContainerFromItem(item) as ListBoxItem;
+                    if (container != null && container != itemUnderMouse)
+                    {
+                        container.IsSelected = false;
+                    }
+                }
+            }
         }
     }
 }

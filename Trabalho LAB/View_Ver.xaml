@@ -10,7 +10,13 @@
         <Viewbox x:Name="vbCorpo" Stretch="Uniform">
             <Grid x:Name="GridControl" Height="1080" Width="1920" VerticalAlignment="Bottom">
                 <ScrollViewer Margin="50,180,10,180">
-                    <ListBox x:Name="lbPostIts" Margin="0,0,500,0" BorderBrush="{x:Null}" Foreground="{x:Null}" Background="{x:Null}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox x:Name="lbPostIts" Margin="0,0,500,0" BorderBrush="{x:Null}" Foreground="{x:Null}" Background="{x:Null}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MouseMove="lbPostIts_MouseMove">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <EventSetter Event="MouseEnter" Handler="ListBoxItem_MouseEnter"/>
+                                <EventSetter Event="MouseLeave" Handler="ListBoxItem_MouseLeave"/>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
                         <ListBox.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <WrapPanel Orientation="Horizontal" />

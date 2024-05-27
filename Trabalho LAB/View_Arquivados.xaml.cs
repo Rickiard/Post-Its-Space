@@ -32,6 +32,20 @@ namespace Trabalho_LAB
             app.model.ArquivarPostIt += Model_ArquivarPostIt;
             app.model.AplicarFiltroArquivados += Model_AplicarFiltroArquivados;
             app.model.AtualizarCalendarioArquivados += Model_AtualizarCalendarioArquivados;
+            app.model.RemoverFromList += Model_RemoverFromList;
+        }
+
+        private void Model_RemoverFromList(List<Post_It> selecionados)
+        {
+            // Remova os itens selecionados da fonte de dados (se post_Its é a fonte de dados)
+            foreach (var postItToRemove in selecionados)
+            {
+                postItToRemove.IsEnabled = true;
+                arquivados.Remove(postItToRemove);
+            }
+
+            lbPostItsArquivados.ItemsSource = null;
+            lbPostItsArquivados.ItemsSource = arquivados;
         }
 
         public void Model_AtualizarCalendarioArquivados(List<Post_It> post_Its)
@@ -127,24 +141,12 @@ namespace Trabalho_LAB
 
         private void Model_ArquivarPostIt(Post_It post_It)
         {
-            foreach  (Post_It item in app.ver.post_Its)
-            {
-                if(item.data.Estado == 2)
-                {
-                    
-                    PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, item.data.Estado, item.data.Favorito, item.data.DataHoraInicio, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
-                    Post_It novo1 = new Post_It(novo);
-                    
-                    arquivados.Add(novo1);
+            post_It.BtnEditarVisibility = Visibility.Collapsed;
+            post_It.BtnFavoritoVisibility = Visibility.Collapsed;
 
-                    app.ver.post_Its.Remove(item);
-
-                }
-                
-            }
+            arquivados.Add(post_It);
            
-
-            //arquivados = app.model.OrdenarPostIts(arquivados);
+            arquivados = app.model.OrdenarPostIts(arquivados);
 
             lbPostItsArquivados.ItemsSource = null;
             lbPostItsArquivados.ItemsSource = arquivados;

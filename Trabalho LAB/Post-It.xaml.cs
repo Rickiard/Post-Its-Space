@@ -16,6 +16,10 @@ using System.Windows.Shapes;
 using System.Xml;
 using System.Xml.Serialization;
 using System.Windows.Markup;
+using System.Windows.Media.TextFormatting;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+using Trabalho_LAB;
+using Xceed.Wpf.Toolkit.PropertyGrid.Attributes;
 
 namespace Trabalho_LAB
 {
@@ -26,7 +30,7 @@ namespace Trabalho_LAB
     {
         private App app;
 
-        public PostItData data { get; set; }
+        public PostItData data { get; private set; }
 
         public Post_It()
         {
@@ -35,31 +39,38 @@ namespace Trabalho_LAB
             InitializeComponent();
         }
 
-        public Post_It(PostItData data)
+        public Post_It(PostItData Data)
         {
             app = App.Current as App;
 
             InitializeComponent();
 
-            this.data = data;
-            DataContext = data;
+            this.data = Data;
+            DataContext = Data;
 
             btnFavorito.Content = "☆";
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            if (btnFavorito.Content == "★")
+            Button button = sender as Button;
+
+            if (button.Content.ToString() == "★")
             {
-                btnFavorito.Content = "☆";
-                app.model.desfavoritar(this);
+                List<Post_It> selectedPostIts = app.favoritos.lbPostItsFavoritos.SelectedItems.Cast<Post_It>().ToList();
+
+                // Realiza ação de desfavoritar
+                app.model.desfavoritar(selectedPostIts[0]);
             }
             else
             {
-                btnFavorito.Content = "★";
-                app.model.favoritar(this);
+                List<Post_It> selectedPostIts = app.ver.lbPostIts.SelectedItems.Cast<Post_It>().ToList();
+
+                // Realiza ação de favoritar
+                app.model.favoritar(selectedPostIts[0]);
             }
         }
+
 
         // Propriedades de Dependência para os componentes que você deseja ocultar
         public static readonly DependencyProperty CbPostItVisibilityProperty =
@@ -100,7 +111,7 @@ namespace Trabalho_LAB
                     if (periodicidade[0] == "Diária")
                     {
 
-                        string dateString = item.data.DataHoraInicio;
+                        string dateString = item.data.DataHoraAtual;
                         DateTime date = DateTime.Parse(dateString);
 
                         date = date.AddDays(1);
@@ -108,18 +119,18 @@ namespace Trabalho_LAB
                         string dateString1 = item.data.DataHoraFim;
                         DateTime date1 = DateTime.Parse(dateString1);
 
-                        if (date != date1)
+                        if (date <= date1)
                         {
                             string novadata = date.ToString();
 
-                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, item.data.Estado, item.data.Favorito, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
+                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, item.data.Estado, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
                             app.model.Adicionar(novo);
                         }
                     }
 
                     if (periodicidade[0] == "Semanal")
                     {
-                        string dateString = item.data.DataHoraInicio;
+                        string dateString = item.data.DataHoraAtual;
                         DateTime date = DateTime.Parse(dateString);
 
                         date = date.AddDays(7);
@@ -127,16 +138,85 @@ namespace Trabalho_LAB
                         string dateString1 = item.data.DataHoraFim;
                         DateTime date1 = DateTime.Parse(dateString1);
 
-                        if (date != date1)
+                        if (date <= date1)
                         {
                             string novadata = date.ToString();
 
-                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, item.data.Estado, item.data.Favorito, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
+                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, item.data.Estado, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
                             app.model.Adicionar(novo);
                         }
                     }
 
                     app.model.arquivar(item);
+
+                    List<Post_It> post_itRemove = new List<Post_It>();
+                    post_itRemove.Add(item);
+                    app.model.RemoverPostIts(post_itRemove);
+                }
+            }
+            
+            foreach (Post_It item in app.favoritos.favoritos)
+            {
+                if (item.cbPostIt.SelectedIndex == 2)
+                {
+                    var periodicidade = item.data.PeriodicidadeImportancia.Split(" - ");
+
+                    if (periodicidade[0] == "Diária")
+                    {
+
+                        string dateString = item.data.DataHoraAtual;
+                        DateTime date = DateTime.Parse(dateString);
+
+                        date = date.AddDays(1);
+
+                        string dateString1 = item.data.DataHoraFim;
+                        DateTime date1 = DateTime.Parse(dateString1);
+
+                        if (date <= date1)
+                        {
+                            string novadata = date.ToString();
+
+                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, item.data.Estado, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
+                            Post_It newPost = new Post_It(novo);
+
+                            app.model.favoritar(newPost);
+                        }
+                    }
+
+                    if (periodicidade[0] == "Semanal")
+                    {
+                        string dateString = item.data.DataHoraAtual;
+                        DateTime date = DateTime.Parse(dateString);
+
+                        date = date.AddDays(7);
+
+                        string dateString1 = item.data.DataHoraFim;
+                        DateTime date1 = DateTime.Parse(dateString1);
+
+                        if (date <= date1)
+                        {
+                            string novadata = date.ToString();
+
+                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, item.data.Estado, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
+                            Post_It newPost = new Post_It(novo);
+
+                            app.model.favoritar(newPost);
+                        }
+                    }
+
+                    app.model.arquivar(item);
+
+                    List<Post_It> post_itRemove = new List<Post_It>();
+                    post_itRemove.Add(item);
+                    app.model.RemoverPostIts(post_itRemove);
+                }
+            }
+
+            foreach (Post_It item in app.arquivo.arquivados)
+            {
+                if (item.cbPostIt.SelectedIndex != 2)
+                {
+                    app.model.Adicionar(item.data);
 
                     List<Post_It> post_itRemove = new List<Post_It>();
                     post_itRemove.Add(item);

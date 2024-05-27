@@ -36,6 +36,28 @@ namespace Trabalho_LAB
             app.model.AdicionarPostIt += Model_AdicionarPostIt;
             app.model.AplicarFiltro += Model_AplicarFiltro;
             app.model.AtualizarCalendario += Model_AtualizarCalendario;
+            app.model.AdicionarFavorito += Model_AdicionarFavorito;
+            app.model.RemoverFavorito += Model_RemoverFavorito;
+        }
+
+        private void Model_RemoverFavorito(Post_It post_It)
+        {
+            post_It.btnFavorito.Content = "☆";
+
+            post_Its.Add(post_It);
+
+            app.model.OrdenarPostIts(post_Its);
+
+            lbPostIts.ItemsSource = null;
+            lbPostIts.ItemsSource = post_Its;
+        }
+
+        private void Model_AdicionarFavorito(Post_It post_It)
+        {
+            post_Its.Remove(post_It);
+
+            lbPostIts.ItemsSource = null;
+            lbPostIts.ItemsSource = post_Its;
         }
 
         private void Model_AplicarFiltro(string importancia, string estado, string lembrete, string titulo, string dataDe, string dataAte)
@@ -192,6 +214,41 @@ namespace Trabalho_LAB
 
             lbPostIts.ItemsSource = null;
             lbPostIts.ItemsSource = post_Its;
+        }
+
+        private void ListBoxItem_MouseEnter(object sender, MouseEventArgs e)
+        {
+            if (sender is ListBoxItem listBoxItem)
+            {
+                listBoxItem.IsSelected = true;
+            }
+        }
+
+        private void ListBoxItem_MouseLeave(object sender, MouseEventArgs e)
+        {
+            if (sender is ListBoxItem listBoxItem)
+            {
+                listBoxItem.IsSelected = false;
+            }
+        }
+
+        private void lbPostIts_MouseMove(object sender, MouseEventArgs e)
+        {
+            // Remove seleção dos itens que o mouse não está sobre eles
+            Point point = e.GetPosition(lbPostIts);
+            IInputElement element = lbPostIts.InputHitTest(point);
+
+            if (element is ListBoxItem itemUnderMouse)
+            {
+                foreach (var item in lbPostIts.Items)
+                {   
+                    var container = lbPostIts.ItemContainerGenerator.ContainerFromItem(item) as ListBoxItem;
+                    if (container != null && container != itemUnderMouse)
+                    {
+                        container.IsSelected = false;
+                    }
+                }
+            }
         }
     }
 }

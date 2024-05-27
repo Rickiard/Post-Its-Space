@@ -104,12 +104,16 @@ namespace Trabalho_LAB
 
         public void favoritar(Post_It post_It)
         {
+            post_It.data.Favorito = "★";
+
             if (AdicionarFavorito != null)
                 AdicionarFavorito(post_It);
         }
 
         public void desfavoritar(Post_It post_It)
         {
+            post_It.data.Favorito = "☆";
+
             if (RemoverFavorito != null)
                 RemoverFavorito(post_It);
         }

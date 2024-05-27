@@ -14,6 +14,7 @@ namespace Trabalho_LAB
         public int Estado { get; set; }
         public string Favorito { get; set; }
         public string DataHoraInicio { get; set; }
+        public string DataHoraAtual {  get; set; }
         public string DataHoraFim { get; set; }
         public string PeriodicidadeImportancia { get; set; }
         public string Notificacao { get; set; }
@@ -28,6 +29,21 @@ namespace Trabalho_LAB
             DataHoraInicio = _DataHoraInicio;
             DataHoraFim = _DataHoraFim;
             PeriodicidadeImportancia = _PeriodicidadeImportancia;
+            DataHoraAtual = DataHoraInicio;
+            Notificacao = _Notificacao;
+            Cor = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99));
+        }
+
+        public PostItData(string _Titulo, string _Nota, int _Estado, string _Favorito, string _DataHoraInicio, string _DataHoraAtual, string _DataHoraFim, string _PeriodicidadeImportancia, string _Notificacao)
+        {
+            Titulo = _Titulo;
+            Nota = _Nota;
+            Estado = _Estado;
+            Favorito = _Favorito;
+            DataHoraInicio = _DataHoraInicio;
+            DataHoraFim = _DataHoraFim;
+            PeriodicidadeImportancia = _PeriodicidadeImportancia;
+            DataHoraAtual = _DataHoraAtual;
             Notificacao = _Notificacao;
             Cor = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99));
         }
