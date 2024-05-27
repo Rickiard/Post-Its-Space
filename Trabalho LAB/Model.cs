@@ -26,7 +26,7 @@ namespace Trabalho_LAB
         public event MetodosSemParametros cancelar;
         public event MetodosComBrush AtualizarImagemPerfil;
         public event MetodosCom2Strings AtualizarDados;
-        public event MetodosComIList RemoverFromList;
+        public event MetodosComListPostIt RemoverFromList;
         public event MetodosComPostIt AdicionarFavorito;
         public event MetodosComPostIt RemoverFavorito;
         public event MetodosComPostIt ArquivarPostIt;
@@ -35,6 +35,10 @@ namespace Trabalho_LAB
         public event MetodosCom6Strings AplicarFiltro;
         public event MetodosCom6Strings AplicarFiltroFavoritos;
         public event MetodosCom6Strings AplicarFiltroArquivados;
+        public event MetodosComRetorno QualCCWindow;
+        public event MetodosComListPostIt AtualizarCalendario;
+        public event MetodosComListPostIt AtualizarCalendarioFavoritos;
+        public event MetodosComListPostIt AtualizarCalendarioArquivados;
 
         public string stringEmail()
         {
@@ -86,13 +90,13 @@ namespace Trabalho_LAB
                 AdicionarPostIt(post_It);
 
             if (AtualizarCores != null)
-                            AtualizarCores();
+                AtualizarCores();
 
             if(cancelar != null)
                 cancelar();
         }
 
-        public void RemoverPostIts(IList selecionados)
+        public void RemoverPostIts(List<Post_It> selecionados)
         {
             if (RemoverFromList != null)
                 RemoverFromList(selecionados);
@@ -291,9 +295,27 @@ namespace Trabalho_LAB
                // }
             }
 
+            if (AtualizarCores != null)
+                AtualizarCores();
+
+            if(filename == "lista.xml")
+            {
+                if (AtualizarCalendario != null)
+                    AtualizarCalendario(postIts);
+            }
+            else if (filename == "favoritos.xml")
+            {
+                if (AtualizarCalendarioFavoritos != null)
+                    AtualizarCalendarioFavoritos(postIts);
+            }
+            else if (filename == "arquivados.xml")
+            {
+                if (AtualizarCalendarioArquivados != null)
+                    AtualizarCalendarioArquivados(postIts);
+            }
+
             return postIts;
         }
-
 
         public string LoadStringFromFile(string filename)
         {
@@ -416,6 +438,14 @@ namespace Trabalho_LAB
                           .ThenBy(p => ObterValorFavorito(p.data.Favorito))
                           .ThenBy(p => p.data.Titulo)
                           .ToList();
+        }
+
+        public bool GetccWindow(Grid cc)
+        {
+            if (QualCCWindow != null)
+                return QualCCWindow(cc);
+
+            return false;
         }
     }
 }

@@ -32,6 +32,15 @@ namespace Trabalho_LAB
             app.model.AdicionarFavorito += Model_AdicionarFavorito;
             app.model.RemoverFavorito += Model_RemoverFavorito;
             app.model.AplicarFiltroFavoritos += Model_AplicarFiltroFavoritos;
+            app.model.AtualizarCalendarioFavoritos += Model_AtualizarCalendarioFavoritos;
+        }
+
+        public void Model_AtualizarCalendarioFavoritos(List<Post_It> post_Its)
+        {
+            foreach (Post_It post_It in post_Its)
+            {
+                calendar.BlackoutDates.Add(new(DateTime.Parse(post_It.data.DataHoraFim)));
+            }
         }
 
         private void Model_RemoverFavorito(Post_It post_It)

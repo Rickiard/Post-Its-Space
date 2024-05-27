@@ -117,23 +117,12 @@ namespace Trabalho_LAB
 
             tbFiltros.Text = "Filtros Aplicados(" + count + "): " + filtrosAplicados;
 
-            // Converter o sender para o tipo apropriado (neste exemplo, FrameworkElement)
-            FrameworkElement botao = sender as FrameworkElement;
-
-            // Verificar se a conversão foi bem-sucedida e o botão não é nulo
-            if (botao != null)
-            {
-                // Acessar o pai do botão na hierarquia do layout
-                Window parent = Window.GetWindow(botao);
-
-                // Verificar se o pai é do tipo desejado (por exemplo, Window, UserControl, etc.)
-                if (parent is View_Ver)
-                    app.model.Filtrar(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
-                else if (parent is View_Favoritos)
-                    app.model.FiltrarFavoritos(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
-                else if (parent is View_Arquivados)
-                    app.model.FiltrarArquivados(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
-            }
+            if (app.model.GetccWindow(app.ver.MainGrid))
+                app.model.Filtrar(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
+            else if (app.model.GetccWindow(app.favoritos.MainGrid))
+                app.model.FiltrarFavoritos(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
+            else if (app.model.GetccWindow(app.arquivo.MainGrid))
+                app.model.FiltrarArquivados(cbImportancia.Text, cbEstado.Text, cbLembrete.Text, tbTitulo.Text, dpFiltroDe.Text, dpFiltroAte.Text);
 
             sidePanel.Visibility = Visibility.Collapsed;
 

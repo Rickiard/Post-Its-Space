@@ -31,6 +31,15 @@ namespace Trabalho_LAB
 
             app.model.ArquivarPostIt += Model_ArquivarPostIt;
             app.model.AplicarFiltroArquivados += Model_AplicarFiltroArquivados;
+            app.model.AtualizarCalendarioArquivados += Model_AtualizarCalendarioArquivados;
+        }
+
+        public void Model_AtualizarCalendarioArquivados(List<Post_It> post_Its)
+        {
+            foreach (Post_It post_It in post_Its)
+            {
+                calendar.BlackoutDates.Add(new(DateTime.Parse(post_It.data.DataHoraFim)));
+            }
         }
 
         private void Model_AplicarFiltroArquivados(string importancia, string estado, string lembrete, string titulo, string dataDe, string dataAte)
