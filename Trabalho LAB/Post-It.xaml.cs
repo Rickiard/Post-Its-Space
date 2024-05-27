@@ -134,21 +134,13 @@ namespace Trabalho_LAB
 
         private void btnEditar_Click(object sender, RoutedEventArgs e)
         {
+            List<Post_It> selectedPostItsFavoritos = app.favoritos.lbPostItsFavoritos.SelectedItems.Cast<Post_It>().ToList();
+            List<Post_It> selectedPostIts = app.ver.lbPostIts.SelectedItems.Cast<Post_It>().ToList();
 
-                app.model.Editar(app.ver.lbPostIts.SelectedItem as Post_It, app.ver);
-
-
-            //foreach (Post_It postit in app.arquivo.arquivados)
-            //{
-            //    if (postit.btnEditar.IsChecked == true)
-            //        app.model.Editar(postit, app.arquivo);
-            //}
-
-            //foreach (Post_It postit in app.favoritos.favoritos)
-            //{
-            //    if (postit.btnEditar.IsChecked == true)
-            //        app.model.Editar(postit, app.favoritos);
-            //}
+            if(selectedPostIts.Count > 0)
+                app.model.Editar(selectedPostIts[0], app.ver);
+            else if(selectedPostItsFavoritos.Count > 0)
+                app.model.Editar(selectedPostItsFavoritos[0], app.favoritos);
         }
     }
 }
