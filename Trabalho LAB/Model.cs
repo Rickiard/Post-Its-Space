@@ -39,6 +39,13 @@ namespace Trabalho_LAB
         public event MetodosComListPostIt AtualizarCalendario;
         public event MetodosComListPostIt AtualizarCalendarioFavoritos;
         public event MetodosComListPostIt AtualizarCalendarioArquivados;
+        public event MetodosComPostIt EditarPostIt;
+        public event MetodosComPostIt EditarPostItFavoritos;
+        public event MetodosComPostIt EditarPostItArquivados;
+        public event MetodosSemParametros MudarCC;
+        public event MetodosComViewVer MudarCCVer;
+        public event MetodosComViewFavoritos MudarCCFavoritos;
+        public event MetodosComViewArquivados MudarCCArquivados;
 
         public string stringEmail()
         {
