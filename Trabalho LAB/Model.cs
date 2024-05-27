@@ -18,6 +18,7 @@ using System.Windows.Controls;
 using System.Windows;
 using System.Diagnostics;
 using Xceed.Wpf.Toolkit.PropertyGrid.Attributes;
+using System.Security.Cryptography.X509Certificates;
 
 namespace Trabalho_LAB
 {
@@ -36,7 +37,12 @@ namespace Trabalho_LAB
         public event MetodosCom6Strings AplicarFiltroFavoritos;
         public event MetodosCom6Strings AplicarFiltroArquivados;
         public event MetodosComPostIt EditarPostIt;
-        
+        public event MetodosComPostIt EditarPostItFavoritos;
+        public event MetodosComPostIt EditarPostItArquivados;
+        public event MetodosSemParametros MudarCC;
+        public event MetodosComViewVer MudarCCVer;
+        public event MetodosComViewFavoritos MudarCCFavoritos;
+        public event MetodosComViewArquivados MudarCCArquivados;
 
         public string stringEmail()
         {
@@ -404,19 +410,74 @@ namespace Trabalho_LAB
                           .ToList();
         }
 
-        public void Editar(PostItData data)
+        // Editar Post-Its
+
+        public View_Ver ver = null;
+        public View_Arquivados arquivados = null;
+        public View_Favoritos favoritos = null;
+        public Post_It it;
+
+        public void Editar(Post_It postIt, View_Arquivados view)
         {
-            Post_It post_It = new Post_It(data);
+            if (MudarCC != null)
+                MudarCC();
 
-            if (EditarPostIt != null)
-                EditarPostIt(post_It);
+            it = postIt;
+            arquivados = view;
+        }
 
-            if (cancelar != null)
-                cancelar();
+        public void Editar(Post_It postIt, View_Favoritos view)
+        {
+            if (MudarCC != null)
+                MudarCC();
+
+            it = postIt;
+            favoritos = view;
+        }
+
+        public void Editar(Post_It postIt, View_Ver view)
+        {
+            if (MudarCC != null)
+                MudarCC();
+
+            it = postIt;
+            ver = view;
+        }
+
+        public void Alterar()
+        {
+            if (favoritos != null)
+            {
+                if (EditarPostIt != null)
+                    EditarPostItFavoritos(it);
+                if (MudarCCFavoritos != null)
+                    MudarCCFavoritos(favoritos);
+            }
+            else if (arquivados != null)
+            {
+                if (EditarPostIt != null)
+                    EditarPostItArquivados(it);
+                if (MudarCCArquivados != null)
+                    MudarCCArquivados(arquivados);
+            }
+            else if (ver != null)
+            {
+                if (EditarPostIt != null)
+                    EditarPostIt(it);
+                if (MudarCCVer != null)
+                    MudarCCVer(ver);
+                if (cancelar != null)
+                    cancelar();
+
+            }
 
             if (AtualizarCores != null)
                 AtualizarCores();
-        }
 
+            it = null;
+            ver = null;
+            arquivados = null;
+            favoritos = null;
+        }
     }
 }

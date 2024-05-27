@@ -134,9 +134,21 @@ namespace Trabalho_LAB
 
         private void btnEditar_Click(object sender, RoutedEventArgs e)
         {
-            app.model.Editar(PostItData);
-            app.editar = new View_Editar;
 
+                app.model.Editar(app.ver.lbPostIts.SelectedItem as Post_It, app.ver);
+
+
+            //foreach (Post_It postit in app.arquivo.arquivados)
+            //{
+            //    if (postit.btnEditar.IsChecked == true)
+            //        app.model.Editar(postit, app.arquivo);
+            //}
+
+            //foreach (Post_It postit in app.favoritos.favoritos)
+            //{
+            //    if (postit.btnEditar.IsChecked == true)
+            //        app.model.Editar(postit, app.favoritos);
+            //}
         }
     }
 }

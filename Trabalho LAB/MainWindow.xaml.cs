@@ -55,6 +55,30 @@ namespace Trabalho_LAB
             app.model.AtualizarCores += Model_AtualizarCores;
             app.model.AplicarFiltro += Model_AplicarFiltro;
             app.model.EditarPostIt += Model_EditarPostIt;
+            app.model.MudarCC += Model_MudarCC;
+            app.model.MudarCCFavoritos += Model_MudarCCFavoritos;
+            app.model.MudarCCArquivados += Model_MudarCCArquivados;
+            app.model.MudarCCVer += Model_MudarCCVer;
+        }
+
+        private void Model_MudarCCFavoritos(View_Favoritos favoritos)
+        {
+            ccWindow.Content = favoritos.MainGrid;
+        }
+
+        private void Model_MudarCCVer(View_Ver ver)
+        {
+            ccWindow.Content = ver.MainGrid;
+        }
+
+        private void Model_MudarCCArquivados(View_Arquivados arquivados)
+        {
+            ccWindow.Content = arquivados.Content;
+        }
+
+        private void Model_MudarCC()
+        {
+            ccWindow.Content = app.editar.MainGrid;
         }
 
         private void Model_EditarPostIt(Post_It post_It)
