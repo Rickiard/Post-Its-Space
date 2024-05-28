@@ -234,6 +234,27 @@ namespace Trabalho_LAB
             {   
                 app.model.Editar(selectedPostIts[0], app.ver);
                 app.editar.DataContext = selectedPostIts[0];
+
+                //switch(selectedPostIts[0].data.PeriodicidadeImportancia)
+                //{
+
+                //}
+
+                switch(selectedPostIts[0].data.Notificacao)
+                {
+                    case "Nada":
+                        break;
+                    case "Email":
+                        app.editar.email.IsChecked = true;
+                        break;
+                    case "Notificacao":
+                        app.editar.notificaçao.IsChecked = true;
+                        break;
+                    case "EmailNotificacao":
+                        app.editar.notificaçao.IsChecked = true;
+                        app.editar.email.IsChecked = true;
+                        break;
+                }
             }  
             else if (selectedPostItsFavoritos.Count > 0)
             {

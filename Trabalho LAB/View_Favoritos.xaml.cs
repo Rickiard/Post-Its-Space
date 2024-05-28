@@ -55,7 +55,7 @@ namespace Trabalho_LAB
         {
             foreach (Post_It post_It in favoritos)
             {
-                calendar.BlackoutDates.Add(new(DateTime.Parse(post_It.data.DataHoraFim)));
+                calendar.BlackoutDates.Add(new(DateTime.Parse(post_It.data.DataHoraAtual)));
             }
         }
 

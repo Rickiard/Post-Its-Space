@@ -54,6 +54,7 @@ namespace Trabalho_LAB
 
         private void Model_MudarCC()
         {
+            app.editar = new View_Editar();
             ccWindow.Content = app.editar.MainGrid;
         }
 
@@ -115,6 +116,10 @@ namespace Trabalho_LAB
 
         private void AtualizarCalendars()
         {
+            app.ver.calendar.BlackoutDates.Clear();
+            app.favoritos.calendar.BlackoutDates.Clear();
+            app.arquivo.calendar.BlackoutDates.Clear();
+
             app.ver.Model_AtualizarCalendario(app.ver.post_Its);
             app.favoritos.Model_AtualizarCalendarioFavoritos(app.favoritos.favoritos);
             app.arquivo.Model_AtualizarCalendarioArquivados(app.arquivo.arquivados);
@@ -180,7 +185,6 @@ namespace Trabalho_LAB
             btnRemover.BorderThickness = new Thickness(5);
             btnFavoritos.BorderThickness = new Thickness(0);
             btnArquivados.BorderThickness = new Thickness(0);
-            app.novo = new View_Novo();
             ccWindow.Content = app.remover.MainGrid;
         }
 
@@ -191,6 +195,7 @@ namespace Trabalho_LAB
             btnRemover.BorderThickness = new Thickness(0);
             btnFavoritos.BorderThickness = new Thickness(0);
             btnArquivados.BorderThickness = new Thickness(0);
+            app.novo = new View_Novo();
             ccWindow.Content = app.novo.MainGrid;
         }
 
@@ -212,7 +217,6 @@ namespace Trabalho_LAB
             btnRemover.BorderThickness = new Thickness(0);
             btnFavoritos.BorderThickness = new Thickness(0);
             btnArquivados.BorderThickness = new Thickness(5);
-            app.novo = new View_Novo();
             ccWindow.Content = app.arquivo.MainGrid;
         }
 
@@ -228,7 +232,6 @@ namespace Trabalho_LAB
             btnRemover.BorderThickness = new Thickness(0);
             btnFavoritos.BorderThickness = new Thickness(0);
             btnArquivados.BorderThickness = new Thickness(0);
-            app.novo = new View_Novo();
             ccWindow.Content = app.perfil.MainGrid;
             string[] dados = tbDados.Text.Split('\n');
             app.perfil.tbNome.Text = dados[0];
@@ -242,7 +245,6 @@ namespace Trabalho_LAB
             btnRemover.BorderThickness = new Thickness(0);
             btnFavoritos.BorderThickness = new Thickness(0);
             btnArquivados.BorderThickness = new Thickness(0);
-            app.novo = new View_Novo();
             ccWindow.Content = app.ver.MainGrid;
         }
 

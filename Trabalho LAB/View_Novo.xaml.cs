@@ -136,13 +136,13 @@ namespace Trabalho_LAB
                 if(Diaria.IsChecked == true)
                 {
                     if (email.IsChecked == true && notificaçao.IsChecked == true)
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Diaria - " + cbImportancia.Text, "EmailNotificacao");
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Diária - " + cbImportancia.Text, "EmailNotificacao");
                     else if (email.IsChecked == true)
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Diaria - " + cbImportancia.Text, "Email");
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Diária - " + cbImportancia.Text, "Email");
                     else if (notificaçao.IsChecked == true)
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Diaria - " + cbImportancia.Text, "Notificacao");
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Diária - " + cbImportancia.Text, "Notificacao");
                     else
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Diaria - " + cbImportancia.Text, "Nada");
+                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Diária - " + cbImportancia.Text, "Nada");
                 }
                 else if(Semanal.IsChecked == true)
                 {

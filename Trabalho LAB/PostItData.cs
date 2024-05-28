@@ -29,7 +29,22 @@ namespace Trabalho_LAB
             DataHoraInicio = _DataHoraInicio;
             DataHoraFim = _DataHoraFim;
             PeriodicidadeImportancia = _PeriodicidadeImportancia;
-            DataHoraAtual = DataHoraInicio;
+            
+            var PerIm = PeriodicidadeImportancia.Split(" - ");
+
+            switch(PerIm[0])
+            {
+                case "Uma vez":
+                    DataHoraAtual = DataHoraFim;
+                    break;
+                case "Diária":
+                    DataHoraAtual = DataHoraInicio;
+                    break;
+                case "Semanal":
+                    DataHoraAtual = DataHoraInicio;
+                    break;
+            }
+
             Notificacao = _Notificacao;
             Cor = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99));
         }

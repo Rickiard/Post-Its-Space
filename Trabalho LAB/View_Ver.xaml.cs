@@ -50,41 +50,52 @@ namespace Trabalho_LAB
             {
                 if(post == post_It)
                 {
-                    if (app.editar.Diaria.IsChecked == true)
+                    if (DateTime.Parse(app.editar.data_inicio.Text) > DateTime.Parse(app.editar.data_fim.Text))
                     {
-                        if (app.editar.email.IsChecked == true && app.editar.notificaçao.IsChecked == true)
-                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "EmailNotificacao");
-                        else if (app.editar.email.IsChecked == true)
-                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Email");
-                        else if (app.editar.notificaçao.IsChecked == true)
-                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Notificacao");
-                        else
-                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Nada");
-                    }
-                    else if (app.editar.Semanal.IsChecked == true)
-                    {
-                        if (app.editar.email.IsChecked == true && app.editar.notificaçao.IsChecked == true)
-                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "EmailNotificacao");
-                        else if (app.editar.email.IsChecked == true)
-                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Email");
-                        else if (app.editar.notificaçao.IsChecked == true)
-                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Notificacao");
-                        else
-                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Nada");
-                    }
-                    else
-                    {
-                        if (app.editar.email.IsChecked == true && app.editar.notificaçao.IsChecked == true)
-                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "EmailNotificacao");
-                        else if (app.editar.email.IsChecked == true)
-                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "Email");
-                        else if (app.editar.notificaçao.IsChecked == true)
-                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "Notificacao");
-                        else
-                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "Nada");
+                        MessageBox.Show("Intervalo Inválido!", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
                     }
 
-                    Atual = post;
+                    if (app.editar.cbImportancia.Text != "" && app.editar.cbEstado.Text != "" && app.editar.Titulo.Text != "" && app.editar.Nota.Text != "")
+                    {
+                        if (app.editar.Diaria.IsChecked == true)
+                        {
+                            if (app.editar.email.IsChecked == true && app.editar.notificaçao.IsChecked == true)
+                                postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "EmailNotificacao");
+                            else if (app.editar.email.IsChecked == true)
+                                postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Email");
+                            else if (app.editar.notificaçao.IsChecked == true)
+                                postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Notificacao");
+                            else
+                                postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Nada");
+                        }
+                        else if (app.editar.Semanal.IsChecked == true)
+                        {
+                            if (app.editar.email.IsChecked == true && app.editar.notificaçao.IsChecked == true)
+                                postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "EmailNotificacao");
+                            else if (app.editar.email.IsChecked == true)
+                                postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Email");
+                            else if (app.editar.notificaçao.IsChecked == true)
+                                postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Notificacao");
+                            else
+                                postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Nada");
+                        }
+                        else
+                        {
+                            if (app.editar.email.IsChecked == true && app.editar.notificaçao.IsChecked == true)
+                                postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "EmailNotificacao");
+                            else if (app.editar.email.IsChecked == true)
+                                postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "Email");
+                            else if (app.editar.notificaçao.IsChecked == true)
+                                postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "Notificacao");
+                            else
+                                postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "Nada");
+                        }
+
+                        Atual = post;
+                    }
+                    else
+                        MessageBox.Show("Itens necessários ao Post-It em falta.", "Falta de informação!", MessageBoxButton.OK, MessageBoxImage.Exclamation);
                 }
             }
 
@@ -211,7 +222,7 @@ namespace Trabalho_LAB
         {
             foreach (Post_It post_It in post_Its)
             {
-                calendar.BlackoutDates.Add(new (DateTime.Parse(post_It.data.DataHoraFim)));
+                calendar.BlackoutDates.Add(new (DateTime.Parse(post_It.data.DataHoraAtual)));
             }
         }
 
@@ -237,6 +248,7 @@ namespace Trabalho_LAB
             foreach (Post_It post_It in postIts)
             {
                 var cor = post_It.data.PeriodicidadeImportancia.Split(" - ")[1];
+
                 switch (cor)
                 {
                     case "Pouco Importante":

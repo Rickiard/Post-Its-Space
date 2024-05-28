@@ -26,7 +26,7 @@
         <TextBlock x:Name="Nota" Text="{Binding data.Nota}" FontSize="20" FontWeight="Bold" Foreground="Black" Margin="20,60,20,70" FontFamily="Bradley Hand ITC" TextWrapping="Wrap"  TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
         <!-- Date and Time -->
-        <TextBlock x:Name="tbDataHora" Text="{Binding data.DataHoraFim}" FontSize="16" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,236,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold"/>
+        <TextBlock x:Name="tbDataHora" Text="{Binding data.DataHoraAtual}" FontSize="16" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,236,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold"/>
 
         <!-- Additional Details -->
         <TextBlock x:Name="tbDados" Text="{Binding data.PeriodicidadeImportancia}" FontSize="16" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,257,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold"><Run Text="{Binding PeriodicidadeImportancia}"/><LineBreak/><Run/></TextBlock>
