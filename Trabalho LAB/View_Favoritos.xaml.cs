@@ -34,6 +34,82 @@ namespace Trabalho_LAB
             app.model.AplicarFiltroFavoritos += Model_AplicarFiltroFavoritos;
             app.model.AtualizarCalendarioFavoritos += Model_AtualizarCalendarioFavoritos;
             app.model.RemoverFromList += Model_RemoverFromList;
+            app.model.EditarPostItFavoritos += Model_EditarPostItFavoritos;
+        }
+
+        private void Model_EditarPostItFavoritos(Post_It post_It)
+        {
+            PostItData postItData = null;
+
+            if (DateTime.Parse(app.editar.data_inicio.Text) > DateTime.Parse(app.editar.data_fim.Text))
+            {
+                MessageBox.Show("Intervalo Inválido!", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (app.editar.cbImportancia.Text != "" && app.editar.cbEstado.Text != "" && app.editar.Titulo.Text != "" && app.editar.Nota.Text != "")
+            {
+                if (app.editar.Diaria.IsChecked == true)
+                {
+                    if (app.editar.email.IsChecked == true && app.editar.notificaçao.IsChecked == true)
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "★", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "EmailNotificacao");
+                    else if (app.editar.email.IsChecked == true)
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "★", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Email");
+                    else if (app.editar.notificaçao.IsChecked == true)
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "★", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Notificacao");
+                    else
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "★", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Nada");
+                }
+                else if (app.editar.Semanal.IsChecked == true)
+                {
+                    if (app.editar.email.IsChecked == true && app.editar.notificaçao.IsChecked == true)
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "★", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "EmailNotificacao");
+                    else if (app.editar.email.IsChecked == true)
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "★", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Email");
+                    else if (app.editar.notificaçao.IsChecked == true)
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "★", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Notificacao");
+                    else
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "★", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Nada");
+                }
+                else
+                {
+                    if (app.editar.email.IsChecked == true && app.editar.notificaçao.IsChecked == true)
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "★", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "EmailNotificacao");
+                    else if (app.editar.email.IsChecked == true)
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "★", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "Email");
+                    else if (app.editar.notificaçao.IsChecked == true)
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "★", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "Notificacao");
+                    else
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "★", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "Nada");
+                }
+            }
+            else
+                MessageBox.Show("Itens necessários ao Post-It em falta.", "Falta de informação!", MessageBoxButton.OK, MessageBoxImage.Exclamation);
+
+            List<Post_It> selectedPostIts = new List<Post_It>();
+
+            foreach (Post_It post in favoritos)
+            {
+                if (post_It.data.Id == post.data.Id)
+                {
+                    selectedPostIts.Add(post);
+                }
+            }
+
+            app.model.RemoverPostIts(selectedPostIts);
+
+            Post_It _post = new Post_It(postItData);
+
+            app.remover.post_Its.Add(_post);
+            favoritos.Add(_post);
+
+            app.remover.post_Its = app.model.OrdenarPostIts(app.remover.post_Its);
+            favoritos = app.model.OrdenarPostIts(favoritos);
+
+            app.remover.lbPostIts.ItemsSource = null;
+            app.remover.lbPostIts.ItemsSource = app.remover.post_Its;
+            lbPostItsFavoritos.ItemsSource = null;
+            lbPostItsFavoritos.ItemsSource = favoritos;
         }
 
         private void Model_RemoverFromList(List<Post_It> selecionados)

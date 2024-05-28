@@ -20,6 +20,10 @@ using System.Windows.Media.TextFormatting;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using Trabalho_LAB;
 using Xceed.Wpf.Toolkit.PropertyGrid.Attributes;
+using System.Security.Permissions;
+using System.IO;
+using System.Runtime.Serialization.Formatters.Binary;
+using System.Runtime.Serialization;
 
 namespace Trabalho_LAB
 {
@@ -47,6 +51,18 @@ namespace Trabalho_LAB
 
             this.data = Data;
             DataContext = Data;
+
+            btnFavorito.Content = "☆";
+        }
+
+        public Post_It(Post_It post_It)
+        {
+            app = App.Current as App;
+
+            InitializeComponent();
+
+            this.data = new PostItData(post_It.data);
+            DataContext = this.data;
 
             btnFavorito.Content = "☆";
         }
@@ -231,16 +247,44 @@ namespace Trabalho_LAB
             List<Post_It> selectedPostIts = app.ver.lbPostIts.SelectedItems.Cast<Post_It>().ToList();
 
             if (selectedPostIts.Count > 0)
-            {   
-                app.model.Editar(selectedPostIts[0], app.ver);
-                app.editar.DataContext = selectedPostIts[0];
+            {
+                Post_It post_It = new Post_It(selectedPostIts[0]);
 
-                //switch(selectedPostIts[0].data.PeriodicidadeImportancia)
-                //{
+                app.model.Editar(post_It, app.ver);
+                app.editar.DataContext = post_It;
 
-                //}
+                var PerIm = selectedPostIts[0].data.PeriodicidadeImportancia.Split(" - ");
 
-                switch(selectedPostIts[0].data.Notificacao)
+                switch (PerIm[0])
+                {
+                    case "Uma vez":
+                        app.editar.UmaVez.IsChecked = true;
+                        break;
+                    case "Diária":
+                        app.editar.Diaria.IsChecked = true;
+                        break;
+                    case "Semanal":
+                        app.editar.Semanal.IsChecked = true;
+                        break;
+                }
+
+                switch (PerIm[1])
+                {
+                    case "Pouco Importante":
+                        app.editar.cbImportancia.SelectedIndex = 3;
+                        break;
+                    case "Normal":
+                        app.editar.cbImportancia.SelectedIndex = 2;
+                        break;
+                    case "Importante":
+                        app.editar.cbImportancia.SelectedIndex = 1;
+                        break;
+                    case "Prioritária":
+                        app.editar.cbImportancia.SelectedIndex = 0;
+                        break;
+                }
+
+                switch (selectedPostIts[0].data.Notificacao)
                 {
                     case "Nada":
                         break;
@@ -255,11 +299,60 @@ namespace Trabalho_LAB
                         app.editar.email.IsChecked = true;
                         break;
                 }
-            }  
+            }
             else if (selectedPostItsFavoritos.Count > 0)
             {
-                app.model.Editar(selectedPostItsFavoritos[0], app.favoritos);
-                app.editar.DataContext = selectedPostItsFavoritos[0];
+                Post_It post_It = new Post_It(selectedPostItsFavoritos[0]);
+
+                app.model.Editar(post_It, app.favoritos);
+                app.editar.DataContext = post_It;
+
+                var PerIm = selectedPostItsFavoritos[0].data.PeriodicidadeImportancia.Split(" - ");
+
+                switch (PerIm[0])
+                {
+                    case "Uma vez":
+                        app.editar.UmaVez.IsChecked = true;
+                        break;
+                    case "Diária":
+                        app.editar.Diaria.IsChecked = true;
+                        break;
+                    case "Semanal":
+                        app.editar.Semanal.IsChecked = true;
+                        break;
+                }
+
+                switch (PerIm[1])
+                {
+                    case "Pouco Importante":
+                        app.editar.cbImportancia.SelectedIndex = 3;
+                        break;
+                    case "Normal":
+                        app.editar.cbImportancia.SelectedIndex = 2;
+                        break;
+                    case "Importante":
+                        app.editar.cbImportancia.SelectedIndex = 1;
+                        break;
+                    case "Prioritária":
+                        app.editar.cbImportancia.SelectedIndex = 0;
+                        break;
+                }
+
+                switch (selectedPostItsFavoritos[0].data.Notificacao)
+                {
+                    case "Nada":
+                        break;
+                    case "Email":
+                        app.editar.email.IsChecked = true;
+                        break;
+                    case "Notificacao":
+                        app.editar.notificaçao.IsChecked = true;
+                        break;
+                    case "EmailNotificacao":
+                        app.editar.notificaçao.IsChecked = true;
+                        app.editar.email.IsChecked = true;
+                        break;
+                }
             }
         }
     }
