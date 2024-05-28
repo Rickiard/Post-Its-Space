@@ -42,11 +42,8 @@ namespace Trabalho_LAB
         public event MetodosComListPostIt AtualizarCalendarioArquivados;
         public event MetodosComPostIt EditarPostIt;
         public event MetodosComPostIt EditarPostItFavoritos;
-        public event MetodosComPostIt EditarPostItArquivados;
         public event MetodosSemParametros MudarCC;
-        public event MetodosComViewVer MudarCCVer;
         public event MetodosComViewFavoritos MudarCCFavoritos;
-        public event MetodosComViewArquivados MudarCCArquivados;
 
         public string stringEmail()
         {
@@ -463,18 +460,8 @@ namespace Trabalho_LAB
         // Editar Post-Its
 
         public View_Ver ver = null;
-        public View_Arquivados arquivados = null;
         public View_Favoritos favoritos = null;
         public Post_It it;
-
-        public void Editar(Post_It postIt, View_Arquivados view)
-        {
-            if (MudarCC != null)
-                MudarCC();
-
-            it = postIt;
-            arquivados = view;
-        }
 
         public void Editar(Post_It postIt, View_Favoritos view)
         {
@@ -503,22 +490,12 @@ namespace Trabalho_LAB
                 if (MudarCCFavoritos != null)
                     MudarCCFavoritos(favoritos);
             }
-            else if (arquivados != null)
-            {
-                if (EditarPostIt != null)
-                    EditarPostItArquivados(it);
-                if (MudarCCArquivados != null)
-                    MudarCCArquivados(arquivados);
-            }
             else if (ver != null)
             {
                 if (EditarPostIt != null)
                     EditarPostIt(it);
-                if (MudarCCVer != null)
-                    MudarCCVer(ver);
                 if (cancelar != null)
                     cancelar();
-
             }
 
             if (AtualizarCores != null)
@@ -526,7 +503,6 @@ namespace Trabalho_LAB
 
             it = null;
             ver = null;
-            arquivados = null;
             favoritos = null;
         }
     }

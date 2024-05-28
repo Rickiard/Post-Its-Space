@@ -23,20 +23,12 @@ namespace Trabalho_LAB
 
         public View_Editar()
         {
+            app = App.Current as App;
+
             InitializeComponent();
 
-            app = App.Current as App;
-        }
-
-        private void cbEstado_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            PostItPreview.cbPostIt.SelectedItem = cbEstado.SelectedItem;
-        }
-
-        private void data_fim_ValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
-        {
-            PostItPreview.tbDataHora.Opacity = 1;
-            PostItPreview.tbDataHora.Text = data_fim.Text;
+            Titulo.MaxLength = 12;
+            Nota.MaxLength = 100;
         }
 
         private void Nota_TextChanged(object sender, TextChangedEventArgs e)
@@ -76,16 +68,16 @@ namespace Trabalho_LAB
 
             switch (cbImportancia.SelectedIndex)
             {
-                case 0:
+                case 3:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(144, 238, 144)); // Verde Claro
                     break;
-                case 1:
+                case 2:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99)); // Dourado/Amarelo Escuro
                     break;
-                case 2:
+                case 1:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(255, 255, 0)); // Amarelo
                     break;
-                case 3:
+                case 0:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(255, 165, 0)); // Laranja
                     break;
             }
@@ -123,46 +115,15 @@ namespace Trabalho_LAB
                 PostItPreview.tbDados.Text = "Uma vez - ";
         }
 
-        public View_Editar(Post_It postIt)
+        private void cbEstado_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            var PerIm = postIt.data.PeriodicidadeImportancia.Split(" - ");
+            PostItPreview.cbPostIt.SelectedItem = cbEstado.SelectedItem;
+        }
 
-            switch(PerIm[0])
-            {
-                case "Diária":
-                    Diaria.IsChecked = true;
-                    break;
-                case "Semanal":
-                    Semanal.IsChecked = true;
-                    break;
-            }
-
-            switch(PerIm[1])
-            {
-                case "Prioritária":
-                    cbImportancia.SelectedIndex = 0;
-                    break;
-                case "Importante":
-                    cbImportancia.SelectedIndex = 1;
-                    break;
-                case "Pouco Importante":
-                    cbImportancia.SelectedIndex = 3;
-                    break;
-            }
-
-            switch(postIt.data.Notificacao)
-            {
-                case "EmailNotificacao":
-                    email.IsChecked = true;
-                    notificaçao.IsChecked = true;
-                    break;
-                case "Email":
-                    email.IsChecked = true;
-                    break;
-                case "Notificacao":
-                    notificaçao.IsChecked = true;
-                    break;
-            }
+        private void data_fim_ValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
+        {
+            PostItPreview.tbDataHora.Opacity = 1;
+            PostItPreview.tbDataHora.Text = data_fim.Text;
         }
 
         private void btnAlterar_Click(object sender, RoutedEventArgs e)
@@ -172,7 +133,7 @@ namespace Trabalho_LAB
 
         private void btnCancelar_Click(object sender, RoutedEventArgs e)
         {
-            return;
+            app.model.Cancelar();
         }
     }
 }

@@ -36,6 +36,9 @@ namespace Trabalho_LAB
             app.model.AdicionarPostIt += Model_AdicionarPostIt;
             app.model.AplicarFiltro += Model_AplicarFiltro;
             app.model.EditarPostIt += Model_EditarPostIt;
+            app.model.AdicionarFavorito += Model_AdicionarFavorito;
+            app.model.RemoverFavorito += Model_RemoverFavorito;
+            app.model.AtualizarCalendario += Model_AtualizarCalendario;
         }
 
         private void Model_EditarPostIt(Post_It post_It)
@@ -85,9 +88,9 @@ namespace Trabalho_LAB
                 }
             }
 
-            Post_It novo = new Post_It(postItData);
+            List<Post_It> selectedPostIts = lbPostIts.SelectedItems.Cast<Post_It>().ToList();
 
-            Atual = novo;
+            selectedPostIts[0].DataContext = postItData;
         }
 
         private void Model_RemoverFavorito(Post_It post_It)
@@ -104,6 +107,7 @@ namespace Trabalho_LAB
 
         private void Model_AdicionarFavorito(Post_It post_It)
         {
+            calendar.BlackoutDates.Remove(new (DateTime.Parse(post_It.data.DataHoraAtual)));
             post_Its.Remove(post_It);
 
             lbPostIts.ItemsSource = null;

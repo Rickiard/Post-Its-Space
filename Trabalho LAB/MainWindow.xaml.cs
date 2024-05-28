@@ -49,6 +49,12 @@ namespace Trabalho_LAB
             app.model.AtualizarImagemPerfil += Model_AtualizarImagemPerfil;
             app.model.AtualizarDados += Model_AtualizarDados;
             app.model.QualCCWindow += Model_QualCCWindow;
+            app.model.MudarCC += Model_MudarCC;
+        }
+
+        private void Model_MudarCC()
+        {
+            ccWindow.Content = app.editar.MainGrid;
         }
 
         private bool Model_QualCCWindow(Grid grid)

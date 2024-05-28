@@ -61,6 +61,7 @@ namespace Trabalho_LAB
 
         private void Model_RemoverFavorito(Post_It post_It)
         {
+            calendar.BlackoutDates.Remove(new(DateTime.Parse(post_It.data.DataHoraAtual)));
             favoritos.Remove(post_It);
 
             lbPostItsFavoritos.ItemsSource = null;
