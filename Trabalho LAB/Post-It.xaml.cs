@@ -235,5 +235,16 @@ namespace Trabalho_LAB
             else if (selectedPostItsFavoritos.Count > 0)
                 app.model.Editar(selectedPostItsFavoritos[0], app.favoritos);
         }
+
+        private void btnEditar_Click(object sender, RoutedEventArgs e)
+        {
+            List<Post_It> selectedPostItsFavoritos = app.favoritos.lbPostItsFavoritos.SelectedItems.Cast<Post_It>().ToList();
+            List<Post_It> selectedPostIts = app.ver.lbPostIts.SelectedItems.Cast<Post_It>().ToList();
+
+            if(selectedPostIts.Count > 0)
+                app.model.Editar(selectedPostIts[0], app.ver);
+            else if(selectedPostItsFavoritos.Count > 0)
+                app.model.Editar(selectedPostItsFavoritos[0], app.favoritos);
+        }
     }
 }

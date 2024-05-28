@@ -35,9 +35,59 @@ namespace Trabalho_LAB
             app.model.AtualizarCores += Model_AtualizarCores;
             app.model.AdicionarPostIt += Model_AdicionarPostIt;
             app.model.AplicarFiltro += Model_AplicarFiltro;
-            app.model.AtualizarCalendario += Model_AtualizarCalendario;
-            app.model.AdicionarFavorito += Model_AdicionarFavorito;
-            app.model.RemoverFavorito += Model_RemoverFavorito;
+            app.model.EditarPostIt += Model_EditarPostIt;
+        }
+
+        private void Model_EditarPostIt(Post_It post_It)
+        {
+            PostItData postItData = null;
+            Post_It Atual; 
+
+            foreach(Post_It post in post_Its)
+            {
+                if(post == post_It)
+                {
+                    if (app.editar.Diaria.IsChecked == true)
+                    {
+                        if (app.editar.email.IsChecked == true && app.editar.notificaçao.IsChecked == true)
+                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "EmailNotificacao");
+                        else if (app.editar.email.IsChecked == true)
+                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Email");
+                        else if (app.editar.notificaçao.IsChecked == true)
+                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Notificacao");
+                        else
+                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Nada");
+                    }
+                    else if (app.editar.Semanal.IsChecked == true)
+                    {
+                        if (app.editar.email.IsChecked == true && app.editar.notificaçao.IsChecked == true)
+                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "EmailNotificacao");
+                        else if (app.editar.email.IsChecked == true)
+                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Email");
+                        else if (app.editar.notificaçao.IsChecked == true)
+                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Notificacao");
+                        else
+                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Nada");
+                    }
+                    else
+                    {
+                        if (app.editar.email.IsChecked == true && app.editar.notificaçao.IsChecked == true)
+                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "EmailNotificacao");
+                        else if (app.editar.email.IsChecked == true)
+                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "Email");
+                        else if (app.editar.notificaçao.IsChecked == true)
+                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "Notificacao");
+                        else
+                            postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Uma vez - " + app.editar.cbImportancia.Text, "Nada");
+                    }
+
+                    Atual = post;
+                }
+            }
+
+            Post_It novo = new Post_It(postItData);
+
+            Atual = novo;
         }
 
         private void Model_RemoverFavorito(Post_It post_It)

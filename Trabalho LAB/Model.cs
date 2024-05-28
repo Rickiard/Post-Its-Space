@@ -18,6 +18,7 @@ using System.Windows.Controls;
 using System.Windows;
 using System.Diagnostics;
 using Xceed.Wpf.Toolkit.PropertyGrid.Attributes;
+using System.Security.Cryptography.X509Certificates;
 
 namespace Trabalho_LAB
 {
