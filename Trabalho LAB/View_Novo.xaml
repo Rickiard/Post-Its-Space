@@ -1,0 +1,85 @@
+﻿<Window x:Class="Trabalho_LAB.View_Novo"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Trabalho_LAB"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        mc:Ignorable="d"
+        Title="Post-its Space" SizeToContent="WidthAndHeight" Height="960" Width="1920" ResizeMode="NoResize" WindowStyle="None" MaxHeight="4320" MaxWidth="7680" MinHeight="600" MinWidth="800">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="CustomStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid x:Name="MainGrid">
+        <Viewbox x:Name="vbRodape" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+            <Grid Height="120" Width="1920" Margin="0,20,20,20">
+                <Rectangle x:Name="rRodape" HorizontalAlignment="Center" Height="120" Stroke="Black" VerticalAlignment="Center" Width="1920" Fill="Black"/>
+                <Viewbox x:Name="vbButtonsRodape" HorizontalAlignment="Left" Height="70" Stretch="Fill" VerticalAlignment="Center" Width="1920">
+                    <Grid Height="70" Width="2300">
+                        <Button x:Name="btnCriar" Content="CRIAR" Margin="2100,0,0,0" Background="Green" Style="{StaticResource button}" Click="btnCriar_Click"/>
+                        <Button x:Name="btnCancelar" Content="CANCELAR" Margin="50,0,0,0" Background="#FF505050" Style="{StaticResource button}" Click="btnCancelar_Click"/>
+                    </Grid>
+                </Viewbox>
+            </Grid>
+        </Viewbox>
+        <ScrollViewer Margin="0,0,0,120">
+        <Viewbox Stretch="UniformToFill">
+            <Grid Margin="0,0,0,0">
+                <local:Post_It x:Name="PostItPreview" Width="300" Height="300" Margin="1500,250,376,721">
+                    <local:Post_It.RenderTransform>
+                        <ScaleTransform ScaleX="2" ScaleY="2"/>
+                    </local:Post_It.RenderTransform>
+
+                    <!-- Vinculando a visibilidade dos componentes -->
+                    <local:Post_It.CbPostItVisibility>
+                        <Visibility>Collapsed</Visibility>
+                    </local:Post_It.CbPostItVisibility>
+                    <local:Post_It.BtnEditarVisibility>
+                        <Visibility>Collapsed</Visibility>
+                    </local:Post_It.BtnEditarVisibility>
+                </local:Post_It>
+                <TextBox x:Name="Titulo" HorizontalAlignment="Left" Margin="147,200,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="514" Height="78" FontSize="60" FontFamily="Bradley Hand ITC" TextChanged="Titulo_TextChanged"/>
+                <TextBox x:Name="Nota" HorizontalAlignment="Left" Margin="147,350,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="1028" Height="81" FontSize="60" FontFamily="Bradley Hand ITC" TextChanged="Nota_TextChanged"/>
+                <xctk:DateTimePicker x:Name="data_inicio" HorizontalAlignment="Left" Margin="150,500,0,0" VerticalAlignment="Top" Text="Data" FontSize="20" FontFamily="Bradley Hand ITC" Opacity="0.5">
+                    <xctk:DateTimePicker.LayoutTransform>
+                        <ScaleTransform ScaleX="2.2" ScaleY="2.2" />
+                    </xctk:DateTimePicker.LayoutTransform>
+                </xctk:DateTimePicker>
+                <xctk:DateTimePicker x:Name="data_fim" HorizontalAlignment="Left" Margin="800,500,0,0" VerticalAlignment="Top" Text="Data"  FontSize="20" FontFamily="Bradley Hand ITC" Opacity="0.5" ValueChanged="data_fim_ValueChanged">
+                    <xctk:DateTimePicker.LayoutTransform>
+                        <ScaleTransform ScaleX="2.2" ScaleY="2.2" />
+                    </xctk:DateTimePicker.LayoutTransform>
+                </xctk:DateTimePicker>
+                <RadioButton GroupName="periodicidade" x:Name="Diaria" Content="Diaria" HorizontalAlignment="Left" Margin="340,650,0,0" VerticalAlignment="Top" Height="46" Width="133" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center" Checked="Diaria_Checked"/>
+                <RadioButton GroupName="periodicidade" x:Name="Semanal" Content="Semanal" HorizontalAlignment="Left" Margin="490,650,0,0" VerticalAlignment="Top" Height="46" Width="179" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center" Checked="Semanal_Checked"/>
+                <RadioButton GroupName="periodicidade" x:Name="UmaVez" Content="Uma vez" HorizontalAlignment="Left" Margin="150,650,0,0" VerticalAlignment="Top" Height="46" Width="179" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center" Checked="UmaVez_Checked" IsChecked="True"/>
+                <TextBlock Margin="150,590,0,0" Style="{StaticResource Titulo}" Text="Periodicidade:" Width="229"/>
+                <TextBlock Margin="150,450,0,0" Text="De:" Width="57" Style="{StaticResource Titulo}"/>
+                <TextBlock Margin="800,450,0,0" Width="auto" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Até"/><Run Text=":"/></TextBlock>
+                <TextBlock Margin="150,150,0,0" Width="123" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Titulo"/><Run Text=":"/></TextBlock>
+                <TextBlock Margin="150,300,0,0" Width="123" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Nota"/><Run Text=":"/></TextBlock>
+                <TextBlock Margin="150,710,0,0" Width="400" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Nivel de Importância:"/></TextBlock>
+                <TextBlock Margin="150,840,0,0"  Width="351" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Estado"/><Run Text=":"/></TextBlock>
+                <TextBlock Margin="150,970,0,0"  Width="351" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Lembrete"/><Run Text=":"/></TextBlock>
+                <ComboBox x:Name="cbImportancia" HorizontalAlignment="Left" FontFamily="Bradley Hand ITC" Margin="150,765,0,0" VerticalAlignment="Top" Width="444" Height="50" FontSize="30" SelectionChanged="ComboBox_SelectionChanged" SelectedIndex="2">
+                    <ComboBoxItem Content="Prioritária"/>
+                    <ComboBoxItem Content="Importante"/>
+                    <ComboBoxItem Content="Normal"/>
+                    <ComboBoxItem Content="Pouco Importante"/>
+                </ComboBox>
+                <ComboBox x:Name="cbEstado" HorizontalAlignment="Left" Margin="150,890,0,0" FontFamily="Bradley Hand ITC" VerticalAlignment="Top" Width="444" Height="50" FontSize="30" SelectionChanged="cbEstado_SelectionChanged" SelectedIndex="0">
+                    <ComboBoxItem Content="Por Iniciar"/>
+                    <ComboBoxItem Content="Em Execução"/>
+                    <ComboBoxItem Content="Terminada"/>
+                </ComboBox>
+                <CheckBox x:Name="email" Content="Email" HorizontalAlignment="Left" Margin="137,1030,0,0" VerticalAlignment="Top" Height="46" Width="133" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center"/>
+                    <CheckBox x:Name="notificaçao" Content="Notificação" HorizontalAlignment="Left" Margin="352,1030,0,0" VerticalAlignment="Top" Height="46" Width="210" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center"/>
+                </Grid>
+        </Viewbox>
+        </ScrollViewer>
+    </Grid>
+</Window>

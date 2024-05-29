@@ -4,7 +4,6 @@
              xmlns:local="clr-namespace:Trabalho_LAB"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-
         <Style x:Key="button" TargetType="{x:Type Button}">
             <Setter Property="HorizontalAlignment" Value="Left"/>
             <Setter Property="VerticalAlignment" Value="Top"/>
@@ -62,16 +61,13 @@
                 </Setter.Value>
             </Setter>
         </Style>
-
         <Style x:Key="Titulo" TargetType="{x:Type TextBlock}">
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="FontFamily" Value="Script MT Bold"/>
+            <Setter Property="FontFamily" Value="Bradley Hand ITC"/>
             <Setter Property="Height" Value="47"/>
             <Setter Property="FontSize" Value="40"/>
             <Setter Property="VerticalAlignment" Value="Top"/>
             <Setter Property="HorizontalAlignment" Value="Left"/>
-
         </Style>
-
     </Application.Resources>
 </Application>

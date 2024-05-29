@@ -5,67 +5,57 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Trabalho_LAB"
         mc:Ignorable="d"
-        Title="Post-its Space" SizeToContent="WidthAndHeight" Height="1080" Width="1920" ResizeMode="NoResize" WindowStyle="SingleBorderWindow" MaxHeight="4320" MaxWidth="7680" MinHeight="600" MinWidth="800">
-    <ScrollViewer>
-        <Grid x:Name="MainGrid">
-            <Viewbox x:Name="vbCabecalho" HorizontalAlignment="Center" VerticalAlignment="Top">
-                <Grid Height="120" Width="1920">
-                    <Rectangle x:Name="rCabecalho" HorizontalAlignment="Center" Height="120" Stroke="Black" VerticalAlignment="Center" Width="1920" Fill="Black"/>
-                    <Image HorizontalAlignment="Left" Height="80" Margin="28,16,0,0" VerticalAlignment="Top" Width="80">
-                        <Image.Clip>
-                            <EllipseGeometry Center="40,40" RadiusX="40" RadiusY="40"/>
-                        </Image.Clip>
-                    </Image>
-                    <TextBlock HorizontalAlignment="Left" Margin="140,40,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="White" RenderTransformOrigin="0.809,0.436"><Run Text="João Pacheco"/><LineBreak/><Run Text="joaopacheco@outlook.pt"/></TextBlock>
-                    <Viewbox x:Name="vbButtons" HorizontalAlignment="Left" Height="70" Stretch="Fill" VerticalAlignment="Center" Width="1457" Margin="350,0,0,0">
-                        <Grid Height="69.860000000000014" Width="1456.8866666666668">
-                            <Button x:Name="btnVer" Content="Ver Post-its" Margin="0,0,0,0" Background="#FF505050" BorderBrush="#FFACACAC" BorderThickness="5" Style="{StaticResource button}"/>
-                            <Button x:Name="btnNovo" Content="Novo Post-it" Margin="300,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
-                            <Button x:Name="btnRemover" Content="Remover Post-it" Margin="600,0,0,0" Background="#FF0000" Style="{StaticResource button}"/>
-                            <Button x:Name="btnFavoritos" Content="Favoritos" Margin="980,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
-                            <Button x:Name="btnArquivados" Content="Arquivados" Margin="1220,0,0,0" Background="#FF505050" Style="{StaticResource button}"/>
-                        </Grid>
-                    </Viewbox>
-                    <local:Post_It Width="600" Height="600" Margin="1207,310,113,-790"/>
+        Title="Post-its Space" SizeToContent="WidthAndHeight" Height="1080" Width="1920" ResizeMode="NoResize" WindowStyle="None" MinHeight="600" MinWidth="800" Closed="Window_Closing" WindowState="Maximized" Loaded="Window_Loaded">
+    <Grid x:Name="MainGrid">
+        <ContentControl x:Name="ccWindow" Height="auto" Width="auto" MinHeight="600" MinWidth="800">
+            <Viewbox x:Name="vbCorpo" Stretch="Uniform">
+                <Grid x:Name="gCorpo" Height="1080" Width="1920" VerticalAlignment="Top">
+                    <ScrollViewer Margin="50,180,10,180">
+                        <ListBox x:Name="lbPostIts" Margin="0,0,500,0" BorderBrush="{x:Null}" Foreground="{x:Null}" Background="{x:Null}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <local:Post_It Margin="10"/>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </ScrollViewer>
+                    <TextBlock x:Name="tbData" HorizontalAlignment="Left" TextWrapping="Wrap" Text="" VerticalAlignment="Top" FontSize="25" FontFamily="Bradley Hand ITC" FontWeight="Bold" Margin="20,120,0,0" Width="auto"/>
+                    <Calendar Width="300" HorizontalAlignment="Left" Margin="1500,200,-100,500" FontFamily="Bradley Hand ITC">
+                        <Calendar.RenderTransform>
+                            <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                        </Calendar.RenderTransform>
+                    </Calendar>
+                    <local:panel_lateral x:Name="plFiltros" Margin="1400,-300,150,447">
+                        <local:panel_lateral.RenderTransform>
+                            <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
+                        </local:panel_lateral.RenderTransform>
+                    </local:panel_lateral>
                 </Grid>
             </Viewbox>
-            <TextBlock x:Name="tbData" HorizontalAlignment="Left" Margin="20,100,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" FontSize="25" FontFamily="Bradley Hand ITC" FontWeight="Bold" Height="208"/>
-            <TextBox x:Name="Titulo" HorizontalAlignment="Left" Margin="147,230,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="514" Height="78" FontSize="60" FontFamily="Bradley Hand ITC"/>
-            <TextBox x:Name="Nota" HorizontalAlignment="Left" Margin="147,384,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="513" Height="81" FontSize="60" FontFamily="Bradley Hand ITC" TextChanged="Nota_TextChanged"/>
-            <TextBox x:Name="data_inicio" HorizontalAlignment="Left" Margin="147,532,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="145" Height="78" Text="Data" TextAlignment="Center" FontSize="60" FontFamily="Gabriola" Opacity="0.5"/>
-            <TextBox x:Name="hora_inicio" HorizontalAlignment="Left" Margin="323,532,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="146" Height="78" Text="Hora" TextAlignment="Center" FontSize="60" FontFamily="Gabriola" Opacity="0.5"/>
-            <TextBox x:Name="data_fim" HorizontalAlignment="Left" Margin="537,532,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="145" Height="78" Text="Data" TextAlignment="Center" FontSize="60" FontFamily="Gabriola" Opacity="0.5"/>
-            <TextBox x:Name="hora_fim" HorizontalAlignment="Left" Margin="719,532,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="145" Height="78" Text="Hora" TextAlignment="Center" FontSize="60" FontFamily="Gabriola" Opacity="0.5"/>
-            <Button x:Name="segunda" Content="S" Margin="137,719,0,0" Style="{StaticResource periodicidade}"/>
-            <Button x:Name="terça" Content="T" Margin="211,719,0,0" Style="{StaticResource periodicidade}"/>
-            <Button x:Name="quarta" Content="Q" Margin="287,719,0,0" Style="{StaticResource periodicidade}"/>
-            <Button x:Name="quinta" Content="Q" Margin="366,719,0,0" Style="{StaticResource periodicidade}"/>
-            <Button x:Name="sexta" Content="S" Margin="440,719,0,0" Style="{StaticResource periodicidade}"/>
-            <Button x:Name="sabado" Content="S" Margin="514,719,0,0" Style="{StaticResource periodicidade}"/>
-            <Button x:Name="domingo" Content="D" Margin="592,719,0,0" Style="{StaticResource periodicidade}"/>
-            <RadioButton GroupName="periodicidade" x:Name="Diaria" Content="Diaria" HorizontalAlignment="Left" Margin="137,799,0,0" VerticalAlignment="Top" Height="46" Width="133" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
-            <RadioButton GroupName="periodicidade" x:Name="Semanal" Content="Semanal" HorizontalAlignment="Left" Margin="352,799,0,0" VerticalAlignment="Top" Height="46" Width="179" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
-            <TextBlock Margin="147,652,0,0" Style="{StaticResource Titulo}" Text="Periodicidade:" Width="229"/>
-            <TextBlock Margin="147,479,0,0" Text="De:" Width="57" Style="{StaticResource Titulo}"/>
-            <TextBlock Margin="537,479,0,0" Width="62" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="até"/><Run Text=":"/></TextBlock>
-            <TextBlock Margin="147,177,0,0" Width="123" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Titulo"/><Run Text=":"/></TextBlock>
-            <TextBlock Margin="147,331,0,0" Width="123" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Nota"/><Run Text=":"/></TextBlock>
-            <TextBlock Margin="147,882,0,0" Width="351" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Nivel de importancia"/><Run Text=":"/></TextBlock>
-            <TextBlock Margin="147,1006,0,0"  Width="351" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Estado"/><Run Text=":"/></TextBlock>
-            <TextBlock Margin="147,1130,0,0"  Width="351" Style="{StaticResource Titulo}"><Run Language="pt-pt" Text="Lembrete"/><Run Text=":"/></TextBlock>
-            <ComboBox HorizontalAlignment="Left" Margin="147,935,0,0" VerticalAlignment="Top" Width="444" Height="41" FontSize="30">
-                <ComboBoxItem Content="Pouco Importante"/>
-                <ComboBoxItem Content="Normal"/>
-                <ComboBoxItem Content="Importante"/>
-                <ComboBoxItem Content="Prioritaria"/>
-            </ComboBox>
-            <ComboBox HorizontalAlignment="Left" Margin="147,1059,0,0" VerticalAlignment="Top" Width="444" Height="41" FontSize="30">
-                <ComboBoxItem Content="Por Iniciar"/>
-                <ComboBoxItem Content="Em Execução"/>
-                <ComboBoxItem Content="Concluida"/>
-            </ComboBox>
-            <RadioButton GroupName="email" x:Name="email" Content="Email" HorizontalAlignment="Left" Margin="137,1183,0,0" VerticalAlignment="Top" Height="46" Width="133" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
-            <RadioButton GroupName="notificacao" x:Name="notificaçao" Content="Notificação" HorizontalAlignment="Left" Margin="352,1183,0,0" VerticalAlignment="Top" Height="46" Width="210" FontSize="40" FontFamily="Bradley Hand ITC" Checked="RadioButton_Checked" VerticalContentAlignment="Center"/>
-        </Grid>
-    </ScrollViewer>
+        </ContentControl>
+        <Viewbox x:Name="vbCabecalho" HorizontalAlignment="Center" VerticalAlignment="Top">
+            <Grid Height="120" Width="1920">
+                <Rectangle x:Name="rCabecalho" HorizontalAlignment="Center" Height="120" Stroke="Black" VerticalAlignment="Center" Width="1920" Fill="Black"/>
+                <Button x:Name="iFoto" HorizontalAlignment="Left" Height="80" Margin="28,16,0,0" VerticalAlignment="Top" Width="80" BorderBrush="{x:Null}" Click="iFoto_Click" Foreground="{x:Null}" Background="{x:Null}">
+                    <EllipseGeometry Center="40,40" RadiusX="40" RadiusY="40"/>
+                </Button>
+                <TextBlock x:Name="tbDados" HorizontalAlignment="Left" Margin="140,40,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="White" RenderTransformOrigin="0.809,0.436"/>
+                <Viewbox x:Name="vbButtons" HorizontalAlignment="Left" Height="70" Stretch="Fill" VerticalAlignment="Center" Width="1457" Margin="350,0,0,0">
+                    <Grid Height="69.860000000000014" Width="1456.8866666666668">
+                        <Button x:Name="btnVer" Content="Ver Post-its" Margin="0,0,0,0" Background="#FF505050" BorderBrush="#FFACACAC" BorderThickness="5" Style="{StaticResource button}" Click="btnVer_Click"/>
+                        <Button x:Name="btnNovo" Content="Novo Post-it" Margin="300,0,0,0" Background="#FF505050" BorderBrush="#FFACACAC" Style="{StaticResource button}" Click="btnNovo_Click"/>
+                        <Button x:Name="btnRemover" Content="Remover Post-it" Margin="600,0,0,0" Background="#FF0000" BorderBrush="#FFACACAC" Style="{StaticResource button}" Click="btnRemover_Click"/>
+                        <Button x:Name="btnFavoritos" Content="Favoritos" Margin="980,0,0,0" Background="#FF505050" BorderBrush="#FFACACAC" Style="{StaticResource button}" Click="btnFavoritos_Click"/>
+                        <Button x:Name="btnArquivados" Content="Arquivados" Margin="1220,0,0,0" Background="#FF505050" BorderBrush="#FFACACAC" Style="{StaticResource button}" Click="btnArquivados_Click"/>
+                        <Button Content="X" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-20,-90,0" Click="Button_Click" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="Red"  FontSize="20" FontFamily="Bradley Hand ITC"/>
+                    </Grid>
+                </Viewbox>
+            </Grid>
+        </Viewbox>
+    </Grid>
 </Window>

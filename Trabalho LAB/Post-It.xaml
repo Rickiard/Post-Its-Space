@@ -5,23 +5,30 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Trabalho_LAB"
              mc:Ignorable="d" 
-             d:DesignHeight="600" d:DesignWidth="600" Width="600" Height="600">
-    <Grid Background="#FFFFFF99">
+             d:DesignHeight="300" d:DesignWidth="300" Width="300" Height="300" Focusable="True">
+    <Grid x:Name="background" Background="{Binding data.Cor}">
         <!-- Icon (Square) -->
-        <Rectangle HorizontalAlignment="Left" Height="100" Stroke="Black" VerticalAlignment="Top" Width="600" Fill="Black" Opacity="0.2"/>
+        <Rectangle x:Name="cabecalho" HorizontalAlignment="Left" Height="50" Stroke="Black" VerticalAlignment="Top" Width="300" Fill="Black" Opacity="0.2"/>
 
-        <TextBlock x:Name="tbTitulo" Text="Título" FontSize="64" FontWeight="Bold" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,17,0,0" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
+        <ComboBox x:Name="cbPostIt" SelectedIndex="{Binding data.Estado}" Width="100" Height="20" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,15,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold" Visibility="{Binding CbPostItVisibility, RelativeSource={RelativeSource AncestorType=UserControl}}" SelectionChanged="cbPostIt_SelectionChanged">
+            <ComboBoxItem Content="Por Iniciar"/>
+            <ComboBoxItem Content="Em Execução"/>
+            <ComboBoxItem Content="Terminada"/>
+        </ComboBox>
 
-        <TextBlock Text="☆" FontSize="70" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,10,0"/>
+        <TextBlock x:Name="tbTitulo" Text="{Binding data.Titulo}" FontSize="16" FontWeight="Bold" Foreground="Black" VerticalAlignment="Top" Margin="120,17,80,0" FontFamily="Bradley Hand ITC" Opacity="1"/>
 
+        <Button x:Name="btnFavorito" Content="{Binding data.Favorito}" FontSize="30" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,10,0" Background="{x:Null}" BorderBrush="{x:Null}" Click="Button_Click" Visibility="{Binding BtnFavoritoVisibility, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+
+        <Button x:Name="btnEditar" Content="✎" FontSize="30" Foreground="Black" HorizontalAlignment="Right" Margin="0,1,41,0" VerticalAlignment="Top" BorderBrush="{x:Null}" Background="{x:Null}" Visibility="{Binding BtnEditarVisibility, RelativeSource={RelativeSource AncestorType=UserControl}}" Click="btnEditar_Click"/>
 
         <!-- "Pagar Propinas" Text -->
-        <TextBlock x:Name="Nota" Text="Nota" FontSize="60" FontWeight="Bold" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Bradley Hand ITC" Opacity="0.5"/>
+        <TextBlock x:Name="Nota" Text="{Binding data.Nota}" FontSize="20" FontWeight="Bold" Foreground="Black" Margin="20,60,20,70" FontFamily="Bradley Hand ITC" TextWrapping="Wrap"  TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
         <!-- Date and Time -->
-        <TextBlock x:Name="tbDataHora" Text="Data - Hora" FontSize="32" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,536,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold" Opacity="0.5"/>
+        <TextBlock x:Name="tbDataHora" Text="{Binding data.DataHoraAtual}" FontSize="16" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,236,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold"/>
 
         <!-- Additional Details -->
-        <TextBlock x:Name="tbDados" Text="Periodiciodade - Importância - Estado" FontSize="32" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,557,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold" Opacity="0.5"/>
+        <TextBlock x:Name="tbDados" Text="{Binding data.PeriodicidadeImportancia}" FontSize="16" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,257,0,0" FontFamily="Bradley Hand ITC" FontWeight="Bold"><Run Text="{Binding PeriodicidadeImportancia}"/><LineBreak/><Run/></TextBlock>
     </Grid>
 </UserControl>
