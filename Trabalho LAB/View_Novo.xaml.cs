@@ -70,15 +70,56 @@ namespace Trabalho_LAB
             {
                 case 3:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(144, 238, 144)); // Verde Claro
+                    if (email != null)
+                    {
+                        email.IsChecked = false;
+                        email.IsEnabled = true;
+                    }
+                    if (notificaçao != null)
+                    {
+                        notificaçao.IsChecked = false;
+                        notificaçao.IsEnabled = true;
+                    }
+
                     break;
                 case 2:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99)); // Dourado/Amarelo Escuro
+                    if (email != null)
+                    {
+                        email.IsChecked = false;
+                        email.IsEnabled = true;
+                    }
+                    if (notificaçao != null)
+                    {
+                        notificaçao.IsChecked = false;
+                        notificaçao.IsEnabled = true;
+                    }
                     break;
                 case 1:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(255, 255, 0)); // Amarelo
+                    if (email != null)
+                    {
+                        email.IsChecked = false;
+                        email.IsEnabled = true;
+                    }
+                    if (notificaçao != null)
+                    {
+                        notificaçao.IsChecked = false;
+                        notificaçao.IsEnabled = true;
+                    }
                     break;
                 case 0:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(255, 165, 0)); // Laranja
+                    if (email != null)
+                    {
+                        email.IsChecked = true;
+                        email.IsEnabled = false;
+                    }
+                    if (notificaçao != null)
+                    {
+                        notificaçao.IsChecked = true;
+                        notificaçao.IsEnabled = false;
+                    }
                     break; 
             }
 
