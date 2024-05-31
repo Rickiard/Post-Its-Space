@@ -20,6 +20,7 @@ using System.Diagnostics;
 using Xceed.Wpf.Toolkit.PropertyGrid.Attributes;
 using System.Security.Cryptography.X509Certificates;
 using System.Net.Mail;
+using System.Net;
 
 namespace Trabalho_LAB
 {
@@ -71,6 +72,34 @@ namespace Trabalho_LAB
 
             return email;
         }
+        
+        public void SendMail(string email)
+        {
+            string fromMail = "glcpon87@gmail.com";
+            string fromPassword = "";
+
+            MailMessage message = new MailMessage();
+            message.From = new MailAddress(fromMail);
+            message.Subject = "Teste De Mail";
+            message.To.Add(new MailAddress("glcpon87@gmail.com"));
+            message.Body = "<html><body> Teste Body </body></html>";
+            message.IsBodyHtml= true;
+
+            using (var smtpClient = new SmtpClient("smtp.gmail.com", 587))
+            {
+               /* Port = 587,
+                Credentials = new NetworkCredential(fromMail, fromPassword),
+                EnableSsl = true,*/ 
+
+                smtpClient.Credentials = new NetworkCredential(fromMail, fromPassword);
+                smtpClient.EnableSsl = true;
+                smtpClient.Send(message);
+            };
+
+           /* SmtpClient.Send(message);*/
+
+        }
+
 
         public void Cancelar()
         {
@@ -512,9 +541,9 @@ namespace Trabalho_LAB
         }
     }
 
-    public void Mail()
+    /*public void Mail()
     {
         
         
-    }
+    }*/
 }
