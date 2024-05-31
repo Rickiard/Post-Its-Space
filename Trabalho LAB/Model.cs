@@ -157,11 +157,13 @@ namespace Trabalho_LAB
                     {
                         writer.WriteStartElement("PostItData", "clr-namespace:Trabalho_LAB;assembly=Trabalho LAB");
 
+                        writer.WriteAttributeString("Id", post_It.data.Id.ToString());
                         writer.WriteAttributeString("Titulo", post_It.data.Titulo);
                         writer.WriteAttributeString("Nota", post_It.data.Nota);
                         writer.WriteAttributeString("Estado", post_It.data.Estado.ToString());
                         writer.WriteAttributeString("Favorito", post_It.data.Favorito);
                         writer.WriteAttributeString("DataHoraInicio", post_It.data.DataHoraInicio);
+                        writer.WriteAttributeString("DataHoraAtual", post_It.data.DataHoraAtual);
                         writer.WriteAttributeString("DataHoraFim", post_It.data.DataHoraFim);
                         writer.WriteAttributeString("PeriodicidadeImportancia", post_It.data.PeriodicidadeImportancia);
                         writer.WriteAttributeString("Notificacao", post_It.data.Notificacao);
@@ -259,18 +261,20 @@ namespace Trabalho_LAB
                                 if (reader.NodeType == XmlNodeType.Element && reader.LocalName == "PostItData" && reader.NamespaceURI == namespaceURI)
                                 {
                                     // Ler os atributos
+                                    string id = reader.GetAttribute("Id");
                                     string titulo = reader.GetAttribute("Titulo");
                                     string nota = reader.GetAttribute("Nota");
                                     string estadoStr = reader.GetAttribute("Estado");
                                     string favorito = reader.GetAttribute("Favorito");
                                     string dataHoraInicio = reader.GetAttribute("DataHoraInicio");
+                                    string dataHoraAtual = reader.GetAttribute("DataHoraAtual");
                                     string dataHoraFim = reader.GetAttribute("DataHoraFim");
                                     string periodicidadeImportancia = reader.GetAttribute("PeriodicidadeImportancia");
                                     string notificacao = reader.GetAttribute("Notificacao");
 
                                     // Validar os atributos
-                                    if (titulo == null || nota == null || !int.TryParse(estadoStr, out int estado) ||
-                                        favorito == null || dataHoraInicio == null || dataHoraFim == null ||
+                                    if (id == null || titulo == null || nota == null || !int.TryParse(estadoStr, out int estado) ||
+                                        favorito == null || dataHoraInicio == null || dataHoraAtual == null || dataHoraFim == null ||
                                         periodicidadeImportancia == null || notificacao == null)
                                     {
                                         MessageBox.Show("Atributo inválido encontrado no elemento PostItData."); // Debug
@@ -278,7 +282,7 @@ namespace Trabalho_LAB
                                     }
 
                                     // Carregar Post-Its
-                                    PostItData data = new PostItData(titulo, nota, estado, favorito, dataHoraInicio, dataHoraFim, periodicidadeImportancia, notificacao);
+                                    PostItData data = new PostItData(id, titulo, nota, estado, favorito, dataHoraInicio, dataHoraAtual, dataHoraFim, periodicidadeImportancia, notificacao);
                                     postIts.Add(new Post_It(data));
                                     // MessageBox.Show("Post_It adicionado: " + titulo); // Debug
                                 }

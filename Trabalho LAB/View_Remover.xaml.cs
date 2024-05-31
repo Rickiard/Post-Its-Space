@@ -43,6 +43,9 @@ namespace Trabalho_LAB
             // Remova os itens selecionados da fonte de dados (se post_Its é a fonte de dados)
             foreach (var postItToRemove in selecionados)
             {
+                postItToRemove.BtnEditarVisibility = Visibility.Collapsed;
+                postItToRemove.BtnFavoritoVisibility = Visibility.Collapsed;
+                postItToRemove.IsEnabled = false;
                 post_Its.Remove(postItToRemove);
             }
 
