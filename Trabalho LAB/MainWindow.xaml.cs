@@ -50,6 +50,12 @@ namespace Trabalho_LAB
             app.model.AtualizarDados += Model_AtualizarDados;
             app.model.QualCCWindow += Model_QualCCWindow;
             app.model.MudarCC += Model_MudarCC;
+            app.model.MudarCCFavoritos += Model_MudarCCFavoritos;
+        }
+
+        private void Model_MudarCCFavoritos(View_Favoritos favoritos)
+        {
+            ccWindow.Content = app.favoritos.MainGrid;
         }
 
         private void Model_MudarCC()
