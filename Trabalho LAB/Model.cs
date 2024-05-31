@@ -19,6 +19,7 @@ using System.Windows;
 using System.Diagnostics;
 using Xceed.Wpf.Toolkit.PropertyGrid.Attributes;
 using System.Security.Cryptography.X509Certificates;
+using System.Net.Mail;
 
 namespace Trabalho_LAB
 {
@@ -509,5 +510,11 @@ namespace Trabalho_LAB
             ver = null;
             favoritos = null;
         }
+    }
+
+    public void Mail()
+    {
+        
+        
     }
 }
