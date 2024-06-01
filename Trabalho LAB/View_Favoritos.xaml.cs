@@ -114,13 +114,16 @@ namespace Trabalho_LAB
 
         private void Model_RemoverFromList(List<Post_It> selecionados)
         {
-            // Remova os itens selecionados da fonte de dados (se post_Its é a fonte de dados)
             foreach (var postItToRemove in selecionados)
             {
-                postItToRemove.BtnEditarVisibility = Visibility.Visible;
-                postItToRemove.BtnFavoritoVisibility = Visibility.Visible;
-                postItToRemove.IsEnabled = true;
-                favoritos.Remove(postItToRemove);
+                foreach (var post in favoritos)
+                {
+                    if (post.data.Id == postItToRemove.data.Id)
+                    {
+                        favoritos.Remove(post);
+                        break;
+                    }
+                }
             }
 
             lbPostItsFavoritos.ItemsSource = null;

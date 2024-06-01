@@ -241,7 +241,10 @@ namespace Trabalho_LAB
             {
                 if (item.data.Estado != 2)
                 {
-                    app.model.Adicionar(item.data);
+                    if (item.data.Favorito == "★")
+                        app.model.AdicionarDesarquivarFavorito(item.data);
+                    else
+                        app.model.AdicionarDesarquivarVer(item.data);
 
                     app.arquivo.arquivados.Remove(item);
 

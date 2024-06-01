@@ -304,6 +304,12 @@ namespace Trabalho_LAB
 
         private void Model_AdicionarPostIt(Post_It post_It)
         {
+            foreach(Post_It post in post_Its)
+            {
+                if (post.data.Id == post_It.data.Id)
+                    return;
+            }
+
             post_Its.Add(post_It);
 
             post_Its = app.model.OrdenarPostIts(post_Its);

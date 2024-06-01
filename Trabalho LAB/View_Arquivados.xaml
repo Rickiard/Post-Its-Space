@@ -25,7 +25,7 @@
                         </ListBox.ItemsPanel>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <local:Post_It Margin="10"/>
+                                <local:Post_It Margin="10" BtnFavoritoVisibility="Collapsed" BtnEditarVisibility="Collapsed"/>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
