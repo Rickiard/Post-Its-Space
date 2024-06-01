@@ -33,30 +33,14 @@ namespace Trabalho_LAB
 
         private void Nota_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (Nota.Text == string.Empty)
-            {
-                PostItPreview.Nota.Text = "Nota";
-                PostItPreview.Nota.Opacity = 0.5;
-            }
-            else
-            {
-                PostItPreview.Nota.Opacity = 1;
-                PostItPreview.Nota.Text = Nota.Text;
-            }
+            PostItPreview.Nota.Opacity = 1;
+            PostItPreview.Nota.Text = Nota.Text;
         }
 
         private void Titulo_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if(Titulo.Text == string.Empty)
-            {
-                PostItPreview.tbTitulo.Text = "Título";
-                PostItPreview.tbTitulo.Opacity = 0.5;
-            }
-            else
-            {
-                PostItPreview.tbTitulo.Opacity = 1;
-                PostItPreview.tbTitulo.Text = Titulo.Text;
-            }
+            PostItPreview.tbTitulo.Opacity = 1;
+            PostItPreview.tbTitulo.Text = Titulo.Text;
         }
 
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

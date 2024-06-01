@@ -8,35 +8,6 @@
         Title="Post-its Space" SizeToContent="WidthAndHeight" Height="1080" Width="1920" ResizeMode="NoResize" WindowStyle="None" MinHeight="600" MinWidth="800" Closed="Window_Closing" WindowState="Maximized" Loaded="Window_Loaded">
     <Grid x:Name="MainGrid">
         <ContentControl x:Name="ccWindow" Height="auto" Width="auto" MinHeight="600" MinWidth="800">
-            <Viewbox x:Name="vbCorpo" Stretch="Uniform">
-                <Grid x:Name="gCorpo" Height="1080" Width="1920" VerticalAlignment="Top">
-                    <ScrollViewer Margin="50,180,10,180">
-                        <ListBox x:Name="lbPostIts" Margin="0,0,500,0" BorderBrush="{x:Null}" Foreground="{x:Null}" Background="{x:Null}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                            <ListBox.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <WrapPanel Orientation="Horizontal" />
-                                </ItemsPanelTemplate>
-                            </ListBox.ItemsPanel>
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <local:Post_It Margin="10"/>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
-                    </ScrollViewer>
-                    <TextBlock x:Name="tbData" HorizontalAlignment="Left" TextWrapping="Wrap" Text="" VerticalAlignment="Top" FontSize="25" FontFamily="Bradley Hand ITC" FontWeight="Bold" Margin="20,120,0,0" Width="auto"/>
-                    <Calendar Width="300" HorizontalAlignment="Left" Margin="1500,200,-100,500" FontFamily="Bradley Hand ITC">
-                        <Calendar.RenderTransform>
-                            <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
-                        </Calendar.RenderTransform>
-                    </Calendar>
-                    <local:panel_lateral x:Name="plFiltros" Margin="1400,-300,150,447">
-                        <local:panel_lateral.RenderTransform>
-                            <ScaleTransform ScaleX="1.5" ScaleY="1.5"/>
-                        </local:panel_lateral.RenderTransform>
-                    </local:panel_lateral>
-                </Grid>
-            </Viewbox>
         </ContentControl>
         <Viewbox x:Name="vbCabecalho" HorizontalAlignment="Center" VerticalAlignment="Top">
             <Grid Height="120" Width="1920">

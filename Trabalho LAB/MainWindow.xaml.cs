@@ -149,7 +149,6 @@ namespace Trabalho_LAB
             string resultado = $"{dataFormatada} - {horaFormatada}";
 
             // Define o texto do TextBlock com a string formatada
-            tbData.Text = resultado;
             app.ver.tbData.Text = resultado;
             app.favoritos.tbData.Text = resultado;
             app.arquivo.tbData.Text = resultado;
