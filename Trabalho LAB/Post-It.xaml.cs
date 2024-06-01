@@ -24,6 +24,8 @@ using System.Security.Permissions;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Runtime.Serialization;
+using System.DirectoryServices.ActiveDirectory;
+using System.Globalization;
 
 namespace Trabalho_LAB
 {
@@ -137,7 +139,7 @@ namespace Trabalho_LAB
 
                         if (date <= date1)
                         {
-                            string novadata = date.ToString();
+                            string novadata = date.ToString("d 'de' MMMM 'de' yyyy HH:mm:ss");
 
                             PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, 0, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
                             app.model.Adicionar(novo);
@@ -156,7 +158,7 @@ namespace Trabalho_LAB
 
                         if (date <= date1)
                         {
-                            string novadata = date.ToString();
+                            string novadata = date.ToString("d 'de' MMMM 'de' yyyy HH:mm:ss");
 
                             PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, 0, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
                             app.model.Adicionar(novo);
@@ -184,7 +186,6 @@ namespace Trabalho_LAB
 
                     if (periodicidade[0] == "Diária")
                     {
-
                         string dateString = item.data.DataHoraAtual;
                         DateTime date = DateTime.Parse(dateString);
 
@@ -195,7 +196,7 @@ namespace Trabalho_LAB
 
                         if (date <= date1)
                         {
-                            string novadata = date.ToString();
+                            string novadata = date.ToString("d 'de' MMMM 'de' yyyy HH:mm:ss");
 
                             PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, 0, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
                             Post_It newPost = new Post_It(novo);
@@ -216,7 +217,7 @@ namespace Trabalho_LAB
 
                         if (date <= date1)
                         {
-                            string novadata = date.ToString();
+                            string novadata = date.ToString("d 'de' MMMM 'de' yyyy HH:mm:ss");
 
                             PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, 0, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
                             Post_It newPost = new Post_It(novo);
@@ -242,16 +243,24 @@ namespace Trabalho_LAB
                 if (item.data.Estado != 2)
                 {
                     if (item.data.Favorito == "★")
-                        app.model.AdicionarDesarquivarFavorito(item.data);
+                    {
+                        app.model.AdicionarDesarquivarFavorito(item.data);    
+                        app.favoritos.favoritos = app.model.OrdenarPostIts(app.favoritos.favoritos);
+                        app.favoritos.lbPostItsFavoritos.ItemsSource = null;
+                        app.favoritos.lbPostItsFavoritos.ItemsSource = app.favoritos.favoritos;
+                    }
                     else
+                    {
                         app.model.AdicionarDesarquivarVer(item.data);
+                        app.ver.post_Its = app.model.OrdenarPostIts(app.ver.post_Its);
+                        app.ver.lbPostIts.ItemsSource = null;
+                        app.ver.lbPostIts.ItemsSource = app.ver.post_Its;
+                    }
 
                     app.arquivo.arquivados.Remove(item);
-
-                    app.arquivo.arquivados = app.model.OrdenarPostIts(app.arquivo.arquivados);
-
                     app.arquivo.lbPostItsArquivados.ItemsSource = null;
                     app.arquivo.lbPostItsArquivados.ItemsSource = app.arquivo.arquivados;
+
                     break;
                 }
             }

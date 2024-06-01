@@ -146,9 +146,6 @@ namespace Trabalho_LAB
 
         private void Model_ArquivarPostIt(Post_It post_It)
         {
-            post_It.BtnEditarVisibility = Visibility.Collapsed;
-            post_It.BtnFavoritoVisibility = Visibility.Collapsed;
-
             arquivados.Add(post_It);
            
             arquivados = app.model.OrdenarPostIts(arquivados);
