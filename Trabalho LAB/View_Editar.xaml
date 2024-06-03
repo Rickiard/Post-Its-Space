@@ -57,7 +57,7 @@
                             <ScaleTransform ScaleX="2.2" ScaleY="2.2" />
                         </xctk:DateTimePicker.LayoutTransform>
                     </xctk:DateTimePicker>
-                    <RadioButton GroupName="periodicidade" x:Name="Diaria" Content="Diaria" HorizontalAlignment="Left" Margin="340,650,0,0" VerticalAlignment="Top" Height="46" Width="133" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center" Checked="Diaria_Checked"/>
+                    <RadioButton GroupName="periodicidade" x:Name="Diaria" Content="Diária" HorizontalAlignment="Left" Margin="340,650,0,0" VerticalAlignment="Top" Height="46" Width="133" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center" Checked="Diaria_Checked"/>
                     <RadioButton GroupName="periodicidade" x:Name="Semanal" Content="Semanal" HorizontalAlignment="Left" Margin="490,650,0,0" VerticalAlignment="Top" Height="46" Width="179" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center" Checked="Semanal_Checked"/>
                     <RadioButton GroupName="periodicidade" x:Name="UmaVez" Content="Uma vez" HorizontalAlignment="Left" Margin="150,650,0,0" VerticalAlignment="Top" Height="46" Width="179" FontSize="40" FontFamily="Bradley Hand ITC" VerticalContentAlignment="Center" Checked="UmaVez_Checked"/>
                     <TextBlock Margin="150,590,0,0" Style="{StaticResource Titulo}" Text="Periodicidade:" Width="229"/>
