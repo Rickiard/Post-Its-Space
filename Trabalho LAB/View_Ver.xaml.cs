@@ -128,10 +128,13 @@ namespace Trabalho_LAB
         private void Model_AplicarFiltro(string importancia, string estado, string lembrete, string titulo, string dataDe, string dataAte)
         {
             List<Post_It> filtrado = new List<Post_It>();
+            DateTime dateTo = DateTime.Now, dateFrom = DateTime.Now;
 
             // Parse dates
-            DateTime.TryParse(dataDe, out DateTime dateFrom);
-            DateTime.TryParse(dataAte, out DateTime dateTo);
+            if(dataDe != "")
+                dateFrom = DateTime.Parse(dataDe);
+            if(dataAte != "")
+                dateTo = DateTime.Parse(dataAte);
 
             // Add items that match the filter criteria
             foreach (Post_It post_It in post_Its)
@@ -186,16 +189,17 @@ namespace Trabalho_LAB
                 {
                     match &= post_It.data.Titulo.Contains(titulo, StringComparison.OrdinalIgnoreCase);
                 }
-                // Check date range
-                if (dateFrom != DateTime.MinValue)
-                {
-                    DateTime postDateTo = DateTime.Parse(post_It.data.DataHoraFim).Date; // Use only the date part
-                    match &= postDateTo <= dateTo.Date; // Compare with the date part of dateTo
+
+                if(dataAte != "")
+                {                
+                    DateTime postDateTo = DateTime.Parse(post_It.data.DataHoraFim); // Use only the date part
+                    match &= postDateTo.Date <= dateTo.Date; // Compare with the date part of dateTo
                 }
-                if (dateTo != DateTime.MinValue)
+
+                if (dataDe != "")
                 {
-                    DateTime postDateFrom = DateTime.Parse(post_It.data.DataHoraInicio).Date; // Use only the date part
-                    match &= postDateFrom >= dateFrom.Date; // Compare with the date part of dateFrom
+                    DateTime postDateFrom = DateTime.Parse(post_It.data.DataHoraAtual); // Use only the date part
+                    match &= postDateFrom.Date >= dateFrom.Date; // Compare with the date part of dateFrom
                 }
 
                 if (match)

@@ -200,6 +200,22 @@ namespace Trabalho_LAB
             btnRemover.BorderThickness = new Thickness(0);
             btnFavoritos.BorderThickness = new Thickness(0);
             btnArquivados.BorderThickness = new Thickness(0);
+
+            app.ver.plFiltros.btnRemoverFiltros_Click(app.ver.plFiltros.btnRemoverFiltros, e);
+            app.ver.lbPostIts.ItemsSource = null;
+            app.ver.lbPostIts.ItemsSource = app.ver.post_Its;
+
+            app.remover.lbPostIts.ItemsSource = null;
+            app.remover.lbPostIts.ItemsSource = app.remover.post_Its;
+
+            app.favoritos.plFiltros.btnRemoverFiltros_Click(app.favoritos.plFiltros.btnRemoverFiltros, e);
+            app.favoritos.lbPostItsFavoritos.ItemsSource = null;
+            app.favoritos.lbPostItsFavoritos.ItemsSource = app.favoritos.favoritos;
+
+            app.arquivo.plFiltros.btnRemoverFiltros_Click(app.arquivo.plFiltros.btnRemoverFiltros, e);
+            app.arquivo.lbPostItsArquivados.ItemsSource = null;
+            app.arquivo.lbPostItsArquivados.ItemsSource = app.arquivo.arquivados;
+
             app.novo = new View_Novo();
             ccWindow.Content = app.novo.MainGrid;
         }
