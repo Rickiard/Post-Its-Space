@@ -76,7 +76,7 @@ namespace Trabalho_LAB
         public void SendMail(string email)
         {
             string fromMail = "glcpon87@gmail.com";
-            string fromPassword = "";
+            string fromPassword = "cqaswqldjhrgaqyd";
 
             MailMessage message = new MailMessage();
             message.From = new MailAddress(fromMail);
