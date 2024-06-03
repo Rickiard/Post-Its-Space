@@ -47,12 +47,12 @@
                     </local:Post_It>
                     <TextBox x:Name="Titulo" Text="{Binding data.Titulo}"  HorizontalAlignment="Left" Margin="147,200,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="514" Height="78" FontSize="60" FontFamily="Bradley Hand ITC" TextChanged="Titulo_TextChanged"/>
                     <TextBox x:Name="Nota" Text="{Binding data.Nota}" HorizontalAlignment="Left" Margin="147,350,0,0"  TextWrapping="Wrap" VerticalAlignment="Top" Width="1028" Height="81" FontSize="60" FontFamily="Bradley Hand ITC" TextChanged="Nota_TextChanged"/>
-                    <xctk:DateTimePicker x:Name="data_inicio" DataContext="{Binding data.DataHoraInicio}"  HorizontalAlignment="Left" Margin="150,500,0,0" VerticalAlignment="Top" Text="Data" FontSize="20" FontFamily="Bradley Hand ITC" Opacity="0.5">
+                    <xctk:DateTimePicker x:Name="data_inicio" Text="{Binding data.DataHoraInicio}"  HorizontalAlignment="Left" Margin="150,500,0,0" VerticalAlignment="Top" FontSize="20" FontFamily="Bradley Hand ITC" Opacity="0.5">
                         <xctk:DateTimePicker.LayoutTransform>
                             <ScaleTransform ScaleX="2.2" ScaleY="2.2" />
                         </xctk:DateTimePicker.LayoutTransform>
                     </xctk:DateTimePicker>
-                    <xctk:DateTimePicker x:Name="data_fim" DataContext="{Binding data.DataHoraFim}" HorizontalAlignment="Left" Margin="800,500,0,0" VerticalAlignment="Top" Text="Data"  FontSize="20" FontFamily="Bradley Hand ITC" Opacity="0.5" ValueChanged="data_fim_ValueChanged">
+                    <xctk:DateTimePicker x:Name="data_fim" Text="{Binding data.DataHoraFim}" HorizontalAlignment="Left" Margin="800,500,0,0" VerticalAlignment="Top" FontSize="20" FontFamily="Bradley Hand ITC" Opacity="0.5" ValueChanged="data_fim_ValueChanged">
                         <xctk:DateTimePicker.LayoutTransform>
                             <ScaleTransform ScaleX="2.2" ScaleY="2.2" />
                         </xctk:DateTimePicker.LayoutTransform>
