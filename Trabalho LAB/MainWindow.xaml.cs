@@ -20,6 +20,8 @@ using System.Windows.Navigation;
 using System.Windows.Shell;
 using System.Windows.Threading;
 using System.Xml;
+using System;
+using System.Runtime.InteropServices;
 
 namespace Trabalho_LAB
 {
@@ -130,7 +132,7 @@ namespace Trabalho_LAB
         {
             foreach(Post_It post in app.ver.post_Its)
             {
-                if(DateTime.Parse(post.data.DataHoraAtual).Equals(DateTime.Now.AddHours(24)))
+                if(DateTime.Parse(post.data.DataHoraAtual) <= DateTime.Now.AddHours(24))
                 {
                     switch (post.data.Notificacao)
                     {
@@ -170,7 +172,7 @@ namespace Trabalho_LAB
 
             foreach (Post_It post in app.favoritos.favoritos)
             {
-                if (DateTime.Parse(post.data.DataHoraAtual).Equals(DateTime.Now.AddHours(24)))
+                if (DateTime.Parse(post.data.DataHoraAtual) <= DateTime.Now.AddHours(24))
                 {
                     switch (post.data.Notificacao)
                     {
