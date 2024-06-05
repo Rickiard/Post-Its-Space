@@ -56,24 +56,24 @@ namespace Trabalho_LAB
                 if (app.editar.Diaria.IsChecked == true)
                 {
                     if (app.editar.email.IsChecked == true && app.editar.notificaçao.IsChecked == true)
-                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "EmailNotificacao");
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diária - " + app.editar.cbImportancia.Text, "EmailNotificacao");
                     else if (app.editar.email.IsChecked == true)
-                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Email");
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diária - " + app.editar.cbImportancia.Text, "Email");
                     else if (app.editar.notificaçao.IsChecked == true)
-                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Notificacao");
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diária - " + app.editar.cbImportancia.Text, "Notificacao");
                     else
-                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diaria - " + app.editar.cbImportancia.Text, "Nada");
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_inicio.Text, app.editar.data_fim.Text, "Diária - " + app.editar.cbImportancia.Text, "Nada");
                 }
                 else if (app.editar.Semanal.IsChecked == true)
                 {
                     if (app.editar.email.IsChecked == true && app.editar.notificaçao.IsChecked == true)
-                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "EmailNotificacao");
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "EmailNotificacao");
                     else if (app.editar.email.IsChecked == true)
-                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Email");
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Email");
                     else if (app.editar.notificaçao.IsChecked == true)
-                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Notificacao");
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Notificacao");
                     else
-                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Nada");
+                        postItData = new PostItData(app.editar.Titulo.Text, app.editar.Nota.Text, app.editar.cbEstado.SelectedIndex, "☆", app.editar.data_inicio.Text, app.editar.data_inicio.Text, app.editar.data_fim.Text, "Semanal - " + app.editar.cbImportancia.Text, "Nada");
                 }
                 else
                 {
@@ -128,10 +128,13 @@ namespace Trabalho_LAB
         private void Model_AplicarFiltro(string importancia, string estado, string lembrete, string titulo, string dataDe, string dataAte)
         {
             List<Post_It> filtrado = new List<Post_It>();
+            DateTime dateTo = DateTime.Now, dateFrom = DateTime.Now;
 
             // Parse dates
-            DateTime.TryParse(dataDe, out DateTime dateFrom);
-            DateTime.TryParse(dataAte, out DateTime dateTo);
+            if(dataDe != "")
+                dateFrom = DateTime.Parse(dataDe);
+            if(dataAte != "")
+                dateTo = DateTime.Parse(dataAte);
 
             // Add items that match the filter criteria
             foreach (Post_It post_It in post_Its)
@@ -186,16 +189,17 @@ namespace Trabalho_LAB
                 {
                     match &= post_It.data.Titulo.Contains(titulo, StringComparison.OrdinalIgnoreCase);
                 }
-                // Check date range
-                if (dateFrom != DateTime.MinValue)
-                {
-                    DateTime postDateTo = DateTime.Parse(post_It.data.DataHoraFim).Date; // Use only the date part
-                    match &= postDateTo <= dateTo.Date; // Compare with the date part of dateTo
+
+                if(dataAte != "")
+                {                
+                    DateTime postDateTo = DateTime.Parse(post_It.data.DataHoraFim); // Use only the date part
+                    match &= postDateTo.Date <= dateTo.Date; // Compare with the date part of dateTo
                 }
-                if (dateTo != DateTime.MinValue)
+
+                if (dataDe != "")
                 {
-                    DateTime postDateFrom = DateTime.Parse(post_It.data.DataHoraInicio).Date; // Use only the date part
-                    match &= postDateFrom >= dateFrom.Date; // Compare with the date part of dateFrom
+                    DateTime postDateFrom = DateTime.Parse(post_It.data.DataHoraAtual); // Use only the date part
+                    match &= postDateFrom.Date >= dateFrom.Date; // Compare with the date part of dateFrom
                 }
 
                 if (match)
@@ -269,13 +273,16 @@ namespace Trabalho_LAB
 
         private void Model_RemoverFromList(List<Post_It> selecionados)
         {
-            // Remova os itens selecionados da fonte de dados (se post_Its é a fonte de dados)
             foreach (var postItToRemove in selecionados)
             {
-                postItToRemove.CbPostItVisibility = Visibility.Visible;
-                postItToRemove.BtnEditarVisibility = Visibility.Visible;
-                postItToRemove.IsEnabled = true;
-                post_Its.Remove(postItToRemove);
+                foreach (var post in post_Its)
+                {
+                    if (post.data.Id == postItToRemove.data.Id)
+                    {
+                        post_Its.Remove(post);
+                        break;
+                    }
+                }
             }
 
             lbPostIts.ItemsSource = null;

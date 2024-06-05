@@ -101,6 +101,27 @@ namespace Trabalho_LAB
                 cancelar();
         }
 
+        public void AdicionarDesarquivarVer(PostItData data)
+        {
+            Post_It post_It = new Post_It(data);
+
+            if (AdicionarPostIt != null)
+                AdicionarPostIt(post_It);
+
+            if (AtualizarCores != null)
+                AtualizarCores();
+        }
+
+        public void AdicionarDesarquivarFavorito(PostItData data)
+        {
+            Post_It post_It = new Post_It(data);
+
+            favoritar(post_It);
+
+            if (AtualizarCores != null)
+                AtualizarCores();
+        }
+
         public void RemoverPostIts(List<Post_It> selecionados)
         {
             if (RemoverFromList != null)

@@ -37,11 +37,16 @@ namespace Trabalho_LAB
 
         private void Model_RemoverFromList(List<Post_It> selecionados)
         {
-            // Remova os itens selecionados da fonte de dados (se post_Its é a fonte de dados)
             foreach (var postItToRemove in selecionados)
             {
-                postItToRemove.IsEnabled = true;
-                arquivados.Remove(postItToRemove);
+                foreach(var arquivado in arquivados)
+                {
+                    if (arquivado.data.Id == postItToRemove.data.Id)
+                    {
+                        arquivados.Remove(arquivado);
+                        break;
+                    }
+                }
             }
 
             lbPostItsArquivados.ItemsSource = null;
@@ -141,9 +146,6 @@ namespace Trabalho_LAB
 
         private void Model_ArquivarPostIt(Post_It post_It)
         {
-            post_It.BtnEditarVisibility = Visibility.Collapsed;
-            post_It.BtnFavoritoVisibility = Visibility.Collapsed;
-
             arquivados.Add(post_It);
            
             arquivados = app.model.OrdenarPostIts(arquivados);

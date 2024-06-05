@@ -33,30 +33,14 @@ namespace Trabalho_LAB
 
         private void Nota_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (Nota.Text == string.Empty)
-            {
-                PostItPreview.Nota.Text = "Nota";
-                PostItPreview.Nota.Opacity = 0.5;
-            }
-            else
-            {
-                PostItPreview.Nota.Opacity = 1;
-                PostItPreview.Nota.Text = Nota.Text;
-            }
+            PostItPreview.Nota.Opacity = 1;
+            PostItPreview.Nota.Text = Nota.Text;
         }
 
         private void Titulo_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if(Titulo.Text == string.Empty)
-            {
-                PostItPreview.tbTitulo.Text = "Título";
-                PostItPreview.tbTitulo.Opacity = 0.5;
-            }
-            else
-            {
-                PostItPreview.tbTitulo.Opacity = 1;
-                PostItPreview.tbTitulo.Text = Titulo.Text;
-            }
+            PostItPreview.tbTitulo.Opacity = 1;
+            PostItPreview.tbTitulo.Text = Titulo.Text;
         }
 
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -70,15 +54,56 @@ namespace Trabalho_LAB
             {
                 case 3:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(144, 238, 144)); // Verde Claro
+                    if (email != null)
+                    {
+                        email.IsChecked = false;
+                        email.IsEnabled = true;
+                    }
+                    if (notificaçao != null)
+                    {
+                        notificaçao.IsChecked = false;
+                        notificaçao.IsEnabled = true;
+                    }
+
                     break;
                 case 2:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xFF, 0x99)); // Dourado/Amarelo Escuro
+                    if (email != null)
+                    {
+                        email.IsChecked = false;
+                        email.IsEnabled = true;
+                    }
+                    if (notificaçao != null)
+                    {
+                        notificaçao.IsChecked = false;
+                        notificaçao.IsEnabled = true;
+                    }
                     break;
                 case 1:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(255, 255, 0)); // Amarelo
+                    if (email != null)
+                    {
+                        email.IsChecked = false;
+                        email.IsEnabled = true;
+                    }
+                    if (notificaçao != null)
+                    {
+                        notificaçao.IsChecked = false;
+                        notificaçao.IsEnabled = true;
+                    }
                     break;
                 case 0:
                     PostItPreview.background.Background = new SolidColorBrush(Color.FromRgb(255, 165, 0)); // Laranja
+                    if (email != null)
+                    {
+                        email.IsChecked = true;
+                        email.IsEnabled = false;
+                    }
+                    if (notificaçao != null)
+                    {
+                        notificaçao.IsChecked = true;
+                        notificaçao.IsEnabled = false;
+                    }
                     break; 
             }
 

@@ -24,6 +24,8 @@ using System.Security.Permissions;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Runtime.Serialization;
+using System.DirectoryServices.ActiveDirectory;
+using System.Globalization;
 
 namespace Trabalho_LAB
 {
@@ -120,7 +122,7 @@ namespace Trabalho_LAB
         {
             foreach (Post_It item in app.ver.post_Its)
             {
-                if (item.cbPostIt.SelectedIndex == 2)
+                if (item.data.Estado == 2)
                 {
                     var periodicidade = item.data.PeriodicidadeImportancia.Split(" - ");
 
@@ -137,9 +139,9 @@ namespace Trabalho_LAB
 
                         if (date <= date1)
                         {
-                            string novadata = date.ToString();
+                            string novadata = date.ToString("d 'de' MMMM 'de' yyyy HH:mm:ss");
 
-                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, item.data.Estado, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
+                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, 0, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
                             app.model.Adicionar(novo);
                         }
                     }
@@ -156,30 +158,34 @@ namespace Trabalho_LAB
 
                         if (date <= date1)
                         {
-                            string novadata = date.ToString();
+                            string novadata = date.ToString("d 'de' MMMM 'de' yyyy HH:mm:ss");
 
-                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, item.data.Estado, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
+                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, 0, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
                             app.model.Adicionar(novo);
                         }
                     }
 
-                    app.model.arquivar(item);
+                    Post_It arquivado = new Post_It(item);
+                    app.model.arquivar(arquivado);
 
-                    List<Post_It> post_itRemove = new List<Post_It>();
-                    post_itRemove.Add(item);
-                    app.model.RemoverPostIts(post_itRemove);
+                    app.ver.post_Its.Remove(item);
+
+                    app.ver.post_Its = app.model.OrdenarPostIts(app.ver.post_Its);
+
+                    app.ver.lbPostIts.ItemsSource = null;
+                    app.ver.lbPostIts.ItemsSource = app.ver.post_Its;
+                    break;
                 }
             }
             
             foreach (Post_It item in app.favoritos.favoritos)
             {
-                if (item.cbPostIt.SelectedIndex == 2)
+                if (item.data.Estado == 2)
                 {
                     var periodicidade = item.data.PeriodicidadeImportancia.Split(" - ");
 
                     if (periodicidade[0] == "Diária")
                     {
-
                         string dateString = item.data.DataHoraAtual;
                         DateTime date = DateTime.Parse(dateString);
 
@@ -190,9 +196,9 @@ namespace Trabalho_LAB
 
                         if (date <= date1)
                         {
-                            string novadata = date.ToString();
+                            string novadata = date.ToString("d 'de' MMMM 'de' yyyy HH:mm:ss");
 
-                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, item.data.Estado, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
+                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, 0, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
                             Post_It newPost = new Post_It(novo);
 
                             app.model.favoritar(newPost);
@@ -211,9 +217,9 @@ namespace Trabalho_LAB
 
                         if (date <= date1)
                         {
-                            string novadata = date.ToString();
+                            string novadata = date.ToString("d 'de' MMMM 'de' yyyy HH:mm:ss");
 
-                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, item.data.Estado, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
+                            PostItData novo = new PostItData(item.data.Titulo, item.data.Nota, 0, item.data.Favorito, item.data.DataHoraInicio, novadata, item.data.DataHoraFim, item.data.PeriodicidadeImportancia, item.data.Notificacao);
                             Post_It newPost = new Post_It(novo);
 
                             app.model.favoritar(newPost);
@@ -222,21 +228,40 @@ namespace Trabalho_LAB
 
                     app.model.arquivar(item);
 
-                    List<Post_It> post_itRemove = new List<Post_It>();
-                    post_itRemove.Add(item);
-                    app.model.RemoverPostIts(post_itRemove);
+                    app.favoritos.favoritos.Remove(item);
+
+                    app.favoritos.favoritos = app.model.OrdenarPostIts(app.favoritos.favoritos);
+
+                    app.favoritos.lbPostItsFavoritos.ItemsSource = null;
+                    app.favoritos.lbPostItsFavoritos.ItemsSource = app.favoritos.favoritos;
+                    break;
                 }
             }
 
             foreach (Post_It item in app.arquivo.arquivados)
             {
-                if (item.cbPostIt.SelectedIndex != 2)
+                if (item.data.Estado != 2)
                 {
-                    app.model.Adicionar(item.data);
+                    if (item.data.Favorito == "★")
+                    {
+                        app.model.AdicionarDesarquivarFavorito(item.data);    
+                        app.favoritos.favoritos = app.model.OrdenarPostIts(app.favoritos.favoritos);
+                        app.favoritos.lbPostItsFavoritos.ItemsSource = null;
+                        app.favoritos.lbPostItsFavoritos.ItemsSource = app.favoritos.favoritos;
+                    }
+                    else
+                    {
+                        app.model.AdicionarDesarquivarVer(item.data);
+                        app.ver.post_Its = app.model.OrdenarPostIts(app.ver.post_Its);
+                        app.ver.lbPostIts.ItemsSource = null;
+                        app.ver.lbPostIts.ItemsSource = app.ver.post_Its;
+                    }
 
-                    List<Post_It> post_itRemove = new List<Post_It>();
-                    post_itRemove.Add(item);
-                    app.model.RemoverPostIts(post_itRemove);
+                    app.arquivo.arquivados.Remove(item);
+                    app.arquivo.lbPostItsArquivados.ItemsSource = null;
+                    app.arquivo.lbPostItsArquivados.ItemsSource = app.arquivo.arquivados;
+
+                    break;
                 }
             }
         }

@@ -136,7 +136,7 @@ namespace Trabalho_LAB
             }
         }
 
-        private void btnRemoverFiltros_Click(object sender, RoutedEventArgs e)
+        public void btnRemoverFiltros_Click(object sender, RoutedEventArgs e)
         {
             cbImportancia.SelectedIndex = 4;
             cbEstado.SelectedIndex = 3;

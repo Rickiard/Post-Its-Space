@@ -1,11 +1,15 @@
-﻿using Microsoft.Win32;
+﻿using Microsoft.Toolkit.Uwp.Notifications;
+using Microsoft.Win32;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
+using System.Net.Mail;
+using System.Net;
 using System.Reflection;
 using System.Text;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
@@ -15,6 +19,9 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shell;
 using System.Windows.Threading;
+using System.Xml;
+using System;
+using System.Runtime.InteropServices;
 
 namespace Trabalho_LAB
 {
@@ -118,6 +125,98 @@ namespace Trabalho_LAB
             // Atualiza a data e hora em tempo real
             AtualizarDataHora();
             AtualizarCalendars();
+            VerificarLembretes();
+        }
+
+        private void VerificarLembretes()
+        {
+            foreach(Post_It post in app.ver.post_Its)
+            {
+                if(DateTime.Parse(post.data.DataHoraAtual) <= DateTime.Now.AddHours(24))
+                {
+                    switch (post.data.Notificacao)
+                    {
+                        case "Nada":
+                            break;
+                        case "Email":
+                            EnviarEmail(post.data, "Falta 1 dia até chegar ao prazo.");
+                            break;
+                        case "Notificacao":
+                            EnviarNotificacao(post.data, "Falta 1 dia até chegar ao prazo.");
+                            break;
+                        case "EmailNotificacao":
+                            EnviarEmail(post.data, "Falta 1 dia até chegar ao prazo.");
+                            EnviarNotificacao(post.data, "Falta 1 dia até chegar ao prazo.");
+                            break;
+                    }
+                }
+                else if(DateTime.Parse(post.data.DataHoraAtual) < DateTime.Now)
+                {
+                    switch (post.data.Notificacao)
+                    {
+                        case "Nada":
+                            break;
+                        case "Email":
+                            EnviarEmail(post.data, "Passou do prazo!");
+                            break;
+                        case "Notificacao":
+                            EnviarNotificacao(post.data, "Passou do prazo!");
+                            break;
+                        case "EmailNotificacao":
+                            EnviarEmail(post.data, "Passou do prazo!");
+                            EnviarNotificacao(post.data, "Passou do prazo!");
+                            break;
+                    }
+                }
+            }
+
+            foreach (Post_It post in app.favoritos.favoritos)
+            {
+                if (DateTime.Parse(post.data.DataHoraAtual) <= DateTime.Now.AddHours(24))
+                {
+                    switch (post.data.Notificacao)
+                    {
+                        case "Nada":
+                            break;
+                        case "Email":
+                            EnviarEmail(post.data, "Falta 1 dia até chegar ao prazo.");
+                            break;
+                        case "Notificacao":
+                            EnviarNotificacao(post.data, "Falta 1 dia até chegar ao prazo.");
+                            break;
+                        case "EmailNotificacao":
+                            EnviarEmail(post.data, "Falta 1 dia até chegar ao prazo.");
+                            EnviarNotificacao(post.data, "Falta 1 dia até chegar ao prazo.");
+                            break;
+                    }
+                }
+                else if (DateTime.Parse(post.data.DataHoraAtual) < DateTime.Now)
+                {
+                    switch (post.data.Notificacao)
+                    {
+                        case "Nada":
+                            break;
+                        case "Email":
+                            EnviarEmail(post.data, "Passou do prazo!");
+                            break;
+                        case "Notificacao":
+                            EnviarNotificacao(post.data, "Passou do prazo!");
+                            break;
+                        case "EmailNotificacao":
+                            EnviarEmail(post.data, "Passou do prazo!");
+                            EnviarNotificacao(post.data, "Passou do prazo!");
+                            break;
+                    }
+                }
+            }
+        }
+
+        public void EnviarEmail(PostItData data, string msg)
+        {
+        }
+
+        public void EnviarNotificacao(PostItData data, string msg)
+        {
         }
 
         private void AtualizarCalendars()
@@ -149,7 +248,6 @@ namespace Trabalho_LAB
             string resultado = $"{dataFormatada} - {horaFormatada}";
 
             // Define o texto do TextBlock com a string formatada
-            tbData.Text = resultado;
             app.ver.tbData.Text = resultado;
             app.favoritos.tbData.Text = resultado;
             app.arquivo.tbData.Text = resultado;
@@ -201,6 +299,22 @@ namespace Trabalho_LAB
             btnRemover.BorderThickness = new Thickness(0);
             btnFavoritos.BorderThickness = new Thickness(0);
             btnArquivados.BorderThickness = new Thickness(0);
+
+            app.ver.plFiltros.btnRemoverFiltros_Click(app.ver.plFiltros.btnRemoverFiltros, e);
+            app.ver.lbPostIts.ItemsSource = null;
+            app.ver.lbPostIts.ItemsSource = app.ver.post_Its;
+
+            app.remover.lbPostIts.ItemsSource = null;
+            app.remover.lbPostIts.ItemsSource = app.remover.post_Its;
+
+            app.favoritos.plFiltros.btnRemoverFiltros_Click(app.favoritos.plFiltros.btnRemoverFiltros, e);
+            app.favoritos.lbPostItsFavoritos.ItemsSource = null;
+            app.favoritos.lbPostItsFavoritos.ItemsSource = app.favoritos.favoritos;
+
+            app.arquivo.plFiltros.btnRemoverFiltros_Click(app.arquivo.plFiltros.btnRemoverFiltros, e);
+            app.arquivo.lbPostItsArquivados.ItemsSource = null;
+            app.arquivo.lbPostItsArquivados.ItemsSource = app.arquivo.arquivados;
+
             app.novo = new View_Novo();
             ccWindow.Content = app.novo.MainGrid;
         }
