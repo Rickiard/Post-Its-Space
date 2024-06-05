@@ -510,7 +510,7 @@ namespace Trabalho_LAB
         {
             if (favoritos != null)
             {
-                if (EditarPostIt != null)
+                if (EditarPostItFavoritos != null)
                     EditarPostItFavoritos(it);
                 if (MudarCCFavoritos != null)
                     MudarCCFavoritos(favoritos);

@@ -125,94 +125,100 @@ namespace Trabalho_LAB
             // Atualiza a data e hora em tempo real
             AtualizarDataHora();
             AtualizarCalendars();
-            VerificarLembretes();
+            VerificarLembretes(app.ver.post_Its);
+            VerificarLembretes(app.favoritos.favoritos);
         }
 
-        private void VerificarLembretes()
+        private List<Post_It> postItsNotificados = new List<Post_It>();
+
+        private void VerificarLembretes(IEnumerable<Post_It> posts)
         {
-            foreach(Post_It post in app.ver.post_Its)
+            foreach (Post_It post in posts)
             {
-                if(DateTime.Parse(post.data.DataHoraAtual) <= DateTime.Now.AddHours(24))
+                DateTime postDateTime = DateTime.Parse(post.data.DataHoraAtual);
+                TimeSpan diferenca = postDateTime - DateTime.Now;
+
+                if (diferenca.TotalHours <= 24 && diferenca.TotalHours > 23 && !postItsNotificados.Contains(post))
                 {
-                    switch (post.data.Notificacao)
-                    {
-                        case "Nada":
-                            break;
-                        case "Email":
-                            EnviarEmail(post.data, "Falta 1 dia até chegar ao prazo.");
-                            break;
-                        case "Notificacao":
-                            EnviarNotificacao(post.data, "Falta 1 dia até chegar ao prazo.");
-                            break;
-                        case "EmailNotificacao":
-                            EnviarEmail(post.data, "Falta 1 dia até chegar ao prazo.");
-                            EnviarNotificacao(post.data, "Falta 1 dia até chegar ao prazo.");
-                            break;
-                    }
+                    HandleNotification(post.data, "Falta 1 dia até chegar ao prazo.");
+                    postItsNotificados.Add(post);
                 }
-                else if(DateTime.Parse(post.data.DataHoraAtual) < DateTime.Now)
+                else if (diferenca.TotalSeconds <= 0 && !postItsNotificados.Contains(post))
                 {
-                    switch (post.data.Notificacao)
-                    {
-                        case "Nada":
-                            break;
-                        case "Email":
-                            EnviarEmail(post.data, "Passou do prazo!");
-                            break;
-                        case "Notificacao":
-                            EnviarNotificacao(post.data, "Passou do prazo!");
-                            break;
-                        case "EmailNotificacao":
-                            EnviarEmail(post.data, "Passou do prazo!");
-                            EnviarNotificacao(post.data, "Passou do prazo!");
-                            break;
-                    }
+                    HandleNotification(post.data, "Passou do prazo!");
+                    postItsNotificados.Add(post);
                 }
             }
+        }
 
-            foreach (Post_It post in app.favoritos.favoritos)
+        private void HandleNotification(PostItData data, string message)
+        {
+            switch (data.Notificacao)
             {
-                if (DateTime.Parse(post.data.DataHoraAtual) <= DateTime.Now.AddHours(24))
-                {
-                    switch (post.data.Notificacao)
-                    {
-                        case "Nada":
-                            break;
-                        case "Email":
-                            EnviarEmail(post.data, "Falta 1 dia até chegar ao prazo.");
-                            break;
-                        case "Notificacao":
-                            EnviarNotificacao(post.data, "Falta 1 dia até chegar ao prazo.");
-                            break;
-                        case "EmailNotificacao":
-                            EnviarEmail(post.data, "Falta 1 dia até chegar ao prazo.");
-                            EnviarNotificacao(post.data, "Falta 1 dia até chegar ao prazo.");
-                            break;
-                    }
-                }
-                else if (DateTime.Parse(post.data.DataHoraAtual) < DateTime.Now)
-                {
-                    switch (post.data.Notificacao)
-                    {
-                        case "Nada":
-                            break;
-                        case "Email":
-                            EnviarEmail(post.data, "Passou do prazo!");
-                            break;
-                        case "Notificacao":
-                            EnviarNotificacao(post.data, "Passou do prazo!");
-                            break;
-                        case "EmailNotificacao":
-                            EnviarEmail(post.data, "Passou do prazo!");
-                            EnviarNotificacao(post.data, "Passou do prazo!");
-                            break;
-                    }
-                }
+                case "Nada":
+                    break;
+                case "Email":
+                    EnviarEmail(data, message);
+                    break;
+                case "Notificacao":
+                    EnviarNotificacao(data, message);
+                    break;
+                case "EmailNotificacao":
+                    EnviarEmail(data, message);
+                    EnviarNotificacao(data, message);
+                    break;
             }
         }
 
         public void EnviarEmail(PostItData data, string msg)
         {
+            string senderEmail = "postits_space@outlook.pt";
+            string senderPassword = "PostIt123";
+            string recipientEmail = tbDados.Text.Split('\n')[1];
+            string subject = msg;
+            string body;
+
+            if(subject == "Passou do prazo!")
+                body = $"O Post-It \"{data.Titulo}\" de periodicidade/importância \"{data.PeriodicidadeImportancia}\" acabou dia \"{data.DataHoraAtual}\"";
+            else
+                body = $"O Post-It \"{data.Titulo}\" de periodicidade/importância \"{data.PeriodicidadeImportancia}\" acaba dia \"{data.DataHoraAtual}\"";
+
+            try
+            {
+                var fromAddress = new MailAddress(senderEmail, "PostIts Space");
+                var toAddress = new MailAddress(recipientEmail);
+
+                var smtp = new SmtpClient
+                {
+                    Host = "smtp-mail.outlook.com",
+                    Port = 587,
+                    EnableSsl = true,
+                    DeliveryMethod = SmtpDeliveryMethod.Network,
+                    UseDefaultCredentials = false,
+                    Credentials = new NetworkCredential(fromAddress.Address, senderPassword)
+                };
+
+                using (var message = new MailMessage(fromAddress, toAddress)
+                {
+                    Subject = subject,
+                    Body = body
+                })
+                {
+                    smtp.Send(message);
+                }
+            }
+            catch (SmtpException smtpEx)
+            {
+                MessageBox.Show($"Falha ao enviar o email. Erro de SMTP: {smtpEx.Message}");
+            }
+            catch (FormatException formatEx)
+            {
+                MessageBox.Show($"Falha ao enviar o email. Erro de formato: {formatEx.Message}");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Falha ao enviar o email. Erro: {ex.Message}");
+            }
         }
 
         public void EnviarNotificacao(PostItData data, string msg)
@@ -280,6 +286,8 @@ namespace Trabalho_LAB
                 app.model.SaveListToFile(app.favoritos.favoritos, "favoritos.xml"); // guardar lista de post-its favoritos
             if(app.arquivo.arquivados != null)
                 app.model.SaveListToFile(app.arquivo.arquivados, "arquivados.xml"); // guardar lista de post-its arquivados
+            if (postItsNotificados != null)
+                app.model.SaveListToFile(postItsNotificados, "notificados.xml");
         }
 
         private void btnRemover_Click(object sender, RoutedEventArgs e)
@@ -454,6 +462,9 @@ namespace Trabalho_LAB
                 app.arquivo.lbPostItsArquivados.ItemsSource = null;
                 app.arquivo.lbPostItsArquivados.ItemsSource = app.arquivo.arquivados;
             }
+
+            // Load para notificações
+            postItsNotificados = app.model.LoadListFromFile("notificados.xml");
         }
     }
 } 
