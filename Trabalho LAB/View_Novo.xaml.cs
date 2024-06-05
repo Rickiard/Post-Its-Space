@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
+using System.Net.Mail;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -11,6 +14,9 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using System.Net.Mail.Abstractions;
+using System.Reflection;
+using SmtpClient = System.Net.Mail.SmtpClient;
 
 namespace Trabalho_LAB
 {
@@ -45,7 +51,7 @@ namespace Trabalho_LAB
 
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            // Obtenha o item selecionado como um ComboBoxItem
+            // Obtenha o item selecionado como um ComboBoxposItem
             ComboBoxItem itemSelecionado = (ComboBoxItem)cbImportancia.SelectedItem;
             // Obtenha o texto do item selecionado
             string textoSelecionado = itemSelecionado.Content.ToString();
@@ -158,46 +164,83 @@ namespace Trabalho_LAB
 
             if (cbImportancia.Text != "" && cbEstado.Text != "" && Titulo.Text != "" && Nota.Text != "")
             {
-                if(Diaria.IsChecked == true)
-                {
-                    if (email.IsChecked == true && notificaçao.IsChecked == true)
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Diária - " + cbImportancia.Text, "EmailNotificacao");
-                    else if (email.IsChecked == true)
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Diária - " + cbImportancia.Text, "Email");
-                    else if (notificaçao.IsChecked == true)
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Diária - " + cbImportancia.Text, "Notificacao");
-                    else
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Diária - " + cbImportancia.Text, "Nada");
-                }
-                else if(Semanal.IsChecked == true)
-                {
-                    if(email.IsChecked == true && notificaçao.IsChecked == true)
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Semanal - " + cbImportancia.Text, "EmailNotificacao");
-                    else if (email.IsChecked == true)
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Semanal - " + cbImportancia.Text, "Email");
-                    else if(notificaçao.IsChecked == true)
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Semanal - " + cbImportancia.Text, "Notificacao");
-                    else
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Semanal - " + cbImportancia.Text, "Nada");
-                }
-                else
-                {
-                    if (email.IsChecked == true && notificaçao.IsChecked == true)
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Uma vez - " + cbImportancia.Text, "EmailNotificacao");
-                    else if (email.IsChecked == true)
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Uma vez - " + cbImportancia.Text, "Email");
-                    else if (notificaçao.IsChecked == true)
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Uma vez - " + cbImportancia.Text, "Notificacao");
-                    else
-                        postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, "Uma vez - " + cbImportancia.Text, "Nada");
-                }
+                string importancia = Diaria.IsChecked == true ? "Diária" :
+                                     Semanal.IsChecked == true ? "Semanal" :
+                                     "Uma vez";
+                importancia += " - " + cbImportancia.Text;
+
+                string notificacaoTipo = (email.IsChecked == true && notificaçao.IsChecked == true) ? "EmailNotificacao" :
+                                         (email.IsChecked == true) ? "Email" :
+                                         (notificaçao.IsChecked == true) ? "Notificacao" :
+                                         "Nada";
+
+                postItData = new PostItData(Titulo.Text, Nota.Text, cbEstado.SelectedIndex, "☆", data_inicio.Text, data_fim.Text, importancia, notificacaoTipo);
 
                 app.model.Adicionar(postItData);
                 app.novo = new View_Novo();
+
+                // Adicionar lógica para notificação por email
+                if (notificacaoTipo.Contains("Email"))
+                {
+                    DateTime dataInicio = DateTime.Parse(data_inicio.Text);
+                    DateTime dataAtual = DateTime.Now;
+                    TimeSpan diferenca = dataInicio - dataAtual;
+
+                    // Subtrai 30 minutos da diferença
+                    diferenca = diferenca.Add(new TimeSpan(0, -30, 0));
+
+                    if (diferenca.TotalMilliseconds > 0)
+                    {
+                        System.Timers.Timer timer = new System.Timers.Timer(diferenca.TotalMilliseconds);
+                        timer.Elapsed += async (s, args) =>
+                        {
+                            // Para o timer após a execução do evento
+                            timer.Stop();
+                            timer.Dispose();
+
+                            string fromMail = "post.it.appv2@gmail.com";
+                            string fromPassword = "dvev jwwb smgv etex";
+                            string toMail = app.model.stringEmail(); // Certifique-se de que isso retorna um email válido
+                            string subject = "Lembrete";
+                            string body = $"Tem uma tarefa prestes a começar: \n Título: {Titulo.Text},\n Data: {data_inicio.Text}, \n Importância: {cbImportancia.Text}";
+
+                            MailMessage messagetouser = new MailMessage(fromMail, toMail)
+                            {
+                                Subject = subject,
+                                Body = body,
+                            };
+
+                            SmtpClient smtpClient = new SmtpClient("smtp.gmail.com")
+                            {
+                                Port = 587,
+                                Credentials = new NetworkCredential(fromMail, fromPassword),
+                                EnableSsl = true,
+                            };
+                            try
+                            {
+                                await smtpClient.SendMailAsync(messagetouser);
+                                MessageBox.Show("Email enviado com sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
+                            }
+                            catch (Exception ex)
+                            {
+                                // Trate a exceção aqui
+                                MessageBox.Show($"Erro ao enviar email: {ex.Message}", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                            }
+                        };
+                        timer.Start();
+                    }
+                    else
+                    {
+                        MessageBox.Show("O horário definido para a tarefa já passou ou é muito próximo para enviar um lembrete.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
             }
             else
+            {
                 MessageBox.Show("Itens necessários à criação por preencher.", "Falta de informação!", MessageBoxButton.OK, MessageBoxImage.Exclamation);
+            }
         }
+
 
         private void cbEstado_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -208,6 +251,11 @@ namespace Trabalho_LAB
         {
             PostItPreview.tbDataHora.Opacity = 1;
             PostItPreview.tbDataHora.Text = data_fim.Text;
+        }
+
+        private void email_Checked(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
