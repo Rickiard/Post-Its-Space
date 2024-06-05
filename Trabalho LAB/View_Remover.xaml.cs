@@ -323,6 +323,7 @@ namespace Trabalho_LAB
 
         private void btnCancelar_Click(object sender, RoutedEventArgs e)
         {
+            lbPostIts.SelectedItems.Clear();
             app.model.Cancelar();
         }
 

@@ -22,6 +22,7 @@ using System.Windows.Threading;
 using System.Xml;
 using System;
 using System.Runtime.InteropServices;
+using Notification.Wpf;
 
 namespace Trabalho_LAB
 {
@@ -36,13 +37,23 @@ namespace Trabalho_LAB
         string tempPath2 = string.Empty;
         private DispatcherTimer timer;
         private App app;
+        private NotificationManager _notificationManager;
 
         public MainWindow()
         {
             app = App.Current as App;
 
+            // Load para notificações
+            postItsNotificados1Dia = app.model.LoadListFromFile("notificados1Dia.xml");
+            postItsNotificados1Hora = app.model.LoadListFromFile("notificados1Hora.xml");
+            postItsNotificados30Minutos = app.model.LoadListFromFile("notificados30Minutos.xml");
+            postItsNotificadosPassado = app.model.LoadListFromFile("notificadosPassado.xml");
+
             defResolution(); // Define a resolução e inicializa os componentes gráficos
             defIcon(); // Define o Icon da Aplicação
+
+            // Inicializar o NotificationManager
+            _notificationManager = new NotificationManager();
 
             // Inicializa o temporizador para atualizar a data e hora a cada segundo
             timer = new DispatcherTimer();
@@ -129,7 +140,10 @@ namespace Trabalho_LAB
             VerificarLembretes(app.favoritos.favoritos);
         }
 
-        private List<Post_It> postItsNotificados = new List<Post_It>();
+        private List<Post_It> postItsNotificados1Dia = new List<Post_It>();
+        private List<Post_It> postItsNotificados1Hora = new List<Post_It>();
+        private List<Post_It> postItsNotificados30Minutos = new List<Post_It>();
+        private List<Post_It> postItsNotificadosPassado = new List<Post_It>();
 
         private void VerificarLembretes(IEnumerable<Post_It> posts)
         {
@@ -138,15 +152,45 @@ namespace Trabalho_LAB
                 DateTime postDateTime = DateTime.Parse(post.data.DataHoraAtual);
                 TimeSpan diferenca = postDateTime - DateTime.Now;
 
-                if (diferenca.TotalHours <= 24 && diferenca.TotalHours > 23 && !postItsNotificados.Contains(post))
+                if (diferenca.TotalHours <= 24 && diferenca.TotalHours > 23)
                 {
+                    foreach (Post_It notificado in postItsNotificados1Dia)
+                    {
+                        if (notificado.data.Id == post.data.Id)
+                            return;
+                    }
                     HandleNotification(post.data, "Falta 1 dia até chegar ao prazo.");
-                    postItsNotificados.Add(post);
+                    postItsNotificados1Dia.Add(post);
                 }
-                else if (diferenca.TotalSeconds <= 0 && !postItsNotificados.Contains(post))
+                else if (diferenca.TotalHours <= 1 && diferenca.TotalHours > 0)
                 {
+                    foreach (Post_It notificado in postItsNotificados1Hora)
+                    {
+                        if (notificado.data.Id == post.data.Id)
+                            return;
+                    }
+                    HandleNotification(post.data, "Falta menos de 1 hora até chegar ao prazo.");
+                    postItsNotificados1Hora.Add(post);
+                }
+                else if (diferenca.TotalMinutes <= 30 && diferenca.TotalMinutes > 0)
+                {
+                    foreach (Post_It notificado in postItsNotificados30Minutos)
+                    {
+                        if (notificado.data.Id == post.data.Id)
+                            return;
+                    }
+                    HandleNotification(post.data, "Faltam menos de 30 minutos até chegar ao prazo.");
+                    postItsNotificados30Minutos.Add(post);
+                }
+                else if (diferenca.TotalSeconds <= 0)
+                {
+                    foreach(Post_It notificado in postItsNotificadosPassado)
+                    {
+                        if (notificado.data.Id == post.data.Id)
+                            return;
+                    }
                     HandleNotification(post.data, "Passou do prazo!");
-                    postItsNotificados.Add(post);
+                    postItsNotificadosPassado.Add(post);
                 }
             }
         }
@@ -223,6 +267,32 @@ namespace Trabalho_LAB
 
         public void EnviarNotificacao(PostItData data, string msg)
         {
+            try
+            {
+                var notification = new NotificationContent
+                {
+                    Title = "Título da Notificação",
+                    Message = msg
+                };
+
+                // Certifique-se de que o _notificationManager está inicializado
+                if (_notificationManager == null)
+                {
+                    throw new InvalidOperationException("NotificationManager não está inicializado.");
+                }
+
+                // Exibir a notificação usando o NotificationManager
+                _notificationManager.Show(notification,
+                                          areaName: "defaultArea",
+                                          expirationTime: TimeSpan.FromSeconds(5),
+                                          onClick: null,
+                                          onClose: null);
+            }
+            catch (Exception ex)
+            {
+                // Log the exception or handle it as needed
+                MessageBox.Show($"Erro ao enviar notificação: {ex.Message}");
+            }
         }
 
         private void AtualizarCalendars()
@@ -286,8 +356,14 @@ namespace Trabalho_LAB
                 app.model.SaveListToFile(app.favoritos.favoritos, "favoritos.xml"); // guardar lista de post-its favoritos
             if(app.arquivo.arquivados != null)
                 app.model.SaveListToFile(app.arquivo.arquivados, "arquivados.xml"); // guardar lista de post-its arquivados
-            if (postItsNotificados != null)
-                app.model.SaveListToFile(postItsNotificados, "notificados.xml");
+            if (postItsNotificados1Dia != null)
+                app.model.SaveListToFile(postItsNotificados1Dia, "notificados1Dia.xml");
+            if (postItsNotificados1Hora != null)
+                app.model.SaveListToFile(postItsNotificados1Hora, "notificados1Hora.xml");
+            if (postItsNotificados30Minutos != null)
+                app.model.SaveListToFile(postItsNotificados30Minutos, "notificados30Minutos.xml");
+            if (postItsNotificadosPassado != null)
+                app.model.SaveListToFile(postItsNotificadosPassado, "notificadosPassado.xml");
         }
 
         private void btnRemover_Click(object sender, RoutedEventArgs e)
@@ -297,6 +373,7 @@ namespace Trabalho_LAB
             btnRemover.BorderThickness = new Thickness(5);
             btnFavoritos.BorderThickness = new Thickness(0);
             btnArquivados.BorderThickness = new Thickness(0);
+            app.remover.lbPostIts.SelectedItems.Clear();
             ccWindow.Content = app.remover.MainGrid;
         }
 
@@ -462,9 +539,6 @@ namespace Trabalho_LAB
                 app.arquivo.lbPostItsArquivados.ItemsSource = null;
                 app.arquivo.lbPostItsArquivados.ItemsSource = app.arquivo.arquivados;
             }
-
-            // Load para notificações
-            postItsNotificados = app.model.LoadListFromFile("notificados.xml");
         }
     }
 } 
