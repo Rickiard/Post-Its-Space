@@ -22,7 +22,6 @@ using System.Windows.Threading;
 using System.Xml;
 using System;
 using System.Runtime.InteropServices;
-using Notification.Wpf;
 
 namespace Trabalho_LAB
 {
@@ -37,23 +36,13 @@ namespace Trabalho_LAB
         string tempPath2 = string.Empty;
         private DispatcherTimer timer;
         private App app;
-        private NotificationManager _notificationManager;
 
         public MainWindow()
         {
             app = App.Current as App;
 
-            // Load para notificações
-            postItsNotificados1Dia = app.model.LoadListFromFile("notificados1Dia.xml");
-            postItsNotificados1Hora = app.model.LoadListFromFile("notificados1Hora.xml");
-            postItsNotificados30Minutos = app.model.LoadListFromFile("notificados30Minutos.xml");
-            postItsNotificadosPassado = app.model.LoadListFromFile("notificadosPassado.xml");
-
             defResolution(); // Define a resolução e inicializa os componentes gráficos
             defIcon(); // Define o Icon da Aplicação
-
-            // Inicializar o NotificationManager
-            _notificationManager = new NotificationManager();
 
             // Inicializa o temporizador para atualizar a data e hora a cada segundo
             timer = new DispatcherTimer();
@@ -162,16 +151,6 @@ namespace Trabalho_LAB
                     HandleNotification(post.data, "Falta 1 dia até chegar ao prazo.");
                     postItsNotificados1Dia.Add(post);
                 }
-                else if (diferenca.TotalHours <= 1 && diferenca.TotalHours > 0)
-                {
-                    foreach (Post_It notificado in postItsNotificados1Hora)
-                    {
-                        if (notificado.data.Id == post.data.Id)
-                            return;
-                    }
-                    HandleNotification(post.data, "Falta menos de 1 hora até chegar ao prazo.");
-                    postItsNotificados1Hora.Add(post);
-                }
                 else if (diferenca.TotalMinutes <= 30 && diferenca.TotalMinutes > 0)
                 {
                     foreach (Post_It notificado in postItsNotificados30Minutos)
@@ -181,6 +160,16 @@ namespace Trabalho_LAB
                     }
                     HandleNotification(post.data, "Faltam menos de 30 minutos até chegar ao prazo.");
                     postItsNotificados30Minutos.Add(post);
+                }
+                else if (diferenca.TotalHours <= 1 && diferenca.TotalHours > 0)
+                {
+                    foreach (Post_It notificado in postItsNotificados1Hora)
+                    {
+                        if (notificado.data.Id == post.data.Id)
+                            return;
+                    }
+                    HandleNotification(post.data, "Falta menos de 1 hora até chegar ao prazo.");
+                    postItsNotificados1Hora.Add(post);
                 }
                 else if (diferenca.TotalSeconds <= 0)
                 {
@@ -267,32 +256,13 @@ namespace Trabalho_LAB
 
         public void EnviarNotificacao(PostItData data, string msg)
         {
-            try
-            {
-                var notification = new NotificationContent
-                {
-                    Title = "Título da Notificação",
-                    Message = msg
-                };
+            if (msg == "Passou do prazo!")
+                msg += "\n\n" + $"O Post-It \"{data.Titulo}\" de periodicidade/importância \"{data.PeriodicidadeImportancia}\" acabou dia \"{data.DataHoraAtual}\"";
+            else
+                msg += "\n\n" + $"O Post-It \"{data.Titulo}\" de periodicidade/importância \"{data.PeriodicidadeImportancia}\" acaba dia \"{data.DataHoraAtual}\"";
 
-                // Certifique-se de que o _notificationManager está inicializado
-                if (_notificationManager == null)
-                {
-                    throw new InvalidOperationException("NotificationManager não está inicializado.");
-                }
-
-                // Exibir a notificação usando o NotificationManager
-                _notificationManager.Show(notification,
-                                          areaName: "defaultArea",
-                                          expirationTime: TimeSpan.FromSeconds(5),
-                                          onClick: null,
-                                          onClose: null);
-            }
-            catch (Exception ex)
-            {
-                // Log the exception or handle it as needed
-                MessageBox.Show($"Erro ao enviar notificação: {ex.Message}");
-            }
+            var notificationWindow = new NotificationWindow(msg);
+            notificationWindow.Show();
         }
 
         private void AtualizarCalendars()
@@ -539,6 +509,12 @@ namespace Trabalho_LAB
                 app.arquivo.lbPostItsArquivados.ItemsSource = null;
                 app.arquivo.lbPostItsArquivados.ItemsSource = app.arquivo.arquivados;
             }
+
+            // Load para notificações
+            postItsNotificados1Dia = app.model.LoadListFromFile("notificados1Dia.xml");
+            postItsNotificados1Hora = app.model.LoadListFromFile("notificados1Hora.xml");
+            postItsNotificados30Minutos = app.model.LoadListFromFile("notificados30Minutos.xml");
+            postItsNotificadosPassado = app.model.LoadListFromFile("notificadosPassado.xml");
         }
     }
 } 
