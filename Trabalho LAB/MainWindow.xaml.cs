@@ -37,6 +37,7 @@ namespace Trabalho_LAB
         string tempPath2 = string.Empty;
         private DispatcherTimer timer;
         private App app;
+        private Uri iconUri;
 
         public MainWindow()
         {
@@ -117,7 +118,7 @@ namespace Trabalho_LAB
                 tempPath = iconPath + "\\Assets\\645771.png";
             }
 
-            Uri iconUri = new Uri(tempPath, UriKind.RelativeOrAbsolute); //obter icon
+            iconUri = new Uri(tempPath, UriKind.RelativeOrAbsolute); //obter icon
             this.Icon = BitmapFrame.Create(iconUri); //define o icon
         }
 
@@ -248,6 +249,7 @@ namespace Trabalho_LAB
                 corpo = "\n\n" + $"O Post-It \"{data.Titulo}\" de periodicidade/importância \"{data.PeriodicidadeImportancia}\" acaba dia \"{data.DataHoraAtual}\"";
 
             new ToastContentBuilder()
+                .AddAppLogoOverride(iconUri)
                 .AddArgument("action", "viewTasks")
                 .AddText(msg)
                 .AddText(corpo)
