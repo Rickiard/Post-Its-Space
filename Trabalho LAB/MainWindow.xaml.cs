@@ -22,6 +22,7 @@ using System.Windows.Threading;
 using System.Xml;
 using System;
 using System.Runtime.InteropServices;
+using Windows.UI.Notifications;
 
 namespace Trabalho_LAB
 {
@@ -239,12 +240,18 @@ namespace Trabalho_LAB
 
         public void EnviarNotificacao(PostItData data, string msg)
         {
-            if (msg == "Passou do prazo!")
-                msg += "\n\n" + $"O Post-It \"{data.Titulo}\" de periodicidade/importância \"{data.PeriodicidadeImportancia}\" acabou dia \"{data.DataHoraAtual}\"";
-            else
-                msg += "\n\n" + $"O Post-It \"{data.Titulo}\" de periodicidade/importância \"{data.PeriodicidadeImportancia}\" acaba dia \"{data.DataHoraAtual}\"";
+            string corpo;
 
-            NotificationWindow.EnqueueNotification(msg);
+            if (msg == "Passou do prazo!")
+                corpo = "\n\n" + $"O Post-It \"{data.Titulo}\" de periodicidade/importância \"{data.PeriodicidadeImportancia}\" acabou dia \"{data.DataHoraAtual}\"";
+            else
+                corpo = "\n\n" + $"O Post-It \"{data.Titulo}\" de periodicidade/importância \"{data.PeriodicidadeImportancia}\" acaba dia \"{data.DataHoraAtual}\"";
+
+            new ToastContentBuilder()
+                .AddArgument("action", "viewTasks")
+                .AddText(msg)
+                .AddText(corpo)
+                .Show();
         }
 
         private void AtualizarCalendars()
