@@ -7,11 +7,17 @@ using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Media.Media3D;
 using System.Windows;
+using System.Timers;
+using System.Windows.Media;
 
 namespace Trabalho_LAB
 {
     public class NotificationWindow : Window
     {
+        private static Queue<string> notificationQueue = new Queue<string>();
+        private static bool isNotificationShowing = false;
+        private System.Timers.Timer timer;
+
         public NotificationWindow(string message)
         {
             Width = 700;
@@ -25,27 +31,59 @@ namespace Trabalho_LAB
             ResizeMode = ResizeMode.NoResize;
             WindowStyle = WindowStyle.None;
             AllowsTransparency = true;
-            Background = System.Windows.Media.Brushes.GreenYellow;
+            Background = Brushes.GreenYellow;
 
             var textBlock = new TextBlock
             {
                 Text = message,
                 HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(10)
             };
 
             Content = textBlock;
 
             Loaded += (sender, e) =>
             {
-                var timer = new System.Timers.Timer(3000);
+                timer = new System.Timers.Timer(3000); // Duração da notificação
                 timer.Elapsed += (s, ee) =>
                 {
                     timer.Stop();
-                    Dispatcher.Invoke(() => Close());
+                    Dispatcher.Invoke(() =>
+                    {
+                        Close();
+                        isNotificationShowing = false;
+                        ShowNextNotification();
+                    });
                 };
                 timer.Start();
             };
+
+            Closing += (sender, e) =>
+            {
+                timer?.Dispose();
+            };
+        }
+
+        public static void EnqueueNotification(string message)
+        {
+            notificationQueue.Enqueue(message);
+            ShowNextNotification();
+        }
+
+        private static void ShowNextNotification()
+        {
+            if (!isNotificationShowing && notificationQueue.Count > 0)
+            {
+                isNotificationShowing = true;
+                string nextMessage = notificationQueue.Dequeue();
+                Application.Current.Dispatcher.Invoke(() =>
+                {
+                    var notificationWindow = new NotificationWindow(nextMessage);
+                    notificationWindow.Show();
+                });
+            }
         }
     }
+
 }

@@ -261,9 +261,9 @@ namespace Trabalho_LAB
             else
                 msg += "\n\n" + $"O Post-It \"{data.Titulo}\" de periodicidade/importância \"{data.PeriodicidadeImportancia}\" acaba dia \"{data.DataHoraAtual}\"";
 
-            var notificationWindow = new NotificationWindow(msg);
-            notificationWindow.Show();
+            NotificationWindow.EnqueueNotification(msg);
         }
+
 
         private void AtualizarCalendars()
         {
