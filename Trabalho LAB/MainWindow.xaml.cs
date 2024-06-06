@@ -134,50 +134,34 @@ namespace Trabalho_LAB
         private List<Post_It> postItsNotificados30Minutos = new List<Post_It>();
         private List<Post_It> postItsNotificadosPassado = new List<Post_It>();
 
-        private void VerificarLembretes(IEnumerable<Post_It> posts)
+        private void VerificarLembretes(List<Post_It> posts)
         {
             foreach (Post_It post in posts)
             {
                 DateTime postDateTime = DateTime.Parse(post.data.DataHoraAtual);
-                TimeSpan diferenca = postDateTime - DateTime.Now;
+                // Calcula a diferença entre o DateTime e a Unix Epoch
+                TimeSpan timeSpan = postDateTime - DateTime.Now;
 
-                if (diferenca.TotalHours <= 24 && diferenca.TotalHours > 23)
+                // Obtém o total de segundos
+                int diferenca = timeSpan.Days * 86400 + timeSpan.Hours * 3600 + timeSpan.Minutes * 60 + postDateTime.Second;
+
+                if (diferenca <= 86400 && diferenca > 3600 && !postItsNotificados1Dia.Contains(post))
                 {
-                    foreach (Post_It notificado in postItsNotificados1Dia)
-                    {
-                        if (notificado.data.Id == post.data.Id)
-                            return;
-                    }
-                    HandleNotification(post.data, "Falta 1 dia até chegar ao prazo.");
+                    HandleNotification(post.data, "Falta menos de 1 dia até chegar ao prazo.");
                     postItsNotificados1Dia.Add(post);
                 }
-                else if (diferenca.TotalMinutes <= 30 && diferenca.TotalMinutes > 0)
+                if (diferenca <= 1800 && diferenca > 0 && !postItsNotificados30Minutos.Contains(post) )
                 {
-                    foreach (Post_It notificado in postItsNotificados30Minutos)
-                    {
-                        if (notificado.data.Id == post.data.Id)
-                            return;
-                    }
                     HandleNotification(post.data, "Faltam menos de 30 minutos até chegar ao prazo.");
                     postItsNotificados30Minutos.Add(post);
                 }
-                else if (diferenca.TotalHours <= 1 && diferenca.TotalHours > 0)
+                if (diferenca <= 3600 && diferenca > 1800 && !postItsNotificados1Hora.Contains(post))
                 {
-                    foreach (Post_It notificado in postItsNotificados1Hora)
-                    {
-                        if (notificado.data.Id == post.data.Id)
-                            return;
-                    }
                     HandleNotification(post.data, "Falta menos de 1 hora até chegar ao prazo.");
                     postItsNotificados1Hora.Add(post);
                 }
-                else if (diferenca.TotalSeconds <= 0)
+                if (diferenca <= 0 && !postItsNotificadosPassado.Contains(post))
                 {
-                    foreach(Post_It notificado in postItsNotificadosPassado)
-                    {
-                        if (notificado.data.Id == post.data.Id)
-                            return;
-                    }
                     HandleNotification(post.data, "Passou do prazo!");
                     postItsNotificadosPassado.Add(post);
                 }
