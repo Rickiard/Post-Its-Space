@@ -264,7 +264,6 @@ namespace Trabalho_LAB
             NotificationWindow.EnqueueNotification(msg);
         }
 
-
         private void AtualizarCalendars()
         {
             app.ver.calendar.BlackoutDates.Clear();
