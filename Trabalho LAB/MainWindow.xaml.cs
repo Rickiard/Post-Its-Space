@@ -139,7 +139,6 @@ namespace Trabalho_LAB
             foreach (Post_It post in posts)
             {
                 DateTime postDateTime = DateTime.Parse(post.data.DataHoraAtual);
-                // Calcula a diferença entre o DateTime e a Unix Epoch
                 TimeSpan timeSpan = postDateTime - DateTime.Now;
 
                 // Obtém o total de segundos
